@@ -257,6 +257,7 @@ export const Footer = ({ hasHours }) => {
                   <a
                     className="btn btn--100"
                     target="_blank"
+                    rel="noopener noreferrer"
                     href="https://donate.barnesfoundation.org"
                   >
                     Donate
