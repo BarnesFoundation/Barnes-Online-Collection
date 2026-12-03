@@ -9,7 +9,7 @@
 		"babel-polyfill": "^6.26.0",
 		"body-parser": "^1.20.9",
 		"bodybuilder": "^2.2.0",
-		"braces": "^2.3.1",
+		"braces": "^3.0.3",
 		"classnames": "^2.2.6",
 		"compressible": "^2.0.10",
 		"cryptiles": "^4.1.2",
