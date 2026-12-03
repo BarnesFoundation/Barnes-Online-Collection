@@ -23,6 +23,22 @@ done
 [ "$code" = "200" ] || fail "/health -> $code"
 echo "ok   /health"
 
+# PR previews route through a CloudFront KeyValueStore entry (preview.yml). A new entry reaches CloudFront's
+# edge servers one by one, so right after a deploy one request can hit this stack while the next still gets
+# the router's 404 (text/plain). That made the single-shot checks below fail at random (GET / -> 404, a jq
+# parse error on searchAssets.json, "uncompressed" JS). Wait until several requests in a row are served by
+# this stack before checking anything else. On dev/prod this passes on the first rounds.
+ok=0
+for i in $(seq 1 40); do
+  if curl -s -m 15 "$BASE/resources/searchAssets.json" | jq -e '.artists | length > 0' >/dev/null 2>&1; then
+    ok=$((ok + 1)); [ "$ok" -ge 5 ] && break
+  else
+    ok=0; echo "routing attempt $i: not served by this stack yet; waiting"; sleep 3
+  fi
+done
+[ "$ok" -ge 5 ] || fail "the site never served this stack's files consistently (CloudFront routing not propagated?)"
+echo "ok   routing settled (5 consecutive hits)"
+
 code=$(curl -s -o /dev/null -w '%{http_code}' -m 30 "$BASE/")
 [ "$code" = "200" ] || fail "GET / -> $code"
 echo "ok   GET / (app shell)"
