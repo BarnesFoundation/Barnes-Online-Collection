@@ -256,7 +256,8 @@ export const Footer = ({ hasHours }) => {
                 <div className="m-btn-group">
                   <a
                     className="btn btn--100"
-                    href="https://tickets.barnesfoundation.org/orders/316/tickets"
+                    target="_blank"
+                    href="https://donate.barnesfoundation.org"
                   >
                     Donate
                   </a>
