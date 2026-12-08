@@ -1,0 +1,57 @@
+# Checks on every PR (CS-94): unit tests (front end + server), ESLint, and Prettier on the files the PR changes.
+# Runs on GitHub's machines next to the preview workflow (preview.yml builds, deploys and smoke-tests the site).
+# Make "CI / checks" a required status check on main so a red PR can't be merged.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the Prettier step diffs against the PR's base branch
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Front-end unit tests
+        # test:ci builds the Sass first: some components import the generated .css.
+        run: npm run test:ci
+        env:
+          CI: "true"
+
+      - name: Server unit tests
+        run: npm run test:server
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Prettier (files changed in this PR)
+        if: github.event_name == 'pull_request'
+        run: |
+          base="origin/${{ github.base_ref }}"
+          files=$(git diff --name-only --diff-filter=ACMR "$base"...HEAD -- '*.js' '*.jsx' | tr '\n' ' ')
+          if [ -z "$files" ]; then echo "No JS files changed."; exit 0; fi
+          echo "Checking: $files"
+          npx prettier --check $files || {
+            echo "::error::Some changed files aren't formatted. Run: npx prettier --write <files>"
+            exit 1
+          }

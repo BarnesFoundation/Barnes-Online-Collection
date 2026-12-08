@@ -22,24 +22,20 @@ if (process.env.NODE_ENV.toLowerCase() !== "production") {
 }
 
 /** Returns the entries from the main Craft site */
-const getEntries = () => {
-  return new Promise(async (resolve) => {
-    // Request for fetching entry
-    const entryRequest = (slug) => {
-      return axios(`/api/entry?slug=${slug}`, craftRequestConfig);
-    };
+const getEntries = async () => {
+  // Request for fetching entry
+  const entryRequest = (slug) => {
+    return axios(`/api/entry?slug=${slug}`, craftRequestConfig);
+  };
 
-    // Fetch all in parallel
-    const entriesRequests = [
-      entryRequest("the-barnes-collection"),
-      entryRequest("library-archives"),
-      entryRequest("the-barnes-arboretum"),
-    ];
-    const responses = await Promise.all(entriesRequests);
-    const entries = responses.map((response) => response.data);
-
-    resolve(entries);
-  });
+  // Fetch all in parallel
+  const entriesRequests = [
+    entryRequest("the-barnes-collection"),
+    entryRequest("library-archives"),
+    entryRequest("the-barnes-arboretum"),
+  ];
+  const responses = await Promise.all(entriesRequests);
+  return responses.map((response) => response.data);
 };
 
 /** Fetches the results for a query against the Craft site */
