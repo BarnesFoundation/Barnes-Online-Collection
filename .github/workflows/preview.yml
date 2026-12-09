@@ -153,6 +153,7 @@ jobs:
           path: |
             a11y-report.json
             a11y-report.md
+            a11y-report.log
           if-no-files-found: ignore
 
       - name: On failure, show why the stack update failed

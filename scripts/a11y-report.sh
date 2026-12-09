@@ -1,7 +1,7 @@
 #!/bin/bash
 # Automated accessibility scan of a deployed site (CS-94). Usage: scripts/a11y-report.sh https://<domain>
 # Runs pa11y-ci with the axe engine over a few representative pages and writes a Markdown summary to
-# a11y-report.md (and the raw results to a11y-report.json). REPORT-ONLY: it always exits 0, so it never
+# a11y-report.md (and the raw results to a11y-report.json, pa11y's log to a11y-report.log). REPORT-ONLY: it always exits 0, so it never
 # blocks a PR. The manual pass and the fixes are CS-96 – CS-102.
 set -uo pipefail
 
@@ -12,9 +12,12 @@ PAGES=(
   "/objects/5187/Portrait-of-Jeanne-Durand-Ruel-(Portrait-de-Mlle.-J.)/"
 )
 
+CONFIG="$(mktemp)"
+trap 'rm -f "$CONFIG"' EXIT
+
 urls=""
 for p in "${PAGES[@]}"; do urls="$urls\"$BASE$p\","; done
-cat > /tmp/pa11yci.json <<EOF
+cat > "$CONFIG" <<EOF
 {
   "defaults": {
     "runners": ["axe"],
@@ -27,7 +30,7 @@ cat > /tmp/pa11yci.json <<EOF
 }
 EOF
 
-npx --yes pa11y-ci@4.1.1 --config /tmp/pa11yci.json --json > a11y-report.json 2> a11y-stderr.txt
+npx --yes pa11y-ci@4.1.1 --config "$CONFIG" --json > a11y-report.json 2> a11y-report.log
 status=$?
 
 node - "$BASE" <<'NODE'

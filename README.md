@@ -43,6 +43,17 @@ refreshed weekly by a GitHub Actions workflow. To regenerate it locally, start t
 
 `curl http://localhost:4002/api/build-search-assets`
 
+## Checks
+
+Every PR runs the CI workflow (`.github/workflows/ci.yml`). Run the same checks locally before pushing:
+
+- `npm run test:ci`: front-end tests (Jest, via craco)
+- `npm run test:server`: server tests (`server/**/*.test.js`)
+- `npm run lint`: ESLint on `src/` and `server/`. It only reports; `npm run lint:fix` applies the automatic fixes.
+- `npx prettier --check <files>`: CI checks formatting on the JS files a PR changes; `npx prettier --write <files>` fixes them.
+
+PR previews also get a report-only accessibility scan (`scripts/a11y-report.sh`), posted as a PR comment. It never blocks merging.
+
 ## Deployment
 
 See **[DEPLOY.md](DEPLOY.md)**. In short:
