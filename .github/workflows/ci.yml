@@ -27,7 +27,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version-file: .nvmrc
+          node-version: 22   # same major as the Lambda runtime (nodejs22.x) and the deploy workflows, so CI tests what ships
           cache: npm
 
       - run: npm ci --no-audit --no-fund
