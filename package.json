@@ -107,7 +107,7 @@
 		"lint:fix": "eslint src server --ext .js,.jsx --fix",
 		"test:ci": "npm run build-css && craco test --env=jsdom --watchAll=false",
 		"test:server": "jest --config server/jest.config.js",
-		"format:check": "prettier --check"
+		"format:check": "prettier --check \"src/**/*.{js,jsx}\" \"server/**/*.js\""
 	},
 	"proxy": "http://localhost:4002",
 	"browserslist": {

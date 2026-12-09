@@ -117,9 +117,14 @@ const entryCacher = async (_, response) => {
     response.append("x-cached", true);
     response.send(body);
   } else {
-    const entries = await getEntries();
-    response.json(entries);
-    memoryCache.put(key, entries, oneDay);
+    try {
+      const entries = await getEntries();
+      response.json(entries);
+      memoryCache.put(key, entries, oneDay);
+    } catch (e) {
+      console.error("Craft entries unavailable:", e.message);
+      response.status(502).json({ error: "craft entries unavailable" });
+    }
   }
 };
 

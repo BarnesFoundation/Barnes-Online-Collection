@@ -48,10 +48,8 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           base="origin/${{ github.base_ref }}"
-          files=$(git diff --name-only --diff-filter=ACMR "$base"...HEAD -- '*.js' '*.jsx' | tr '\n' ' ')
-          if [ -z "$files" ]; then echo "No JS files changed."; exit 0; fi
-          echo "Checking: $files"
-          npx prettier --check $files || {
+          if [ -z "$(git diff --name-only --diff-filter=ACMR "$base"...HEAD -- '*.js' '*.jsx')" ]; then echo "No JS files changed."; exit 0; fi
+          git diff -z --name-only --diff-filter=ACMR "$base"...HEAD -- '*.js' '*.jsx' | xargs -0 -r npx prettier --check || {
             echo "::error::Some changed files aren't formatted. Run: npx prettier --write <files>"
             exit 1
           }
