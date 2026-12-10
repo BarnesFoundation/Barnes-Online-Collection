@@ -31,6 +31,8 @@ const DEFAULT_TITLE_URL = meta.defaultTitleURL;
 const clamp = (num, min, max) => Math.max(min, Math.min(max, num));
 
 const { oneDay } = require("./constants/times");
+const { withTrailingSlash } = require("./utils/withTrailingSlash");
+const { splitQuery } = require("./utils/splitQuery");
 
 const buildSearchAssets = require("../scripts/build-search-assets");
 const craftService = require("./services/craftService");
@@ -516,8 +518,10 @@ app.get("/objects/:id", (req, res, next) => {
 app.get("/objects/:id/ensemble", (req, res, next) => {
   const titleSlug = getTitleSlug(req.params.id);
 
-  // target the end of the url with an optional slash (or slashes)
-  const newUrl = req.url.replace(/ensemble[/]*$/i, `${titleSlug}/ensemble`);
+  // target the end of the path with an optional slash (or slashes); keep the query
+  const { path: urlPath, query } = splitQuery(req.url);
+  const newUrl =
+    urlPath.replace(/ensemble[/]*$/i, `${titleSlug}/ensemble`) + query;
 
   return res.redirect(301, newUrl);
 });
@@ -525,22 +529,25 @@ app.get("/objects/:id/ensemble", (req, res, next) => {
 // special case redirect to handle old url formats
 app.get("/objects/:id/details", (req, res, next) => {
   const titleSlug = getTitleSlug(req.params.id);
-  // target the end of the url with an optional slash (or slashes)
-  const newUrl = req.url.replace(/details[/]*$/i, `${titleSlug}/details`);
+  // target the end of the path with an optional slash (or slashes); keep the query
+  const { path: urlPath, query } = splitQuery(req.url);
+  const newUrl = urlPath.replace(/details[/]*$/i, `${titleSlug}/details`) + query;
 
   return res.redirect(301, newUrl);
 });
 
 app.get("/objects/:id/:title", (req, res, next) => {
-  if (!req.url.endsWith("/")) {
-    return res.redirect(301, req.url + "/");
+  const slashedUrl = withTrailingSlash(req.url);
+  if (slashedUrl) {
+    return res.redirect(301, slashedUrl);
   }
 
   const titleSlug = getTitleSlug(req.params.id);
 
   if (titleSlug !== req.params.title) {
     // redirect to the correct title
-    const redirectUrl = getCorrectTitleUrl(req.params.id, titleSlug);
+    const redirectUrl =
+      getCorrectTitleUrl(req.params.id, titleSlug) + splitQuery(req.url).query;
     return res.redirect(301, redirectUrl);
   }
 
@@ -553,7 +560,9 @@ app.get("/objects/:id/:title/:panel", (req, res, next) => {
   if (titleSlug !== req.params.title) {
     // redirect to the correct title
     const redirectUrl =
-      getCorrectTitleUrl(req.params.id, titleSlug) + `${req.params.panel}`;
+      getCorrectTitleUrl(req.params.id, titleSlug) +
+      req.params.panel +
+      splitQuery(req.url).query;
     return res.redirect(301, redirectUrl);
   }
 
