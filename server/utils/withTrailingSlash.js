@@ -1,3 +1,5 @@
+const { splitQuery } = require("./splitQuery");
+
 /**
  * Returns the URL with a trailing slash on its path, or null when the path
  * already ends in one. The query string is kept as-is: the slash goes on the
@@ -8,9 +10,7 @@
  * @returns {string|null}
  */
 const withTrailingSlash = (url) => {
-  const queryStart = url.indexOf("?");
-  const path = queryStart === -1 ? url : url.slice(0, queryStart);
-  const query = queryStart === -1 ? "" : url.slice(queryStart);
+  const { path, query } = splitQuery(url);
 
   if (path.endsWith("/")) return null;
   return `${path}/${query}`;
