@@ -31,6 +31,7 @@ const DEFAULT_TITLE_URL = meta.defaultTitleURL;
 const clamp = (num, min, max) => Math.max(min, Math.min(max, num));
 
 const { oneDay } = require("./constants/times");
+const { withTrailingSlash } = require("./utils/withTrailingSlash");
 
 const buildSearchAssets = require("../scripts/build-search-assets");
 const craftService = require("./services/craftService");
@@ -532,8 +533,9 @@ app.get("/objects/:id/details", (req, res, next) => {
 });
 
 app.get("/objects/:id/:title", (req, res, next) => {
-  if (!req.url.endsWith("/")) {
-    return res.redirect(301, req.url + "/");
+  const slashedUrl = withTrailingSlash(req.url);
+  if (slashedUrl) {
+    return res.redirect(301, slashedUrl);
   }
 
   const titleSlug = getTitleSlug(req.params.id);
