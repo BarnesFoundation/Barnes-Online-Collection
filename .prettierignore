@@ -1,0 +1,7 @@
+# Vendored / generated files Prettier must not touch (CS-94)
+build/
+public/
+node_modules/
+src/components-barnes-toolkit/
+*.min.js
+package-lock.json

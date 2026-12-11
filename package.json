@@ -58,11 +58,9 @@
 		"ajv": "^8.17.1",
 		"change-case": "^4.1.1",
 		"clean-css": "^4.1.11",
-		"eslint": "^5.16.0",
+		"eslint": "^8.57.1",
 		"eslint-config-prettier": "^9.0.0",
-		"eslint-plugin-prettier": "^3.1.0",
 		"eslint-plugin-react": "^7.33.2",
-		"eslint-utils": "^1.4.2",
 		"flickity": "^2.0.10",
 		"gulp": "^4.0.2",
 		"gulp-zip": "^5.0.0",
@@ -105,7 +103,11 @@
 		"test": "craco test --env=jsdom",
 		"build-css": "sass src/:src/ --no-source-map --quiet",
 		"watch-css": "sass --watch src/:src/ --no-source-map",
-		"lint": "eslint src --ext .js,.jsx --fix"
+		"lint": "eslint src server --ext .js,.jsx",
+		"lint:fix": "eslint src server --ext .js,.jsx --fix",
+		"test:ci": "npm run build-css && craco test --env=jsdom --watchAll=false",
+		"test:server": "jest --config server/jest.config.js",
+		"format:check": "prettier --check \"src/**/*.{js,jsx}\" \"server/**/*.js\""
 	},
 	"proxy": "http://localhost:4002",
 	"browserslist": {

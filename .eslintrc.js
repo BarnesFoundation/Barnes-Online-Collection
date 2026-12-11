@@ -2,8 +2,10 @@ module.exports = {
   parser: "@babel/eslint-parser",
   parserOptions: {
     requireConfigFile: false,
+    // CS-94: without a Babel config file the parser has no JSX support unless the preset is named here.
+    babelOptions: { presets: ["@babel/preset-react"] },
     sourceType: "module",
-    ecmaVersion: 8,
+    ecmaVersion: 2021,
     ecmaFeatures: {
       jsx: true,
     },
@@ -15,7 +17,7 @@ module.exports = {
     es6: true,
   },
   extends: ["eslint:recommended", "plugin:react/recommended", "prettier"],
-  plugins: ["react", "prettier"],
+  plugins: ["react"],
   rules: {
     "react/prop-types": "off",
     "no-unused-vars": "off",
@@ -24,13 +26,15 @@ module.exports = {
     "no-control-regex": "off",
     "no-console": "off",
     "react/no-deprecated": "off",
-    "prettier/prettier": [
-      "error",
-      {
-        endOfLine: "auto",
-      },
-    ],
+    // Formatting is checked by Prettier itself in CI (CS-94), not through ESLint.
   },
+  overrides: [
+    {
+      // Jest globals (describe, it, expect, jest) in test files.
+      files: ["**/*.test.js", "**/*.test.jsx"],
+      env: { jest: true },
+    },
+  ],
   settings: {
     react: { version: "detect" },
 

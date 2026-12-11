@@ -38,3 +38,4 @@ dist.zip
 
 src/searchAssets.json
 .elasticbeanstalk
+a11y-report.*

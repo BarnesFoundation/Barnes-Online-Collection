@@ -125,6 +125,37 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$BODY" > /dev/null
           fi
 
+      - name: Accessibility scan (report only)
+        # CS-94: axe via pa11y-ci on a few pages of the preview. Never fails the job; posts/updates one PR comment.
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          A11Y_MARKER: "<!-- cs-94-a11y -->"
+        run: |
+          bash scripts/a11y-report.sh "https://$PREVIEW_HOST"
+          cat a11y-report.md >> "$GITHUB_STEP_SUMMARY"
+          BODY="$A11Y_MARKER
+          $(cat a11y-report.md)"
+          ID=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate             --jq ".[] | select(.body | startswith(\"$A11Y_MARKER\")) | .id" | head -1)
+          if [ -n "$ID" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$ID" -f body="$BODY" > /dev/null
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="$BODY" > /dev/null
+          fi
+
+      - name: Keep the accessibility report
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: a11y-report
+          path: |
+            a11y-report.json
+            a11y-report.md
+            a11y-report.log
+          if-no-files-found: ignore
+
       - name: On failure, show why the stack update failed
         if: failure()
         run: |
