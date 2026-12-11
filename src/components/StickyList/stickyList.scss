@@ -24,13 +24,14 @@
 
     &__text {
       width: 100%;
-      
+
       color: $color-white;
       position: absolute;
       bottom: 25px;
       z-index: 2;
 
-      &-title, &-subtitle {
+      &-title,
+      &-subtitle {
         max-width: 750px;
         margin: auto;
         padding: 0 25px;

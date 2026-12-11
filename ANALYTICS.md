@@ -2,10 +2,10 @@
 
 The collection site reports to two services, and only from production.
 
-| Service | What it answers                                         | Switched on by                                    |
-| ------- | ------------------------------------------------------- | ------------------------------------------------- |
+| Service | What it answers                                         | Switched on by                                                                         |
+| ------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | GA4     | What visitors do: searches, filters, objects, downloads | repo variable `COLLECTION_GA4_MEASUREMENT_ID` (`G-CGFQCSBXSD`, stream COLLECTION-PROD) |
-| Hotjar  | How it felt: recordings and heatmaps                    | repo variable `COLLECTION_HOTJAR_ID`              |
+| Hotjar  | How it felt: recordings and heatmaps                    | repo variable `COLLECTION_HOTJAR_ID`                                                   |
 
 Both ids are GitHub repository variables (Settings → Secrets and variables → Actions → Variables). Only the
 prod deploy reads them, so they take effect from the next release. Even in a prod build, nothing is sent
@@ -49,6 +49,7 @@ To add an event: list it in the comment at the top of `src/analytics.js` first, 
 ## One-time console setup (not in code)
 
 **GA4, property COLLECTION (384854370):**
+
 1. Admin → Custom definitions: register `build_id` (user-scoped) and, event-scoped, `object_id`,
    `object_title`, `artist`, `filter_type`, `filter_value`, `search_term`, `results_count`, `filter_types`,
    `request_type`, `method`, `file_name`. An unregistered parameter is accepted, then dropped from reports.

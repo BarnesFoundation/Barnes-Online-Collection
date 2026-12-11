@@ -1,5 +1,5 @@
-@import '../../scss/variables.scss';
-@import '../../scss/_mixins.scss';
+@import "../../scss/variables.scss";
+@import "../../scss/_mixins.scss";
 
 $button-width: 60px;
 $button-margin: 15px;
@@ -20,18 +20,18 @@ $button-margin: 15px;
   border-right: none;
   border-bottom: 1px solid $color-border;
 
-  @include breakpoint('medium+') {
-    padding: 30px 40px; 
+  @include breakpoint("medium+") {
+    padding: 30px 40px;
   }
 
-  @include breakpoint('large+') {
+  @include breakpoint("large+") {
     border-left: 1px solid $color-border;
     border-right: 1px solid $color-border;
     overflow: initial;
   }
 
   &--active {
-    @include breakpoint('medium-') {
+    @include breakpoint("medium-") {
       overflow-y: hidden;
     }
   }
@@ -41,7 +41,7 @@ $button-margin: 15px;
     grid-template-columns: calc(100% - 115px) 60px;
 
     // Hide button for search on mobile devices.
-    @include breakpoint('small-') {
+    @include breakpoint("small-") {
       grid-template-columns: none;
     }
   }
@@ -61,7 +61,7 @@ $button-margin: 15px;
     border: 2px solid $color-border;
     width: calc(100% - 25px);
     color: $color-grey-medium;
-    
+
     display: block;
 
     font-family: $font-family;
@@ -78,7 +78,7 @@ $button-margin: 15px;
       color: $color-black;
     }
 
-    @include breakpoint('small-') {
+    @include breakpoint("small-") {
       width: 100%;
     }
   }
@@ -88,7 +88,7 @@ $button-margin: 15px;
     font-size: 18px;
     width: $button-width;
 
-    @include breakpoint('small-') {
+    @include breakpoint("small-") {
       display: none;
     }
 
@@ -102,7 +102,7 @@ $button-margin: 15px;
     text-align: left;
     padding: 15px 0;
 
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       display: none;
     }
   }
@@ -114,14 +114,14 @@ $button-margin: 15px;
   justify-content: space-between;
   padding-top: 25px;
   text-align: left;
-  font-family: 'Calibre';
+  font-family: "Calibre";
   font-size: 30px;
 
-  @include breakpoint('large+') {
+  @include breakpoint("large+") {
     padding-top: 50px;
   }
 
-  @include breakpoint('medium-') {
+  @include breakpoint("medium-") {
     font-size: inherit;
   }
 
@@ -129,7 +129,6 @@ $button-margin: 15px;
     margin-top: 0;
   }
 }
-
 
 /***
 search-suggestion
@@ -164,8 +163,8 @@ search-suggestion
 
   // Last item will be search all.
   &:last-of-type {
-      background: $color__red--barnes;
-      color: $color__white;
+    background: $color__red--barnes;
+    color: $color__white;
   }
 
   &__icon {
@@ -182,41 +181,40 @@ search-suggestion
     overflow: hidden;
     text-overflow: ellipsis;
 
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       bottom: 22px;
     }
   }
 
   & strong {
-      color: $color__black;
-      font-weight: normal;
+    color: $color__black;
+    font-weight: normal;
   }
 
-  @include breakpoint('medium+') {
-      font-size: 20px;
-      padding: 15px 20px;
+  @include breakpoint("medium+") {
+    font-size: 20px;
+    padding: 15px 20px;
   }
 
   &:hover {
     background: #f7f7f7;
-  
+
     &:last-of-type {
-      background: $color__red--barnes-dark
+      background: $color__red--barnes-dark;
     }
   }
-
 }
 
 .suggestions {
   position: absolute;
-  z-index: #{map-get($zIndexes, 'header')};
+  z-index: #{map-get($zIndexes, "header")};
   left: 0;
 
   box-shadow: $box-shadow-style;
 
   width: calc(100% - 25px);
 
-  @include breakpoint('small-') {
+  @include breakpoint("small-") {
     width: 100%;
   }
 

@@ -48,6 +48,8 @@ const pool = new Pool({
   idleTimeoutMillis: 30000,
 });
 
-pool.on("error", (err) => console.error("[pg] idle client error:", err.message));
+pool.on("error", (err) =>
+  console.error("[pg] idle client error:", err.message)
+);
 
 module.exports = pool;

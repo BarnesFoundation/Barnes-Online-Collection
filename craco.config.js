@@ -15,10 +15,20 @@ module.exports = {
           const uses = Array.isArray(rule.use) ? rule.use : [];
           for (const u of uses) {
             // NB: match the /css-loader/ path segment — "postcss-loader" also contains "css-loader".
-            if (u && typeof u === "object" && u.loader && u.loader.includes("/css-loader/") && u.options) {
+            if (
+              u &&
+              typeof u === "object" &&
+              u.loader &&
+              u.loader.includes("/css-loader/") &&
+              u.options
+            ) {
               u.options.url = {
                 filter: (url) =>
-                  !(url.startsWith("/") || url.startsWith("http") || url.startsWith("data:")),
+                  !(
+                    url.startsWith("/") ||
+                    url.startsWith("http") ||
+                    url.startsWith("data:")
+                  ),
               };
             }
           }

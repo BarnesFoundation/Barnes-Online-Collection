@@ -13,7 +13,7 @@
       "program": "${workspaceFolder}/server/index.js",
       "restart": true,
       "console": "internalConsole",
-      "internalConsoleOptions": "neverOpen",
+      "internalConsoleOptions": "neverOpen"
       // "outFiles": ["${workspaceFolder}/dist/**/*.js"]
     },
     {

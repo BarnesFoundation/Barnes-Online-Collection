@@ -84,7 +84,7 @@ const relatedCache = (req, res, next) => {
             memoryCache.put(
               warmKey,
               computeRelated(objectDescriptors, sorted, d),
-              oneDay,
+              oneDay
             );
           }
         }
@@ -92,7 +92,7 @@ const relatedCache = (req, res, next) => {
       .catch((error) => {
         console.error(
           `[error] cache warming for object ${objectID}:`,
-          error.message,
+          error.message
         );
       });
 
@@ -107,7 +107,7 @@ const getIndexHtmlPromise = () => {
       "utf8",
       (err, data) => {
         err ? reject(err) : resolve(data);
-      },
+      }
     );
   });
 };
@@ -126,7 +126,7 @@ const app = express();
 // Setup logger
 app.use(
   morgan(
-    ':remote-addr - :remote-user [:date[clf]] ":method :url HTTP/:http-version" :status :res[content-length] :response-time ms',
+    ':remote-addr - :remote-user [:date[clf]] ":method :url HTTP/:http-version" :status :res[content-length] :response-time ms'
   )
 );
 
@@ -180,7 +180,7 @@ if (process.env.NODE_ENV === "production" && fs.existsSync(htpasswdFilePath)) {
 // Serve static assets
 // let index fall through to the wild card route
 app.use(
-  express.static(path.resolve(__dirname, "..", "build"), { index: false }),
+  express.static(path.resolve(__dirname, "..", "build"), { index: false })
 );
 
 app.get("/api/latestIndex", (req, res) => {
@@ -200,7 +200,11 @@ app.use("/api/search", async (req, res) => {
 
   // Enrich each hit with its carousel renditions from the V2 collection store (replaces the former
   // live NetX DAMS fetch). Guard against error responses that carry no hits.
-  if (searchResponse && searchResponse.hits && Array.isArray(searchResponse.hits.hits)) {
+  if (
+    searchResponse &&
+    searchResponse.hits &&
+    Array.isArray(searchResponse.hits.hits)
+  ) {
     searchResponse.hits.hits = await objectAssetService.getAssetsForArtworks(
       searchResponse.hits.hits
     );
@@ -252,7 +256,7 @@ function getRelatedObjects(objectID) {
     .search(body)
     .then((searchResponse) => searchResponse.hits.hits)
     .catch((error) =>
-      console.error(`[error] getRelatedObjects:`, error.message),
+      console.error(`[error] getRelatedObjects:`, error.message)
     );
 }
 
@@ -271,7 +275,7 @@ const getDistance = (from, to) => {
   });
 
   const distanceKeys = descriptorKeys.filter((descriptorKey) =>
-    commonKeys.some((commonKey) => commonKey.indexOf(descriptorKey) === 0),
+    commonKeys.some((commonKey) => commonKey.indexOf(descriptorKey) === 0)
   );
 
   const distance = distanceKeys.reduce((sum, key) => {
@@ -325,7 +329,7 @@ const fetchAndSortRelated = (objectID) => {
 
     const sorted = sources.sort(
       (a, b) =>
-        getDistance(a, objectDescriptors) - getDistance(b, objectDescriptors),
+        getDistance(a, objectDescriptors) - getDistance(b, objectDescriptors)
     );
 
     return { objectDescriptors, sorted };
@@ -338,7 +342,7 @@ const getRelated = (objectID, dissimilarPercent) => {
   }
 
   return fetchAndSortRelated(objectID).then(({ objectDescriptors, sorted }) =>
-    computeRelated(objectDescriptors, sorted, dissimilarPercent),
+    computeRelated(objectDescriptors, sorted, dissimilarPercent)
   );
 };
 
@@ -358,7 +362,7 @@ app.get(
   "/api/related",
   normalizeDissimilarPercent,
   relatedCache,
-  getApiRelated,
+  getApiRelated
 );
 
 const getSignedUrl = (invno) => {
@@ -394,7 +398,7 @@ app.post("/api/objects/:object_invno/download", (req, res) => {
       } else {
         res.status(500).json({ success: false });
       }
-    },
+    }
   );
 });
 
@@ -406,7 +410,7 @@ const getObject = (id) => {
 
   return elasticSearchService.search(body).then((searchResponse) => {
     const objects = searchResponse.hits.hits.map((object) =>
-      Object.assign({}, object._source, { id: object._id }),
+      Object.assign({}, object._source, { id: object._id })
     );
     const object = objects.find((object) => {
       return parseInt(object.id, 10) === parseInt(id, 10);
@@ -531,7 +535,8 @@ app.get("/objects/:id/details", (req, res, next) => {
   const titleSlug = getTitleSlug(req.params.id);
   // target the end of the path with an optional slash (or slashes); keep the query
   const { path: urlPath, query } = splitQuery(req.url);
-  const newUrl = urlPath.replace(/details[/]*$/i, `${titleSlug}/details`) + query;
+  const newUrl =
+    urlPath.replace(/details[/]*$/i, `${titleSlug}/details`) + query;
 
   return res.redirect(301, newUrl);
 });

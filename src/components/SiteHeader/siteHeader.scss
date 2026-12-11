@@ -91,14 +91,14 @@ html:not([class=""]) {
 }
 
 .art-object-header {
-  .a-logo{
+  .a-logo {
     color: $color-black;
 
     &:hover {
       color: $color__red--barnes;
     }
   }
-  
+
   &--absolute {
     position: absolute;
     top: 0;
@@ -134,7 +134,7 @@ html:not([class=""]) {
 }
 
 .not-found-header {
-  .a-logo{
+  .a-logo {
     color: $color-black;
 
     &:hover {

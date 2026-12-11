@@ -1,7 +1,7 @@
-@import '../../scss/variables.scss';
+@import "../../scss/variables.scss";
 
-$preAnimationFadeTime: .15s;
-$animationTime: .45s;
+$preAnimationFadeTime: 0.15s;
+$animationTime: 0.45s;
 
 .component-m-support-accordion {
   border-bottom: $border-style;
@@ -31,10 +31,8 @@ $animationTime: .45s;
   .m-support-accordion__body {
     opacity: 1;
     transition: opacity $animationTime $preAnimationFadeTime,
-      font-size $preAnimationFadeTime,
-      margin-top $preAnimationFadeTime,
-      padding-top $preAnimationFadeTime,
-      margin-bottom $preAnimationFadeTime,
+      font-size $preAnimationFadeTime, margin-top $preAnimationFadeTime,
+      padding-top $preAnimationFadeTime, margin-bottom $preAnimationFadeTime,
       padding-bottom $preAnimationFadeTime;
 
     &[aria-hidden="true"] {
@@ -49,10 +47,8 @@ $animationTime: .45s;
       }
 
       /* just shrink while fading out, but do it all fast */
-      transition: opacity $preAnimationFadeTime,
-        font-size $preAnimationFadeTime,
-        margin-top $preAnimationFadeTime,
-        padding-top $preAnimationFadeTime,
+      transition: opacity $preAnimationFadeTime, font-size $preAnimationFadeTime,
+        margin-top $preAnimationFadeTime, padding-top $preAnimationFadeTime,
         margin-bottom $preAnimationFadeTime,
         padding-bottom $preAnimationFadeTime;
 

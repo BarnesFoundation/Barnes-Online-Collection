@@ -29,7 +29,9 @@ const sendEvent = (req, name, params) => {
     user_properties: { build_id: { value: process.env.BUILD_ID || "local" } },
     events: [{ name, params }],
   };
-  const url = `${ENDPOINT}?measurement_id=${encodeURIComponent(measurementId)}&api_secret=${encodeURIComponent(apiSecret)}`;
+  const url = `${ENDPOINT}?measurement_id=${encodeURIComponent(
+    measurementId
+  )}&api_secret=${encodeURIComponent(apiSecret)}`;
 
   fetch(url, {
     method: "POST",

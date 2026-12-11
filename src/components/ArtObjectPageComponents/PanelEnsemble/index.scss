@@ -1,5 +1,5 @@
-@import '../../../scss/variables.scss';
-@import '../../../scss/_mixins.scss';
+@import "../../../scss/variables.scss";
+@import "../../../scss/_mixins.scss";
 
 .art-object-page__panel-ensemble {
   .art-object__header {
@@ -21,7 +21,7 @@
     }
   }
 
-  @include breakpoint('small-') {
+  @include breakpoint("small-") {
     .art-object__image-page-centered {
       max-width: 100%;
     }
