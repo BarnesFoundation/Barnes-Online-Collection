@@ -84,7 +84,9 @@ async function getAssetsForArtworks(artworks) {
   try {
     v2 = await fetchV2ByIds(ids);
   } catch (e) {
-    console.error(`[objectAssetService] V2 read failed; serving without carousel renditions: ${e.message}`);
+    console.error(
+      `[objectAssetService] V2 read failed; serving without carousel renditions: ${e.message}`
+    );
   }
   const isSingle = artworks.length === 1;
 
@@ -96,7 +98,9 @@ async function getAssetsForArtworks(artworks) {
       publishedArchivesReference: "",
       imageCaption: "",
     };
-    const images = isSingle ? rec.images : rec.images.filter((im) => !im.isArchive);
+    const images = isSingle
+      ? rec.images
+      : rec.images.filter((im) => !im.isArchive);
     artwork._source.renditions = images.map((im) => toRendition(im, id));
 
     if (isSingle) {
@@ -104,7 +108,8 @@ async function getAssetsForArtworks(artworks) {
       if (rec.publishedProvenance) {
         artwork._source.publishedProvenance = rec.publishedProvenance;
       }
-      artwork._source.publishedArchivesReference = rec.publishedArchivesReference;
+      artwork._source.publishedArchivesReference =
+        rec.publishedArchivesReference;
       // Pre-formatted primary caption from V2 (ES has none): fixes the single-image caption / "undefined".
       if (rec.imageCaption) artwork._source.imageCaption = rec.imageCaption;
     }

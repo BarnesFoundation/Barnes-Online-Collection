@@ -1,431 +1,428 @@
-@import '../../../scss/variables.scss';
-@import '../../../scss/mixins.scss';
+@import "../../../scss/variables.scss";
+@import "../../../scss/mixins.scss";
 
 /* Animation for mobile dropdown. */
 .dropdown-slide {
-    $self: &;
+  $self: &;
 
-    &-enter {
-        transform: translateX(100%);
+  &-enter {
+    transform: translateX(100%);
 
-        &#{ $self }-enter-active {
-            transform: translateX(0%);
-            transition: transform 900ms ease 50ms
-        }
+    &#{ $self }-enter-active {
+      transform: translateX(0%);
+      transition: transform 900ms ease 50ms;
     }
+  }
 
-    &-leave {
-        transform: translateX(0%);
+  &-leave {
+    transform: translateX(0%);
 
-        &#{ $self }-leave-active {
-            transform: translateX(100%);
+    &#{ $self }-leave-active {
+      transform: translateX(100%);
 
-            transition: transform 900ms ease 50ms
-        }
+      transition: transform 900ms ease 50ms;
     }
+  }
 }
 
 .dropdowns-menu {
-    $self: &;
+  $self: &;
+  text-align: left;
+
+  @include breakpoint("medium-") {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+
+    #{ $self }__button {
+      border-top: 1px solid $color-border;
+      border-left: 1px solid $color-border;
+      border-right: 1px solid $color-border;
+
+      &--last {
+        border-bottom: 1px solid $color-border;
+      }
+
+      margin-right: 0;
+      padding: 20px 15px;
+
+      background-color: $color-white;
+    }
+
+    #{ $self }__icon {
+      top: 20px; // Replicate padding.
+      right: 22px;
+      font-size: 19px;
+      transform: rotate(-90deg);
+      display: inline;
+    }
+  }
+
+  &__button-wrapper {
+    @include breakpoint("large+") {
+      position: relative;
+    }
+
+    display: inline;
+  }
+
+  &__button {
+    // Font
+    color: $color-grey-dark;
+    font-weight: bold;
+    font-size: 21px;
+
+    // Spacing
+    position: relative;
+    padding-top: 30px;
     text-align: left;
+    margin-right: 40px;
 
-    @include breakpoint('medium-') {
-        margin-top: 30px;
-        display: flex;
-        flex-direction: column;
+    // Button styling
+    border: none;
+    background: transparent;
+    cursor: pointer;
 
-        #{ $self }__button {
-            border-top: 1px solid $color-border;
-            border-left: 1px solid $color-border;
-            border-right: 1px solid $color-border;
+    width: 100%;
 
-            &--last {
-                border-bottom: 1px solid $color-border;
-            }
-
-            margin-right: 0;
-            padding: 20px 15px;
-
-            background-color: $color-white;
-        }
-
-        #{ $self }__icon {
-            top: 20px; // Replicate padding.
-            right: 22px;
-            font-size: 19px;
-            transform: rotate(-90deg);
-            display: inline;
-        }
+    @include breakpoint("large+") {
+      width: auto;
     }
 
-
-    &__button-wrapper {
-        @include breakpoint('large+') {
-            position: relative;
+    // For dividing line before last item.
+    &--last {
+      @include breakpoint("large+") {
+        padding-left: 30px;
+        &:before {
+          display: block;
+          left: 0;
+          content: " ";
+          position: absolute;
+          height: $collection-filter-icon-font-size;
+          border-left: 1px solid $color-grey-light;
+          transform: translateY(-50%);
+          top: 80%;
         }
-
-        display: inline;
+      }
     }
-    
-    &__button {
-        // Font
-        color: $color-grey-dark;
-        font-weight: bold;
-        font-size: 21px;
+  }
 
-        // Spacing
-        position: relative;
-        padding-top: 30px;
-        text-align: left;
-        margin-right: 40px;
+  &__button-content {
+    font-family: $font-family;
+    margin-right: 5px;
+  }
 
-        // Button styling
-        border: none;
-        background: transparent;
-        cursor: pointer;
+  &__button-sup {
+    color: $color-red-barnes;
+    font-size: 12px;
 
-        width: 100%;
+    @include breakpoint("large+") {
+      display: none;
+    }
+  }
 
-        @include breakpoint('large+') {
-            width: auto;
-        }
+  &__icon {
+    position: absolute;
+    top: 33px; // TODO => Fix this magic string.
+    font-size: 21px;
 
-        // For dividing line before last item.
-        &--last {
-            @include breakpoint('large+') {
-                padding-left: 30px;
-                &:before {
-                    display: block;
-                    left: 0;
-                    content: ' ';
-                    position: absolute;
-                    height: $collection-filter-icon-font-size;
-                    border-left: 1px solid $color-grey-light;
-                    transform: translateY(-50%);
-                    top: 80%;
-                }
-            }
-        }
+    &--active {
+      transform: rotate(-180deg);
     }
 
-    &__button-content {
-        font-family: $font-family;
-        margin-right: 5px;
+    &--last {
+      display: none;
     }
-
-    &__button-sup {
-        color: $color-red-barnes;
-        font-size: 12px;
-
-        @include breakpoint('large+') {
-            display: none;
-        }
-    }
-
-    &__icon {
-        position: absolute;
-        top: 33px; // TODO => Fix this magic string.
-        font-size: 21px;
-
-        &--active {
-            transform: rotate(-180deg);
-        }
-
-        &--last {
-            display: none;
-        }
-    }
+  }
 }
 
 .dropdown {
-    $self: &;
-    cursor: default;
+  $self: &;
+  cursor: default;
 
-    @include breakpoint('medium-') {
-        display: grid;
-        grid-template-rows: 60px 1fr;
+  @include breakpoint("medium-") {
+    display: grid;
+    grid-template-rows: 60px 1fr;
+  }
+
+  position: absolute;
+  z-index: 5;
+
+  width: 100%;
+  height: 100%;
+
+  @include breakpoint("medium-") {
+    top: 0;
+    left: 0;
+
+    #{ $self } {
+      &__content {
+        &::-webkit-scrollbar {
+          width: 0;
+          height: 0;
+        }
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      &__body-wrapper {
+        &::-webkit-scrollbar {
+          width: 0;
+          height: 0;
+        }
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+    }
+  }
+
+  background-color: $color-grey-ultra-light-2;
+
+  &--scroll {
+    overflow: hidden;
+
+    @include breakpoint("large+") {
+      overflow: scroll !important;
+      @include scrollbar();
     }
 
-    position: absolute;
-    z-index: 5;
+    #{ $self } {
+      &__content {
+        @include breakpoint("medium-") {
+          // @include scrollbar($color-grey-ultra-light-2);
+        }
+      }
 
+      &__icon {
+        @include breakpoint("large+") {
+          right: -10px;
+        }
+      }
+    }
+  }
+
+  &--quick-scroll {
+    #{ $self } {
+      &__content {
+        &::-webkit-scrollbar {
+          width: 0;
+          height: 0;
+        }
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      &__body-wrapper {
+        &::-webkit-scrollbar {
+          width: 0;
+          height: 0;
+        }
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+    }
+  }
+
+  @include breakpoint("large+") {
+    // Style scrollbar
+
+    // Element positioning relative to parent button.
+    left: 0px;
+    top: 40px;
+
+    // Dropdown dimensions
+    width: 210px;
+    height: 280px;
+
+    // To prevent moving left on click.
+    // margin: 0 0px;
+
+    // Styling
+    background-color: white;
+    border: 2px solid $color-border;
+
+    // Margins/Padding
+    padding: 10px 20px;
+  }
+
+  &__body-wrapper {
+    position: relative;
     width: 100%;
     height: 100%;
-    
-    @include breakpoint('medium-') {
-        top: 0;
-        left: 0;
+    overflow-y: scroll;
 
-        #{ $self } {
-            &__content {
-                &::-webkit-scrollbar {
-                    width: 0;
-                    height: 0;
-                }
-                scrollbar-width: none;
-                -ms-overflow-style: none;
-            }
-
-            &__body-wrapper {
-                &::-webkit-scrollbar {
-                    width: 0;
-                    height: 0;
-                }
-                scrollbar-width: none;
-                -ms-overflow-style: none;
-            }
-        }
+    @include breakpoint("large+") {
+      height: 80%;
+      overflow-y: initial;
     }
-    
+  }
+
+  &__header-text {
+    font-size: 21px;
+
+    @include breakpoint("medium-") {
+      margin-left: -20px;
+    }
+  }
+
+  // Header item
+  &__header {
+    cursor: pointer;
+
     background-color: $color-grey-ultra-light-2;
 
-    &--scroll {
-        overflow: hidden;
+    position: relative;
 
-        @include breakpoint('large+') {
-            overflow: scroll !important;
-            @include scrollbar();
-        }
+    width: 100%;
 
-        #{ $self } {
-            &__content {
-                @include breakpoint('medium-') {
-                    // @include scrollbar($color-grey-ultra-light-2);
-                }
-            }
+    z-index: 2;
 
-            &__icon {
-                @include breakpoint('large+') {
-                    right: -10px;
-                }
-            }
-        }
+    // margin-top: 15px;
+    padding: 15px 40px 15px 40px;
+
+    border-bottom: 1px solid $color-border;
+
+    @include breakpoint("large+") {
+      cursor: default;
+      display: block;
+
+      position: relative !important;
+      top: 0 !important;
+      left: 0 !important;
+
+      font-size: 25px;
+
+      background-color: $color-white;
+
+      position: relative;
+
+      border-bottom: none;
+
+      margin-left: auto;
+      padding: 0;
+      margin-top: 0;
+      margin-bottom: 5px;
+
+      &--text {
+        font-size: 25px;
+
+        margin-top: 0; // Remove default font-gamma margin.
+        margin-bottom: 15px;
+      }
+    }
+  }
+
+  // For x and check marks.
+  &__icon {
+    // Positioning
+    position: absolute;
+
+    right: 15px;
+    top: 13px;
+
+    @include breakpoint("large+") {
+      right: 0px;
+      top: 3px;
     }
 
-    &--quick-scroll {
-        #{ $self } {
-            &__content {
-                &::-webkit-scrollbar {
-                    width: 0;
-                    height: 0;
-                }
-                scrollbar-width: none;
-                -ms-overflow-style: none;
-            }
+    font-size: 12px;
 
-            &__body-wrapper {
-                &::-webkit-scrollbar {
-                    width: 0;
-                    height: 0;
-                }
-                scrollbar-width: none;
-                -ms-overflow-style: none;
-            }
-        }
+    &:hover {
+      cursor: pointer;
     }
 
-    @include breakpoint('large+') {
-        // Style scrollbar
+    // Pad down x mark.
+    &--x {
+      display: none;
 
-        // Element positioning relative to parent button.
-        left: 0px;
-        top: 40px;
+      @include breakpoint("large+") {
+        display: inline;
 
-        // Dropdown dimensions
-        width: 210px;
-        height: 280px;
+        top: 15px;
+        right: 8px;
 
-        // To prevent moving left on click.
-        // margin: 0 0px;
-
-        // Styling
-        background-color: white;
-        border: 2px solid $color-border;
-
-        // Margins/Padding
-        padding: 10px 20px;
+        font-size: 11px;
+      }
     }
 
-    &__body-wrapper {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        overflow-y: scroll;
+    &--back {
+      top: 3px;
+      right: 15px;
+      display: inline-block;
+      font-size: 19px;
+      position: relative;
+      transform: rotate(90deg);
+      margin-right: 10px;
 
-        @include breakpoint('large+') {
-            height: 80%;
-            overflow-y: initial;
-        }
+      @include breakpoint("large+") {
+        display: none;
+      }
     }
 
-    &__header-text {
-        font-size: 21px;
+    &--artist {
+      position: relative;
+      margin-bottom: 2px;
+      margin-left: 5px;
 
-        @include breakpoint('medium-') {
-            margin-left: -20px;
-        }
-    }
-
-    // Header item
-    &__header {
-        cursor: pointer;
-
-        background-color: $color-grey-ultra-light-2;
-
-        position: relative;
-
-        width: 100%;
-
-        z-index: 2;
-
-        // margin-top: 15px;
-        padding: 15px 40px 15px 40px;
-
-        border-bottom: 1px solid $color-border;
-        
-        @include breakpoint('large+') {
-            cursor: default;
-            display: block;
-
-            position: relative !important;
-            top: 0 !important;
-            left: 0 !important;
-
-            font-size: 25px;
-
-            background-color: $color-white;
-
-            position: relative;
-
-            border-bottom: none;
-
-            margin-left: auto;
-            padding: 0;
-            margin-top: 0;
-            margin-bottom: 5px;
-
-            &--text {
-                font-size: 25px;
-
-                margin-top: 0; // Remove default font-gamma margin.
-                margin-bottom: 15px;
-            }
-        }
-    }
-
-    // For x and check marks.
-    &__icon {
-        // Positioning
+      @include breakpoint("medium-") {
         position: absolute;
-
-        right: 15px;
+        right: 10px;
         top: 13px;
+        margin-left: 0px;
+      }
 
-        @include breakpoint('large+') {
-            right: 0px;
-            top: 3px;
-        }
+      @include breakpoint("small-") {
+        right: 0px;
+      }
+    }
+  }
 
-        font-size: 12px;
+  &__content {
+    font-weight: normal;
+    font-size: 15px;
 
-        &:hover {
-            cursor: pointer;
-        }
+    overflow-x: hidden;
+    overflow-y: scroll;
 
-        // Pad down x mark.
-        &--x {
-            display: none;
-            
+    margin-top: 10px;
+    padding: 0px 0px 15px 20px;
 
-            @include breakpoint('large+') {
-                display: inline;
+    @include breakpoint("large+") {
+      overflow-x: initial;
+      overflow-y: initial;
+      padding: 0;
+      margin-top: 0;
 
-                top: 15px;
-                right: 8px;
+      height: 100% !important;
+      min-height: 100% !important;
+      max-height: 100%;
+    }
+  }
 
-                font-size: 11px;
-            }
-        }
+  &__list {
+    margin: 0;
+  }
 
-        &--back {
-            top: 3px;
-            right: 15px;
-            display: inline-block;
-            font-size: 19px;
-            position: relative;
-            transform: rotate(90deg);
-            margin-right: 10px;
+  &__list-item {
+    position: relative;
+    margin: 0;
 
-            @include breakpoint('large+') {
-                display: none;
-            }
-        }
+    line-height: 40px;
 
-        &--artist {
-            position: relative;
-            margin-bottom: 2px;
-            margin-left: 5px;
-
-            @include breakpoint('medium-') {
-                position: absolute;
-                right: 10px;
-                top: 13px;
-                margin-left: 0px;
-            }
-
-            @include breakpoint('small-') {
-                right: 0px;
-            }
-        }
+    @include breakpoint("large+") {
+      line-height: 30px;
     }
 
-    &__content {
-        font-weight: normal;
-        font-size: 15px;
-
-        overflow-x: hidden;
-        overflow-y: scroll;
-
-        margin-top: 10px;
-        padding: 0px 0px 15px 20px;
-
-        @include breakpoint('large+') {
-            overflow-x: initial;
-            overflow-y: initial;
-            padding: 0;
-            margin-top: 0;
-
-            height: 100% !important;
-            min-height: 100% !important;
-            max-height: 100%;
-        }
+    &--active {
+      color: $color-red-barnes;
     }
 
-    &__list {
-        margin: 0;
+    &:hover {
+      cursor: pointer;
+
+      @include breakpoint("large+") {
+        color: $color-red-barnes;
+      }
     }
-
-    &__list-item {
-        position: relative;
-        margin: 0;
-
-        line-height: 40px;
-
-        @include breakpoint('large+') {
-            line-height: 30px;
-        }
-        
-        &--active {
-            color: $color-red-barnes;
-        }
-
-        &:hover {
-            cursor: pointer;
-
-            @include breakpoint('large+') {
-                color: $color-red-barnes;
-            }
-        }
-    }
+  }
 }
-

@@ -1,12 +1,11 @@
-@import '../../scss/variables.scss';
-@import '../../scss/mixins.scss';
+@import "../../scss/variables.scss";
+@import "../../scss/mixins.scss";
 
 // It looks like we do import this here because there is no jsx for it.
 // Though, maybe that means this style shouldn't be in the components folder?
-@import '../../components/CollectionFilters/mobileFilters.scss';
+@import "../../components/CollectionFilters/mobileFilters.scss";
 
 // @see https://www.kirupa.com/html5/ken_burns_effect_css.htm
-
 
 .shaded-background {
   position: relative;
@@ -25,7 +24,7 @@
     opacity: 0%;
     transition: opacity 0.5s ease;
 
-    @include breakpoint('medium-') {
+    @include breakpoint("medium-") {
       position: fixed;
       top: 0;
       height: 100vh;
@@ -82,8 +81,6 @@
     width: 100%;
     background-color: $color-white;
 
-    
-
     .btn-no-style {
       // the styleguide size for btn is too big
       line-height: 2em;
@@ -91,9 +88,9 @@
       margin-top: 0;
     }
 
-    @include breakpoint('large+') {
+    @include breakpoint("large+") {
       border-top: 1px $color-grey-super-light solid;
-      
+
       // stay below the header
       // @include set-top-header-height();
 
@@ -113,7 +110,7 @@
   // .g-header {
   //   @include breakpoint('medium+') {
   //     background-color: rgba(0, 0, 0, 0.2);
-      
+
   //     transition: background-color 250ms ease, transform 300ms ease;
   //     transition-property: background-color, transform;
   //     transition-duration: 250ms, 300ms;
@@ -129,31 +126,53 @@
   }
 }
 
-
 @keyframes opacity-animation {
-  0%   { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 @-webkit-keyframes opacity-animation {
-  0%   { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 @-moz-keyframes opacity-animation {
-  0%   { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 @-o-keyframes opacity-animation {
-  0%   { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { opacity: 0; }
+  0% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
 }
 
 .o-hero {
   background-color: #855435;
-  
 
   $spaceSmall: 19px;
   $spaceMedium: 40px;
@@ -169,12 +188,12 @@
     overflow: hidden;
     max-height: 55vh;
 
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       // max-height: 600px;
       max-height: 55vh;
     }
 
-    @include breakpoint('large+') {
+    @include breakpoint("large+") {
       max-height: 70vh;
     }
   }
@@ -187,7 +206,7 @@
     position: absolute;
     bottom: 0;
 
-    @include breakpoint('medium-') {
+    @include breakpoint("medium-") {
       line-height: 1.2;
     }
 
@@ -210,7 +229,7 @@
 
     height: 55vh;
 
-    @include breakpoint('large+') {
+    @include breakpoint("large+") {
       height: 70vh;
     }
 
@@ -222,7 +241,7 @@
     height: 100%;
     width: auto;
 
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       height: auto;
       width: 100%;
     }
@@ -233,7 +252,7 @@
 
     opacity: 0;
     transition: transform 10s ease-in-out, opacity 500ms linear 9500ms;
-    
+
     z-index: -1;
 
     &--start {
@@ -253,15 +272,15 @@
       &--start {
         transform: translate3d(8px, 105px, 0px) scale(1.3);
 
-        @include breakpoint('medium+') {
+        @include breakpoint("medium+") {
           transform: translate3d(55px, 100px, 0px) scale(1.55);
         }
 
-        @include breakpoint('large+') {
+        @include breakpoint("large+") {
           transform: translate3d(15px, 150px, 0px) scale(1.6);
         }
 
-        @include breakpoint('xlarge+') {
+        @include breakpoint("xlarge+") {
           transform: translate3d(15px, 20px, 0px) scale(1.5);
         }
       }
@@ -269,15 +288,15 @@
       &--active {
         transform: translate3d(-8px, 105px, 0px) scale(1.35);
 
-        @include breakpoint('medium+') {
+        @include breakpoint("medium+") {
           transform: translate3d(35px, 100px, 0px) scale(1.6);
         }
 
-        @include breakpoint('large+') {
+        @include breakpoint("large+") {
           transform: translate3d(-15px, 140px, 0px) scale(1.65);
         }
 
-        @include breakpoint('xlarge+') {
+        @include breakpoint("xlarge+") {
           transform: translate3d(-15px, 20px, 0px) scale(1.55);
         }
       }
@@ -287,15 +306,15 @@
       &--start {
         transform: translate3d(0px, 80px, 0px) scale(1.1);
 
-        @include breakpoint('medium+') {
+        @include breakpoint("medium+") {
           transform: translate3d(25px, 100px, 0px) scale(1.8);
         }
 
-        @include breakpoint('large+') {
+        @include breakpoint("large+") {
           transform: translate3d(25px, 100px, 0px) scale(1.8);
         }
 
-        @include breakpoint('xlarge+') {
+        @include breakpoint("xlarge+") {
           transform: translate3d(25px, -70px, 0px) scale(1.15);
         }
       }
@@ -303,34 +322,33 @@
       &--active {
         transform: translate3d(-10px, 80px, 0px) scale(1.1);
 
-        @include breakpoint('medium+') {
+        @include breakpoint("medium+") {
           transform: translate3d(0px, 100px, 0px) scale(1.8);
         }
 
-        @include breakpoint('large+') {
+        @include breakpoint("large+") {
           transform: translate3d(0px, 100px, 0px) scale(1.8);
         }
 
-        @include breakpoint('xlarge+') {
+        @include breakpoint("xlarge+") {
           transform: translate3d(-25px, -70px, 0px) scale(1.15);
         }
       }
     }
 
-    &--2 {      
+    &--2 {
       &--start {
         transform: translate3d(20px, 80px, 0px) scale(1.2);
 
-
-        @include breakpoint('medium+') {
+        @include breakpoint("medium+") {
           transform: translate3d(20px, 50px, 0px) scale(1.5);
         }
 
-        @include breakpoint('large+') {
+        @include breakpoint("large+") {
           transform: translate3d(20px, 30px, 0px) scale(1.2);
         }
 
-        @include breakpoint('xlarge+') {
+        @include breakpoint("xlarge+") {
           transform: translate3d(20px, -60px, 0px) scale(1.1);
         }
       }
@@ -338,33 +356,33 @@
       &--active {
         transform: translate3d(20px, 100px, 0px) scale(1.25);
 
-        @include breakpoint('medium+') {
+        @include breakpoint("medium+") {
           transform: translate3d(20px, 45px, 0px) scale(1.55);
         }
 
-        @include breakpoint('large+') {
+        @include breakpoint("large+") {
           transform: translate3d(20px, 20px, 0px) scale(1.25);
         }
 
-        @include breakpoint('xlarge+') {
+        @include breakpoint("xlarge+") {
           transform: translate3d(20px, -60px, 0px) scale(1.15);
         }
       }
     }
 
-    &--3 {      
+    &--3 {
       &--start {
         transform: translate3d(10px, 20px, 0px) scale(1.3);
 
-        @include breakpoint('medium+') {
+        @include breakpoint("medium+") {
           transform: translate3d(10px, 50px, 0px) scale(1.7);
         }
 
-        @include breakpoint('large+') {
+        @include breakpoint("large+") {
           transform: translate3d(10px, -100px, 0px) scale(1.7);
         }
 
-        @include breakpoint('xlarge+') {
+        @include breakpoint("xlarge+") {
           transform: translate3d(10px, -250px, 0px) scale(1.2);
         }
       }
@@ -372,33 +390,33 @@
       &--active {
         transform: translate3d(10px, 20px, 0px) scale(1.35);
 
-        @include breakpoint('medium+') {
+        @include breakpoint("medium+") {
           transform: translate3d(10px, 50px, 0px) scale(1.75);
         }
 
-        @include breakpoint('large+') {
+        @include breakpoint("large+") {
           transform: translate3d(10px, -100px, 0px) scale(1.75);
         }
 
-        @include breakpoint('xlarge+') {
+        @include breakpoint("xlarge+") {
           transform: translate3d(10px, -230px, 0px) scale(1.25);
         }
       }
     }
 
-    &--4 {      
+    &--4 {
       &--start {
         transform: translate3d(-10px, 0px, 0px) scale(1.65);
 
-        @include breakpoint('medium+') {
+        @include breakpoint("medium+") {
           transform: translate3d(0px, 50px, 0px) scale(1.85);
         }
 
-        @include breakpoint('large+') {
+        @include breakpoint("large+") {
           transform: translate3d(0px, 100px, 0px) scale(1.45);
         }
 
-        @include breakpoint('xlarge+') {
+        @include breakpoint("xlarge+") {
           transform: translate3d(0px, -105px, 0px) scale(1.4);
         }
       }
@@ -406,15 +424,15 @@
       &--active {
         transform: translate3d(-10px, -10px, 0px) scale(1.6);
 
-        @include breakpoint('medium+') {
+        @include breakpoint("medium+") {
           transform: translate3d(0px, 50px, 0px) scale(1.75);
         }
 
-        @include breakpoint('large+') {
+        @include breakpoint("large+") {
           transform: translate3d(0px, 100px, 0px) scale(1.4);
         }
 
-        @include breakpoint('xlarge+') {
+        @include breakpoint("xlarge+") {
           transform: translate3d(0px, -80px, 0px) scale(1.3);
         }
       }
@@ -422,15 +440,15 @@
   }
 
   &__video-wrapper {
-      width: 100%;
-      height: 100%;
-      position: relative;
-      background: $color-white;
-      overflow: hidden;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: $color-white;
+    overflow: hidden;
 
-      &:after {
-        content: ' ';
-      }
+    &:after {
+      content: " ";
+    }
   }
 
   &__video {
@@ -439,9 +457,9 @@
     width: 200%;
 
     transform: translateX(-25%);
-    
-    @include breakpoint('medium+') {
-      width: 110%;      
+
+    @include breakpoint("medium+") {
+      width: 110%;
       transform: translateX(-5%);
     }
 
@@ -457,14 +475,13 @@
     bottom: $spaceSmall;
     pointer-events: auto;
     position: absolute;
-    z-index: #{map-get($zIndexes, 'heroCopy')};
-    
+    z-index: #{map-get($zIndexes, "heroCopy")};
 
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       bottom: $spaceMedium;
     }
 
-    @include breakpoint('large+') {
+    @include breakpoint("large+") {
       bottom: $spaceLarge;
     }
 
@@ -477,7 +494,7 @@
   &__supporting {
     font-size: 28px;
 
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       font-size: 32px !important;
     }
   }
@@ -485,7 +502,7 @@
   &__overlay {
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,0.1);
+    background-color: rgba(0, 0, 0, 0.1);
     position: absolute;
     top: 0;
     left: 0;

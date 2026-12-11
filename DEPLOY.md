@@ -4,19 +4,19 @@ collection.barnesfoundation.org runs on AWS: a CloudFront distribution in front 
 which runs the Express app (`server/`) and serves the built React front end. Deploys run in GitHub
 Actions. You don't need AWS access for a normal deploy.
 
-|                  | Dev                                         | Prod                                        |
-| ---------------- | ------------------------------------------- | ------------------------------------------- |
-| URL              | https://dev.collection.barnesfoundation.org | https://collection.barnesfoundation.org     |
-| Deployed by      | publishing a **pre-release**                | promoting it to a **release** + approval    |
-| Workflow         | Deploy dev (Lambda)                         | Deploy prod (Lambda)                        |
-| CloudFormation   | `barnes-collection-www-dev`                 | `barnes-collection-www-prod`                |
+|                | Dev                                         | Prod                                     |
+| -------------- | ------------------------------------------- | ---------------------------------------- |
+| URL            | https://dev.collection.barnesfoundation.org | https://collection.barnesfoundation.org  |
+| Deployed by    | publishing a **pre-release**                | promoting it to a **release** + approval |
+| Workflow       | Deploy dev (Lambda)                         | Deploy prod (Lambda)                     |
+| CloudFormation | `barnes-collection-www-dev`                 | `barnes-collection-www-prod`             |
 
 **Merging a PR into `main` does not deploy anything.**
 
 ## PR previews
 
 Every PR into `main` gets its own preview site at **`https://pr-<number>.preview.collection.barnesfoundation.org`**.
-The *PR preview* workflow builds and deploys it (about 5 minutes), runs the smoke test, and posts the link as a
+The _PR preview_ workflow builds and deploys it (about 5 minutes), runs the smoke test, and posts the link as a
 comment on the PR. Each push updates the same preview. Closing or merging the PR deletes it.
 
 - Previews run the PR's code (merged with `main`) against **dev's data and settings**.
@@ -29,7 +29,7 @@ comment on the PR. Each push updates the same preview. Closing or merging the PR
 2. **Choose a tag** → type a new one named for the version you plan to ship (e.g. `v2.0.4`).
    **Target:** `main`.
 3. Tick **Set as a pre-release**, then **Publish release**.
-4. **Actions** → *Deploy dev (Lambda)* runs automatically (about 5 minutes). Green means it deployed and
+4. **Actions** → _Deploy dev (Lambda)_ runs automatically (about 5 minutes). Green means it deployed and
    passed the smoke test.
 
 Dev stays on that build until the next pre-release.
@@ -37,7 +37,7 @@ Dev stays on that build until the next pre-release.
 ## Deploy to prod
 
 1. After QA on dev, open the same release, **untick "Set as a pre-release"**, and click **Update release**.
-2. **Actions** → *Deploy prod (Lambda)* starts and waits for approval. Leigh or Steve: open the run →
+2. **Actions** → _Deploy prod (Lambda)_ starts and waits for approval. Leigh or Steve: open the run →
    **Review deployments** → approve.
 3. About 5 minutes later, green means it deployed and passed the smoke test on the live site.
 
@@ -55,7 +55,7 @@ Prod always gets the exact commit that was tested on dev.
 
 ## Roll back prod
 
-Redeploy the previous release: Actions → *Deploy prod (Lambda)* → **Run workflow** → **Use workflow
+Redeploy the previous release: Actions → _Deploy prod (Lambda)_ → **Run workflow** → **Use workflow
 from:** the previous tag → approve.
 
 > ⚠️ **Never redeploy `v2.0.0`–`v2.0.2`.** Their workflow predates the prod domain setting, and running
@@ -70,9 +70,9 @@ at it. This needs AWS admin access; see "Emergency: back to Elastic Beanstalk" a
   Secrets Manager: `barnes-collection-www/dev` and `barnes-collection-www/prod`. After changing one,
   redeploy. CloudFormation only picks up a changed secret when something else in the deploy changes too;
   if the new value doesn't take effect, ask whoever manages AWS.
-- **Build-time settings** (`REACT_APP_*`) are in the *Build front end* step of each workflow file.
+- **Build-time settings** (`REACT_APP_*`) are in the _Build front end_ step of each workflow file.
 - **Runtime settings** are parameters in `template.yaml`. Prod's values are set in
-  `deploy-prod.yml` → *Deploy stack*.
+  `deploy-prod.yml` → _Deploy stack_.
 
 ## Analytics
 
@@ -82,7 +82,7 @@ GA4 and Hotjar run only on the live site, and are switched on by GitHub reposito
 ## Advanced-search dropdown data
 
 `public/resources/searchAssets.json` holds the advanced-search dropdown options and is committed to the
-repo. The *Refresh search assets* workflow regenerates it every Monday and opens a PR if anything
+repo. The _Refresh search assets_ workflow regenerates it every Monday and opens a PR if anything
 changed. Merge that PR, and the update ships with the next release.
 
 ## Where things live

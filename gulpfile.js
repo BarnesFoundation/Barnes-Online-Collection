@@ -1,10 +1,10 @@
-'use strict';
+"use strict";
 
-const { src, dest, series } = require('gulp');
-const zip = require('gulp-zip');
+const { src, dest, series } = require("gulp");
+const zip = require("gulp-zip");
 
 function build() {
-	return src(
+  return src(
     [
       "package.json",
       "package-lock.json",
@@ -15,7 +15,7 @@ function build() {
       "scripts/**",
       "src/artObjectTitles.json",
       "src/ensembleIndexes.js",
-      
+
       // We need the shared folder available from `src`
       "src/shared/**",
       ".ebextensions/**",
@@ -25,12 +25,7 @@ function build() {
 }
 
 function zipDist() {
-	return src('./dist/**', { dot: true })
-		.pipe(zip('dist.zip'))
-		.pipe(dest('./'));
+  return src("./dist/**", { dot: true }).pipe(zip("dist.zip")).pipe(dest("./"));
 }
 
-exports.default = series(
-	build,
-	zipDist
-)
+exports.default = series(build, zipDist);

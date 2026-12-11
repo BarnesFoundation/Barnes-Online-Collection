@@ -1,6 +1,6 @@
 # Collection site hosting: decisions and why
 
-The *why* behind the Lambda hosting setup, kept out of `DEPLOY.md` (which is the how-to). Each entry is
+The _why_ behind the Lambda hosting setup, kept out of `DEPLOY.md` (which is the how-to). Each entry is
 current as of its date; update or add an entry when a decision changes.
 
 ## Architecture (CS-67, Sept 2026)
@@ -26,7 +26,7 @@ current as of its date; update or add an entry when a decision changes.
   `X-CF-Secret` header CloudFront adds, so the raw function URL returns 403. Dev runs in development
   mode and doesn't check it.
 - **Secrets in AWS Secrets Manager** (`barnes-collection-www/<env>`), read by the template with
-  `{{resolve:secretsmanager}}`, so no deploy handles or stores a secret. The Wufoo *username* is the API
+  `{{resolve:secretsmanager}}`, so no deploy handles or stores a secret. The Wufoo _username_ is the API
   key, so it's a secret too.
 - **No static AWS keys.** `AWS_ACCESS_KEY`/`AWS_SECRET_KEY` are reserved env names in Lambda; the app's
   AWS SDK uses the Lambda execution role instead. `server/utils/pgClient.js` picks the role credentials
@@ -65,7 +65,7 @@ current as of its date; update or add an entry when a decision changes.
 ## PR previews (CS-82)
 
 - **One shared preview CloudFront, not one per PR.** A per-PR distribution would need a GitHub role that can
-  update and delete *any* distribution in the account: CloudFormation doesn't stamp its own (unforgeable) tag on
+  update and delete _any_ distribution in the account: CloudFormation doesn't stamp its own (unforgeable) tag on
   distributions, so there's no safe way to scope it. Since any same-repo PR branch can assume the preview role,
   that would let a PR change the prod CloudFront without the prod approval gate.
 - Instead, `infra/preview-edge.yaml` holds a wildcard cert, the `*.preview.collection.barnesfoundation.org`

@@ -1,23 +1,23 @@
-@import '../../scss/variables.scss';
-@import '../../scss/mixins.scss';
+@import "../../scss/variables.scss";
+@import "../../scss/mixins.scss";
 
 // Magic string so applied filters border matches box.
 .applied-filters {
   width: 100%;
   border: none;
 
-  @include breakpoint('medium-') {
+  @include breakpoint("medium-") {
     order: 1;
   }
 
-  @include breakpoint('large+') {
+  @include breakpoint("large+") {
     border-top: 1px solid $color-grey-super-light;
     width: 99.7%;
   }
 }
 
 .collection-filters-wrap {
-  @include breakpoint('medium-') {
+  @include breakpoint("medium-") {
     border-top: none;
     padding-bottom: 0;
     position: fixed;
@@ -27,12 +27,12 @@
     &__container {
       width: 100%;
       padding: 0;
-      display:flex;
+      display: flex;
       flex-flow: column;
 
       // Older browsers (do now support CSS Environment variables).
       height: 100%;
-      
+
       // Browsers which partially support CSS Environment variables (iOS 11.0-11.2).
       @supports (padding-top: constant(safe-area-inset-top)) {
         --safe-area-inset-top: constant(safe-area-inset-top);
@@ -48,29 +48,27 @@
 }
 
 .collection-filters-container {
-  @include breakpoint('medium-') {
+  @include breakpoint("medium-") {
     order: 2;
   }
 }
 
 .collection-filters {
-
   z-index: 4;
 
   display: flex;
-  
 
   width: 100%;
   white-space: nowrap;
   margin-bottom: 10px;
-  
-  @include breakpoint('medium+') {
+
+  @include breakpoint("medium+") {
     // overflow: hidden;
     padding-left: 0.3%; // Magic number to line up with masonry.
     padding-right: 0;
   }
 
-  @include breakpoint('large+') {
+  @include breakpoint("large+") {
     width: 99.7%;
     margin-bottom: 0;
     justify-content: center;
@@ -81,14 +79,14 @@
 
     // make it appear slightly more centered with the font
     margin-top: -0.08em;
-    
-    @include breakpoint ('medium+') {
+
+    @include breakpoint("medium+") {
       margin-right: 15px;
     }
   }
 
   .label {
-    margin-left: .5em;
+    margin-left: 0.5em;
   }
 
   .btn-collection-filter {
@@ -103,23 +101,22 @@
     @media screen and (max-width: 350px) {
       margin-right: 30px;
     }
-    
 
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       float: none;
       margin-right: 15px;
     }
 
-    @include breakpoint('large+') {
+    @include breakpoint("large+") {
       margin-right: 30px;
     }
-    
+
     background: white;
     border: none;
-  
+
     // border-bottom: 5px solid transparent;
 
-&:focus,        
+    &:focus,
     &.is-selected,
     &:hover,
     &:active {
@@ -130,7 +127,7 @@
         }
       }
     }
-    
+
     margin-left: 0;
     line-height: normal;
     cursor: pointer;
@@ -138,8 +135,8 @@
     .button-inner {
       &__text {
         display: none; // Hide text for mobile.
-        
-        @include breakpoint('medium+') {
+
+        @include breakpoint("medium+") {
           display: inline;
         }
       }
@@ -147,7 +144,7 @@
       &__content {
         border-top: 5px solid transparent;
 
-        @include breakpoint('large+') {
+        @include breakpoint("large+") {
           border-bottom: 5px solid transparent;
           border-top: none;
         }
@@ -155,8 +152,7 @@
       }
       text-align: left;
 
-
-      @include breakpoint('medium+') {
+      @include breakpoint("medium+") {
         text-align: center;
         margin-right: 10px;
       }
@@ -166,19 +162,19 @@
       white-space: nowrap;
       float: right;
 
-      @include breakpoint('medium+') {
+      @include breakpoint("medium+") {
         float: none;
       }
-      
+
       margin-right: 0;
 
       .button-inner {
         position: relative;
         padding-left: 35px;
-        
+
         text-align: right;
 
-        @include breakpoint('medium+') {
+        @include breakpoint("medium+") {
           text-align: center;
           padding-left: 15px;
         }
@@ -187,7 +183,7 @@
         &:before {
           display: block;
           left: 0;
-          content: ' ';
+          content: " ";
           position: absolute;
           height: $collection-filter-icon-font-size;
           border-left: 1px solid #dcdcdc;
@@ -195,11 +191,10 @@
 
           transform: translateY(-35%);
 
-          @include breakpoint('large+') {
+          @include breakpoint("large+") {
             transform: translateY(-50%);
           }
         }
-
 
         .collection-filter-icon {
           // use scale instead of a smaller font so that the
@@ -211,14 +206,14 @@
 
     &--applied {
       .button-inner__content {
-        @include breakpoint('medium-') {
+        @include breakpoint("medium-") {
           position: relative;
 
           &:after {
             display: block;
             left: 23px;
             top: 13px;
-            content: ' ';
+            content: " ";
             border-radius: 50%;
             position: absolute;
             background-color: $color-red-barnes;
@@ -237,16 +232,16 @@
 
 // This ensures same spacing for large screen devices.
 .collection-filters-set {
-  @include breakpoint('medium-') {
+  @include breakpoint("medium-") {
     border-bottom: 1px solid $color-grey-super-light;
   }
-  
-  @include breakpoint ('large+') {
+
+  @include breakpoint("large+") {
     height: 0;
     padding: 0;
 
     &--is-open {
-      border-bottom: none; 
+      border-bottom: none;
 
       min-height: 90px;
 
@@ -270,7 +265,7 @@
   align-items: center;
   justify-content: center;
 
-  @include breakpoint('small-') {
+  @include breakpoint("small-") {
     width: 400%;
     height: 55px;
     overflow-x: scroll;
@@ -292,16 +287,16 @@
       border-color: black;
     }
 
-    @include breakpoint('medium+') {
-      height: calc(100vw/20);
+    @include breakpoint("medium+") {
+      height: calc(100vw / 20);
     }
 
-    @include breakpoint('large+') {
+    @include breakpoint("large+") {
       height: 55px;
     }
 
     &:last-of-type {
-      @include breakpoint('medium-') {
+      @include breakpoint("medium-") {
         margin-right: 25px; // visual cue that color scroll has ended.
       }
     }
@@ -338,8 +333,8 @@
       &:last-child {
         // reset just the last child
         border-right-width: $collection-filter-border-size;
-        
-        @include breakpoint('medium-') {
+
+        @include breakpoint("medium-") {
           margin-right: 25px !important; // visual cue that color scroll has ended.
         }
       }
@@ -360,20 +355,20 @@
 
 .applied-filter-tags-container-wrap {
   @include clearfix();
-  
+
   width: 100%;
-  
+
   justify-content: space-between;
   align-items: center;
 
   padding-bottom: 15px;
 
-  @include breakpoint('medium+') {
+  @include breakpoint("medium+") {
     display: flex;
     padding-bottom: 30px;
   }
 
-  @include breakpoint('large+') {
+  @include breakpoint("large+") {
     padding-bottom: 40px;
   }
 
@@ -381,7 +376,7 @@
     width: 100%;
     margin-top: 10px;
 
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       margin-top: 0px;
       width: auto;
       margin-left: auto;

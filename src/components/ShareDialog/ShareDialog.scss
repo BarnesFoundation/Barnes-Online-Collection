@@ -1,56 +1,53 @@
-@import '../../scss/mixins.scss';
-@import '../../scss/variables.scss';
+@import "../../scss/mixins.scss";
+@import "../../scss/variables.scss";
 
 .share {
+  display: flex;
+  justify-content: center;
+  position: relative;
 
-    display: flex;
-    justify-content: center;
-    position: relative;
-
-    @include breakpoint('medium+') {
-
-        &--right {
-            float: right;
-            margin-left: calc(40% - 110px);
-        }
-
-        &--center {
-            float: none;
-        }
+  @include breakpoint("medium+") {
+    &--right {
+      float: right;
+      margin-left: calc(40% - 110px);
     }
+
+    &--center {
+      float: none;
+    }
+  }
 }
 
 .share-dialog {
-    background: white;
-    color: $color__copy--medium;
-    border: 1px solid $color__border;
-    padding: 30px;
-	width: 175px;
-    position: absolute;
-    top: -210px;
+  background: white;
+  color: $color__copy--medium;
+  border: 1px solid $color__border;
+  padding: 30px;
+  width: 175px;
+  position: absolute;
+  top: -210px;
 
-    text-align: left;
-    
-    z-index: 10;
+  text-align: left;
 
-    @include breakpoint('small-') {
-        left: calc(50% - 87.5px);
+  z-index: 10;
+
+  @include breakpoint("small-") {
+    left: calc(50% - 87.5px);
+  }
+
+  &__link {
+    text-decoration: none;
+    display: block;
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: 0;
+    color: $color__copy--light;
+    font: inherit;
+
+    &:hover {
+      color: $color__copy--dark;
+      cursor: pointer;
     }
-
-
-    &__link {
-        text-decoration: none;
-        display: block;
-        background: transparent;
-        border: none;
-        margin: 0;
-        padding: 0;
-        color: $color__copy--light;
-        font: inherit;
-
-        &:hover {
-            color: $color__copy--dark;
-            cursor: pointer;
-        }
-    }
+  }
 }

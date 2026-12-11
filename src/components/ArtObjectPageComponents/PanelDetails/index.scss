@@ -1,5 +1,5 @@
-@import '../../../scss/variables.scss';
-@import '../../../scss/_mixins.scss';
+@import "../../../scss/variables.scss";
+@import "../../../scss/_mixins.scss";
 
 .art-object-page__panel-details {
   .component-summary-table {
@@ -31,7 +31,7 @@
       margin-top: 0px !important;
     }
 
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       margin-top: 0 !important;
       margin-left: 20px !important;
 
@@ -41,7 +41,7 @@
     }
   }
 
-  @include breakpoint('medium+') {
+  @include breakpoint("medium+") {
     display: flex;
     flex-direction: row;
   }
@@ -49,12 +49,12 @@
 
 .panel-button {
   $self: &;
-  
+
   cursor: pointer;
-  
+
   height: 60px;
 
-  @include breakpoint('small-') {
+  @include breakpoint("small-") {
     width: 100%;
   }
 
@@ -108,7 +108,7 @@
   $self: &;
 
   display: none;
-  @include breakpoint('medium+') {
+  @include breakpoint("medium+") {
     display: block;
   }
 
@@ -135,7 +135,7 @@
     max-width: 100%;
   }
 
-  &__grid-image {    
+  &__grid-image {
     // overflow: hidden;
     cursor: pointer;
     position: relative;
@@ -146,7 +146,7 @@
     max-height: 90px;
 
     // TODO => Fix this design for working with shorter images.
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       width: 110px !important;
       height: auto;
       max-width: 110px;
@@ -210,7 +210,7 @@
   position: relative;
 
   &__img {
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       max-width: 85%;
     }
   }
@@ -224,7 +224,7 @@
     margin-top: 20px;
     margin-bottom: 10px;
 
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       margin-top: 0;
       margin-bottom: 0;
       position: absolute;
@@ -236,7 +236,7 @@
     line-height: 50px; // Match height of arrow buttons
     font-weight: bold;
 
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       display: none;
     }
   }
@@ -254,7 +254,7 @@
     padding-left: 0;
     padding-right: 0;
     margin: 0 !important; // Overwrite global .btn + .btn style.
-    
+
     min-width: 50px;
     width: 50px;
     height: 50px;
@@ -277,6 +277,6 @@
 // Adjust text up three pixels.
 .btn {
   &--vertically-center {
-    line-height: 54px
+    line-height: 54px;
   }
 }

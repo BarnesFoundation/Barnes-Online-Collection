@@ -1,5 +1,5 @@
-@import '../../scss/variables.scss';
-@import '../../scss/_mixins.scss';
+@import "../../scss/variables.scss";
+@import "../../scss/_mixins.scss";
 
 .component-art-object-grid {
   &__wrapper {
@@ -10,11 +10,11 @@
     margin-top: 15px;
     padding: 0;
 
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       margin-top: 30px;
     }
 
-    @include breakpoint('large+') {
+    @include breakpoint("large+") {
       margin-top: 0px;
     }
   }
@@ -47,19 +47,19 @@
 
   &[data-grid-style="full-size"] {
     // A full screen grid should default to exactly 4 columns on large screens.
-    @include breakpoint('large+') {
+    @include breakpoint("large+") {
       .masonry-grid-element {
         width: 25%;
       }
     }
 
-    @include breakpoint('medium-') {
+    @include breakpoint("medium-") {
       .masonry-grid-element {
         width: 33.33%;
       }
     }
 
-    @include breakpoint('small-') {
+    @include breakpoint("small-") {
       .masonry-grid-element {
         width: 50%;
       }
@@ -95,7 +95,7 @@
       }
 
       .art-object-caption {
-        padding: .25em 0 1em 0;
+        padding: 0.25em 0 1em 0;
       }
     }
   }
@@ -165,8 +165,8 @@
     width: 100%;
     text-align: center;
     margin-top: 80px;
-    
-    @include breakpoint('medium+') {
+
+    @include breakpoint("medium+") {
       margin-top: 100px;
     }
 
@@ -175,10 +175,10 @@
       background: $color-white;
       opacity: 1;
       transition: opacity 0.5s ease 0.5s;
-      
+
       min-width: 100%;
-      
-      @include breakpoint('medium+') {
+
+      @include breakpoint("medium+") {
         min-width: 25%;
       }
     }

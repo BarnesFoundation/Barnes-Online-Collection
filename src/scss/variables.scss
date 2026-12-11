@@ -1,6 +1,6 @@
-@import '../components-barnes-toolkit/scss/setup/_variables.scss';
-@import '../components-barnes-toolkit/scss/setup/_colors.scss';
-@import '../components-barnes-toolkit/scss/setup/_mixins.scss';
+@import "../components-barnes-toolkit/scss/setup/_variables.scss";
+@import "../components-barnes-toolkit/scss/setup/_colors.scss";
+@import "../components-barnes-toolkit/scss/setup/_mixins.scss";
 
 // colors
 $color-white: #ffffff;
@@ -25,8 +25,8 @@ $image-page-centered-perc: 65%;
 $color-site: $color-black;
 
 // from ../components-barnes-toolkit/scss/setup/_typography.scss
-$font-family: 'Calibre', sans-serif;
-$font_path: '/fonts/';
+$font-family: "Calibre", sans-serif;
+$font_path: "/fonts/";
 
 $border-style: 1px solid $color-border;
 $box-shadow-style: 0px 1px 4px $color-border;
@@ -62,7 +62,7 @@ $z-sticky-filter-tags: 10;
 // icon styles
 $collection-filter-item-margin: $block-margin-small;
 $collection-filter-icon-font-size: 1.75em;
-$collection-filter-icon-font-size-sm-scale: .8;
+$collection-filter-icon-font-size-sm-scale: 0.8;
 
 // plugin component styles
 // slider
@@ -83,22 +83,21 @@ $mobile-panel-width: calc(100vw - 50px);
 $mobile-filters-section-padding: 25px;
 $mobile-filters-pill-padding: 10px;
 
-
 // tooltip
 $tooltip-padding: 8px 14px;
 
 // mapbox
-$mapbox-aspect-ratio: .65;
+$mapbox-aspect-ratio: 0.65;
 $mapbox-controls-border: 2px solid $color-white;
 $mapbox-controls-size: 1.75em;
 
-$loading-overlay-opacity: .6;
+$loading-overlay-opacity: 0.6;
 
 // explicitly define header heights that are calculated in the styleguide
 // because we need them for the position: sticky elements
-$g-header-height-xsmall: #{map-get($headerHeights, 'xsmall')}; /* 1 */
-$g-header-height-medium: #{map-get($headerHeights, 'medium')}; /* 1 */
-$g-header-height-large: #{map-get($headerHeights, 'large')}; /* 1 */
-$g-header-height-xlarge: #{map-get($headerHeights, 'xlarge')}; /* 1 */
+$g-header-height-xsmall: #{map-get($headerHeights, "xsmall")}; /* 1 */
+$g-header-height-medium: #{map-get($headerHeights, "medium")}; /* 1 */
+$g-header-height-large: #{map-get($headerHeights, "large")}; /* 1 */
+$g-header-height-xlarge: #{map-get($headerHeights, "xlarge")}; /* 1 */
 
 $color-grey-light-accessibility: darken($color__copy--light, 10%);

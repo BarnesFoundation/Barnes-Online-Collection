@@ -1,5 +1,5 @@
-@import '../../scss/variables.scss';
-@import '../../scss/mixins.scss';
+@import "../../scss/variables.scss";
+@import "../../scss/mixins.scss";
 
 .g-footer {
   // a regular container is not full-bleed for large screen sizes
@@ -7,7 +7,8 @@
     background: $color-grey-ultra-light-2;
   }
 
-  &__a17 { // Make sure footer bump does not wrap.
+  &__a17 {
+    // Make sure footer bump does not wrap.
     white-space: nowrap;
   }
 
@@ -42,7 +43,7 @@
 
   // Take some padding from the col wrapper
   // to give each stacked col some padding of its own.
-  @include breakpoint('small-') {
+  @include breakpoint("small-") {
     margin-bottom: 100px;
 
     .m-block.m-block__columns {
@@ -54,7 +55,7 @@
     }
   }
 
-  @include breakpoint('medium') {
+  @include breakpoint("medium") {
     margin-bottom: 80px;
   }
 
@@ -77,7 +78,7 @@
 
   margin-top: 20px;
 
-  @include breakpoint('large+') {
+  @include breakpoint("large+") {
     flex-direction: row;
     margin-top: 0;
   }
@@ -91,12 +92,11 @@
   margin-top: 0;
 }
 
-
 // This class is to keep input width at 100% for mobile.
 .input-width {
   font-family: $font-family;
-  
-  @include breakpoint('small-') {
+
+  @include breakpoint("small-") {
     width: calc(100% - 60px);
   }
 }
@@ -105,13 +105,13 @@
 // and button width for 100% if need be for mobile.
 .btn {
   &--icon {
-    @include breakpoint('small-') {
+    @include breakpoint("small-") {
       max-width: 60px;
     }
   }
 
   &--100 {
-    @include breakpoint('small-') {
+    @include breakpoint("small-") {
       min-width: 100%;
     }
   }
@@ -124,18 +124,17 @@
 @mixin getImageHeight() {
   min-height: 240px;
 
-  @include breakpoint('medium+') {
+  @include breakpoint("medium+") {
     min-height: 317px;
   }
 
-  @include breakpoint('large+') {
+  @include breakpoint("large+") {
     min-height: 354px;
   }
 }
 
 /* Change a17 event card to match redesign. */
 .m-card-event {
-
   &__media-link {
     @include getImageHeight();
 

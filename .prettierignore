@@ -5,3 +5,10 @@ node_modules/
 src/components-barnes-toolkit/
 *.min.js
 package-lock.json
+# Whole-repo format pass (CS-94 follow-up): leave these as they are.
+# CloudFormation / GitHub Actions YAML: reformatting deploy templates isn't worth the risk.
+*.yml
+*.yaml
+# Generated data, and package.json (npm rewrites it with its own formatting).
+src/artObjectTitles.json
+package.json

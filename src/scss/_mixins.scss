@@ -1,7 +1,7 @@
 // import setup/_variables too here
 // because setup/_mixins doesn't seem to explicitly declare that dependency
-@import '../components-barnes-toolkit/scss/setup/_variables.scss';
-@import '../components-barnes-toolkit/scss/setup/_mixins.scss';
+@import "../components-barnes-toolkit/scss/setup/_variables.scss";
+@import "../components-barnes-toolkit/scss/setup/_mixins.scss";
 
 // add Mixins here
 @mixin stacking-btn-margin-fix() {
@@ -19,15 +19,15 @@
   top: $g-header-height-xsmall;
 
   // match the header heights in the styleguide
-  @include breakpoint('medium+') {
+  @include breakpoint("medium+") {
     top: $g-header-height-medium;
   }
 
-  @include breakpoint('large+') {
+  @include breakpoint("large+") {
     top: $g-header-height-large;
   }
 
-  @include breakpoint('xlarge+') {
+  @include breakpoint("xlarge+") {
     top: $g-header-height-xlarge;
   }
 }
@@ -37,14 +37,14 @@
   overflow-y: scroll;
 
   &::-webkit-scrollbar {
-      width: 22px;
+    width: 22px;
   }
 
   &::-webkit-scrollbar-thumb {
-      border-radius: 10px;
-      min-height: 120px;
-      background-color: $color-border;
-      border: solid 8px $border;
+    border-radius: 10px;
+    min-height: 120px;
+    background-color: $color-border;
+    border: solid 8px $border;
   }
 }
 

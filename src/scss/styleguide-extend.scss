@@ -1,11 +1,10 @@
-@import './variables.scss';
-@import './mixins.scss';
-@import './focus.scss';
-@import './style-components/loading-icon.scss';
-@import './style-components/nav.scss';
+@import "./variables.scss";
+@import "./mixins.scss";
+@import "./focus.scss";
+@import "./style-components/loading-icon.scss";
+@import "./style-components/nav.scss";
 
 html {
-
   overflow-y: scroll;
 
   &.modal-open,
@@ -19,7 +18,7 @@ html {
     }
 
     // This adds a scrollbar to the grid results section on the landing page, which will keep width uniform across OS.
-    // This prevents masonry elements from shifting on modal close. 
+    // This prevents masonry elements from shifting on modal close.
     .component-art-object-grid-results {
       &--landing-page {
         overflow-y: scroll;
@@ -86,7 +85,7 @@ li {
 .btn {
   &:focus {
     border-color: $color-grey-light;
-    color: $color-grey-dark
+    color: $color-grey-dark;
   }
 }
 
@@ -101,12 +100,12 @@ li {
 
 // do our best to use a custom break to make text look like the mock.
 // but let smaller screen sizes wrap as they need to
-@include breakpoint('large-') {
+@include breakpoint("large-") {
   .large-only {
     display: none;
   }
 }
-@include breakpoint('small-') {
+@include breakpoint("small-") {
   .medium-and-up {
     display: none;
   }
@@ -175,7 +174,7 @@ li {
 }
 
 // use body just to give it css weight
-body .g-footer__details  {
+body .g-footer__details {
   .h2 {
     color: $color-grey-light-accessibility;
   }

@@ -1,20 +1,20 @@
-@import '../../../scss/variables.scss';
-@import '../../../scss/mixins.scss';
+@import "../../../scss/variables.scss";
+@import "../../../scss/mixins.scss";
 
-@import '../../../components/ArtObjectPageComponents/PanelDetails/index.scss';
-@import '../../../components/ArtObjectPageComponents/PanelEnsemble/index.scss';
-@import '../../../components/ArtObjectPageComponents/PanelVisuallyRelated/index.scss';
+@import "../../../components/ArtObjectPageComponents/PanelDetails/index.scss";
+@import "../../../components/ArtObjectPageComponents/PanelEnsemble/index.scss";
+@import "../../../components/ArtObjectPageComponents/PanelVisuallyRelated/index.scss";
 
 .modal-open {
   .component-art-object-page-shell {
-    @include breakpoint('small-') {
+    @include breakpoint("small-") {
       margin-top: 0px;
     }
   }
 }
 
 .component-art-object-page-shell {
-  @include breakpoint('small-') {
+  @include breakpoint("small-") {
     margin-top: 50px; // Increase top margin for Buy Tickets section.
 
     // fix style of how columns stack
@@ -49,7 +49,7 @@
       font-size: 32px;
       line-height: 35px;
 
-      @include breakpoint('medium+') {
+      @include breakpoint("medium+") {
         font-size: 38px;
         line-height: 45px;
       }
@@ -58,11 +58,11 @@
     &--top {
       margin-top: 25px;
 
-      @include breakpoint('medium+') {
+      @include breakpoint("medium+") {
         margin-top: 30px;
       }
 
-      @include breakpoint('large+') {
+      @include breakpoint("large+") {
         margin-top: 40px;
       }
     }
@@ -71,7 +71,7 @@
       font-size: 25px;
       line-height: 30px;
 
-      @include breakpoint('medium+') {
+      @include breakpoint("medium+") {
         font-size: 30px;
         line-height: 40px;
       }
@@ -94,7 +94,7 @@
 
   .art-object__image-container {
     // don't use this on mobile
-    @include breakpoint('medium+') {
+    @include breakpoint("medium+") {
       @include set-top-header-height();
       position: sticky;
     }
@@ -104,15 +104,15 @@
       margin-top: -$g-header-height-xsmall;
       padding-top: $g-header-height-xsmall;
       // match the header heights in the styleguide
-      @include breakpoint('medium+') {
+      @include breakpoint("medium+") {
         margin-top: -$g-header-height-medium;
         padding-top: $g-header-height-medium;
       }
-      @include breakpoint('large+') {
+      @include breakpoint("large+") {
         margin-top: -$g-header-height-large;
         padding-top: $g-header-height-large;
       }
-      @include breakpoint('xlarge+') {
+      @include breakpoint("xlarge+") {
         margin-top: -$g-header-height-xlarge;
         padding-top: $g-header-height-xlarge;
       }
@@ -131,7 +131,7 @@
 
     .filter-tag-text {
       margin: 0;
-      margin-left: .5em;
+      margin-left: 0.5em;
     }
 
     .applied-filter-tag {
@@ -203,7 +203,7 @@
   position: relative;
 
   &:after {
-    content: ' ';
+    content: " ";
     text-align: right;
     width: calc(100% + 5px);
 
@@ -216,7 +216,7 @@
 
   &:hover {
     &:after {
-      content: ' ';
+      content: " ";
       text-align: right;
       width: calc(100% + 5px);
 
@@ -260,12 +260,12 @@
   font-weight: 700;
 
   font-size: 18px;
-  
-  @include breakpoint('medium+') {
+
+  @include breakpoint("medium+") {
     font-size: 20px;
   }
 
-  @include breakpoint('large+') {
+  @include breakpoint("large+") {
     font-size: 24px;
   }
 

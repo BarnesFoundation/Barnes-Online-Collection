@@ -1,13 +1,13 @@
-@import '../../scss/variables.scss';
-@import '../../scss/_mixins.scss';
+@import "../../scss/variables.scss";
+@import "../../scss/_mixins.scss";
 
 .osd-zoom {
   $self: &;
-  
+
   height: 400px;
   position: relative;
 
-  @include breakpoint('medium+') {
+  @include breakpoint("medium+") {
     margin-left: 7.5%;
     margin-right: 7.5%;
     width: 85%;
@@ -21,7 +21,7 @@
 
   &__button-group {
     position: absolute;
-    
+
     bottom: 10px;
     z-index: 4;
 
@@ -43,7 +43,7 @@
     justify-content: center;
 
     margin: 0 6px;
-  
+
     background-color: $color-grey-light;
     border: $mapbox-controls-border;
 
@@ -51,7 +51,7 @@
       cursor: pointer;
     }
   }
-  
+
   &__button-content {
     display: block;
 
@@ -63,7 +63,7 @@
       color: $color-grey-dark;
       height: 16px;
     }
-    
+
     &--minus {
       height: 26px;
     }
@@ -71,9 +71,7 @@
     &--full-screen {
       height: 20px;
     }
-
   }
-
 }
 
 .zoom {
@@ -91,12 +89,11 @@
 
   width: 100%;
 
-  @include breakpoint('medium+') {
+  @include breakpoint("medium+") {
     margin-left: 7.5%;
     margin-right: 7.5%;
     width: 85%;
   }
-  
 
   z-index: 1;
   background-color: $color-grey-dark;
@@ -130,8 +127,6 @@
       margin: 0;
       opacity: 0.8;
 
-      
-
       a {
         // position: absolute;
         border-radius: 0;
@@ -141,10 +136,8 @@
         width: auto;
         height: $mapbox-controls-size;
         width: $mapbox-controls-size;
-        
-        background-color: $color-grey-light;
 
-        
+        background-color: $color-grey-light;
 
         &.leaflet-disabled {
           color: $color-grey-medium;

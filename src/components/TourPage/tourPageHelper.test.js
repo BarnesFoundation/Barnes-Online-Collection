@@ -1,10 +1,14 @@
-import { sortObjectsByRoom, formatTourData, parseTourObject } from "./tourPageHelper";
+import {
+  sortObjectsByRoom,
+  formatTourData,
+  parseTourObject,
+} from "./tourPageHelper";
 import { DEFAULT_ROOM_ORDER } from "../../constants";
 import { getObjectMetaDataHtml } from "../ArtObjectPageComponents/PanelVisuallyRelated";
 
 const data = require("../../../server/constants/tours/test");
 const objectsCopy = data["tourData"]["collectionObjects"];
-const objects = data["objects"]
+const objects = data["objects"];
 
 describe("sortObjectsByRoom", () => {
   const objByRoom = sortObjectsByRoom(objects, objectsCopy);
@@ -66,7 +70,12 @@ describe("formatTourData", () => {
   });
 
   it("should properly format room data object when room numbers are not included", () => {
-    const tourData = formatTourData(DEFAULT_ROOM_ORDER, objects, objectsCopy, false);
+    const tourData = formatTourData(
+      DEFAULT_ROOM_ORDER,
+      objects,
+      objectsCopy,
+      false
+    );
     expect(tourData[0].header).toBe(undefined);
     expect(tourData[0].content.length).toBe(8);
     expect(tourData.length).toBe(1);
