@@ -1,20 +1,31 @@
 @import "../../scss/variables.scss";
 @import "../../scss/mixins.scss";
 
-.not-found {
-  position: sticky;
-  top: #{map-get($headerHeights, "xsmall")}; /* 1 */
-  z-index: #{map-get($zIndexes, "header")};
+/**
+ * The site header is fixed. Below medium it is opaque, so the banner has to start underneath it.
+ * From medium up it turns transparent over the image the way the site's other heroes expect, so
+ * the banner stays full-bleed there and only the copy moves clear of the header band.
+ */
+.app-not-found-page {
+  .m-shopify-404 {
+    margin-top: #{map-get($headerHeights, "xsmall")};
 
-  @include breakpoint("medium+") {
-    top: #{map-get($headerHeights, "medium")}; /* 1 */
+    @include breakpoint("medium+") {
+      margin-top: 0;
+    }
   }
 
-  @include breakpoint("large+") {
-    top: #{map-get($headerHeights, "large")}; /* 1 */
-  }
+  .m-shopify-404__copy {
+    @include breakpoint("medium+") {
+      top: calc(50% + #{map-get($headerHeights, "medium")} / 2);
+    }
 
-  @include breakpoint("xlarge+") {
-    top: #{map-get($headerHeights, "xlarge")}; /* 1 */
+    @include breakpoint("large+") {
+      top: calc(50% + #{map-get($headerHeights, "large")} / 2);
+    }
+
+    @include breakpoint("xlarge+") {
+      top: calc(50% + #{map-get($headerHeights, "xlarge")} / 2);
+    }
   }
 }
