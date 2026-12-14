@@ -9,6 +9,7 @@ import SiteHtmlHelmetHead from "../SiteHtmlHelmetHead";
 import HtmlClassManager from "../HtmlClassManager";
 import ArtObjectPageShell from "../ArtObjectPageComponents/ArtObjectPageShell";
 import Footer from "../Footer/Footer";
+import NotFound from "../NotFound/notFound";
 import { trackEvent } from "../../analytics";
 import "./artObjectPage.css";
 
@@ -58,6 +59,18 @@ class ArtObjectPage extends Component {
 
   render() {
     const object = this.props.object;
+
+    const { requestObjectId } = this.state;
+    // The flag has to name the id in the URL, or one left over from an earlier one would show the
+    // 404 view over an object that is still loading. A URL whose id is not a number never matches
+    // an object either, so it needs no lookup.
+    if (
+      Number.isNaN(requestObjectId) ||
+      object.notFoundId === requestObjectId
+    ) {
+      return <NotFound />;
+    }
+
     const metaTags = getMetaTagsFromObject(object);
 
     return (
