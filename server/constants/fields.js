@@ -1,9 +1,9 @@
 const BARNES_SETTINGS = {
   // How many visually-related objects a response returns.
   relatedResultSize: 25,
-  // The candidate pool the slider picks from. It has to stay comfortably larger than
-  // relatedResultSize: when the pool is no bigger, the "more similar" and "more surprising"
-  // slices meet and cover all of it, so every slider position returns the same objects.
+  // The candidate pool the slider slides a window through. It has to stay comfortably larger
+  // than relatedResultSize, or the window has nowhere to go and every slider position returns
+  // the same objects.
   relatedPoolSize: 150,
 };
 

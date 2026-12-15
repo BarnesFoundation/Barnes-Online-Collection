@@ -2,11 +2,15 @@
  * Picks the objects a visually-related response returns.
  *
  * `sorted` is the candidate pool ordered by visual distance, nearest first. `dissimilarPercent`
- * is where the slider sits: 0 is "More similar", 100 is "More surprising". That share of the
- * result comes off the far end of the pool and the rest off the near end.
+ * is where the slider sits: 0 is "More similar", 100 is "More surprising". The result is a
+ * window of `resultSize` candidates slid that far through the pool, so every position shows a
+ * different set and the set changes gradually as the slider moves.
  *
- * The pool must be larger than `resultSize`. When it is not, the near and far slices meet and
- * cover the whole pool, so every slider position returns the same objects.
+ * Taking a share from each end instead looks stuck: the nearest candidates keep leading the
+ * list, and only its tail changes until the slider reaches the very end.
+ *
+ * The pool must be larger than `resultSize`, or the window has nowhere to slide and every
+ * position returns the same objects.
  *
  * @param {Array} sorted - candidates, nearest first
  * @param {number|string} dissimilarPercent - 0..100; anything unparseable falls back to 50,
@@ -19,15 +23,10 @@ const pickRelated = (sorted, dissimilarPercent, resultSize) => {
   const percent = Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 50;
 
   const size = Math.max(0, Math.min(resultSize, sorted.length));
-  const dissimilarCount = Math.round((size * percent) / 100);
-  const similarCount = size - dissimilarCount;
+  const start = Math.round(((sorted.length - size) * percent) / 100);
 
-  // slice(-0) is slice(0), the whole array, so the most-similar end has to short-circuit.
-  const dissimilar = dissimilarCount > 0 ? sorted.slice(-dissimilarCount) : [];
-
-  // The two counts add up to `size`, which is never more than the pool, so the slices cannot
-  // overlap and no object can appear twice.
-  return sorted.slice(0, similarCount).concat(dissimilar);
+  // One contiguous window, so an object can never appear twice.
+  return sorted.slice(start, start + size);
 };
 
 module.exports = { pickRelated };

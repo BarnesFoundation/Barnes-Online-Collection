@@ -146,8 +146,12 @@ for p in 0 50 100; do
   [ "$n" = "$u" ] || fail "/api/related repeats objects at ${p}% dissimilar ($n returned, $u distinct)"
   rel="$rel$set"$'\n'
 done
-[ "$(sed -n 1p <<<"$rel")" != "$(sed -n 3p <<<"$rel")" ] \
-  || fail "visually-similar slider: the two ends return the same objects"
-echo "ok   visually-similar slider (ends differ, no repeats)"
+near=$(sed -n 1p <<<"$rel"); mid=$(sed -n 2p <<<"$rel"); far=$(sed -n 3p <<<"$rel")
+[ "$near" != "$far" ] || fail "visually-similar slider: the two ends return the same objects"
+# The middle has to move too. The first fix only grew a tail off the far end, so the nearest
+# objects still led every result and the grid looked stuck until the slider hit 100%.
+[ "$near" != "$mid" ] || fail "visually-similar slider: halfway matches the 'more similar' end"
+[ "$mid" != "$far" ] || fail "visually-similar slider: halfway matches the 'more surprising' end"
+echo "ok   visually-similar slider (every position differs, no repeats)"
 
 echo "SMOKE OK: $BASE"

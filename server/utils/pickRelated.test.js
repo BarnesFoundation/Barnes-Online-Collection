@@ -1,7 +1,7 @@
 const { pickRelated } = require("./pickRelated");
 
-// A pool of 100, nearest first, so the ends are easy to read: 0 is the most similar.
-const pool = Array.from({ length: 100 }, (_, i) => i);
+// A pool of 150, nearest first, so the window's position is easy to read: 0 is the most similar.
+const pool = Array.from({ length: 150 }, (_, i) => i);
 
 describe("pickRelated", () => {
   it("returns the nearest candidates at the 'More similar' end", () => {
@@ -12,21 +12,27 @@ describe("pickRelated", () => {
     expect(pickRelated(pool, 100, 25)).toEqual(pool.slice(-25));
   });
 
-  it("mixes both ends in the middle", () => {
-    const picked = pickRelated(pool, 50, 25);
-    expect(picked).toHaveLength(25);
-    expect(picked.slice(0, 12)).toEqual(pool.slice(0, 12));
-    expect(picked.slice(12)).toEqual(pool.slice(-13));
+  it("sits in the middle of the pool halfway along", () => {
+    expect(pickRelated(pool, 50, 25)).toEqual(pool.slice(63, 88));
   });
 
-  it("moves the result as the slider moves", () => {
-    const seen = [0, 25, 50, 75, 100].map((p) =>
+  // The bug behind the ticket: the grid has to change wherever the slider is, not only at the
+  // far end. Taking a share from each end left the nearest candidates leading every result.
+  it("changes the whole result at every step, not just its tail", () => {
+    const steps = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+    const firsts = steps.map((p) => pickRelated(pool, p, 25)[0]);
+    expect(new Set(firsts).size).toBe(steps.length);
+    expect(firsts).toEqual([...firsts].sort((a, b) => a - b));
+  });
+
+  it("gives a different set at every step", () => {
+    const seen = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((p) =>
       JSON.stringify(pickRelated(pool, p, 25))
     );
     expect(new Set(seen).size).toBe(seen.length);
   });
 
-  it("never repeats an object, including at the most-similar end", () => {
+  it("never repeats an object, at either end or in between", () => {
     for (const percent of [0, 10, 50, 90, 100]) {
       const picked = pickRelated(pool, percent, 25);
       expect(picked).toHaveLength(25);
@@ -34,17 +40,19 @@ describe("pickRelated", () => {
     }
   });
 
-  it("cannot repeat an object when the pool is only as big as the result", () => {
+  it("returns what there is when the pool cannot fill the result", () => {
+    expect(pickRelated([1, 2, 3], 0, 25)).toEqual([1, 2, 3]);
+    expect(pickRelated([1, 2, 3], 100, 25)).toEqual([1, 2, 3]);
+    expect(pickRelated([], 50, 25)).toEqual([]);
+  });
+
+  it("stands still, without repeating, when the pool is only as big as the result", () => {
     const small = pool.slice(0, 25);
     for (const percent of [0, 50, 100]) {
       const picked = pickRelated(small, percent, 25);
+      expect(picked).toEqual(small);
       expect(new Set(picked).size).toBe(picked.length);
     }
-  });
-
-  it("returns what there is when the pool is smaller than the result", () => {
-    expect(pickRelated([1, 2, 3], 0, 25)).toEqual([1, 2, 3]);
-    expect(pickRelated([], 50, 25)).toEqual([]);
   });
 
   it("clamps a percent outside 0..100", () => {
