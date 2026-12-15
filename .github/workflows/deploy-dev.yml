@@ -99,6 +99,7 @@ jobs:
             --parameter-overrides EnvName=dev \
               "VpcSubnetIds=$VPC_SUBNET_IDS" "VpcSecurityGroupIds=$VPC_SECURITY_GROUP_IDS"               "DomainName=$DOMAIN_NAME" "AcmCertificateArn=$ACM_CERT_ARN" \
               "BuildId=$BUILD_ID" \
+              SearchBackend=v2 \
             --tags project=barnes-online-collection env=dev \
             --no-fail-on-empty-changeset
 
