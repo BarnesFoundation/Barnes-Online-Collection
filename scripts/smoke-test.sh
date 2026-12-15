@@ -133,4 +133,21 @@ code=$(tail -n1 <<<"$obj")
 grep -q '<div id="root">' <<<"$obj" || fail "missing object id did not serve the app shell: $(head -c 200 <<<"$obj")"
 echo "ok   missing object id -> 404 app shell"
 
+# The visually-similar slider. Its two ends have to return different objects, and no position may
+# repeat one. Both broke when the candidate pool was no bigger than the response: the ends met in
+# the middle of the pool, so every position returned the same objects, and the most-similar end
+# returned each of them twice.
+rel=""
+for p in 0 50 100; do
+  ids=$(curl -sS -m 60 "$BASE/api/related?objectID=7069&dissimilarPercent=$p" \
+    | jq -r '[.hits.hits[]._id] | "\(length) \(unique | length) \(sort | join(","))"')
+  n=$(cut -d' ' -f1 <<<"$ids"); u=$(cut -d' ' -f2 <<<"$ids"); set=$(cut -d' ' -f3- <<<"$ids")
+  [ "$n" -gt 0 ] || fail "/api/related returned no objects at ${p}% dissimilar"
+  [ "$n" = "$u" ] || fail "/api/related repeats objects at ${p}% dissimilar ($n returned, $u distinct)"
+  rel="$rel$set"$'\n'
+done
+[ "$(sed -n 1p <<<"$rel")" != "$(sed -n 3p <<<"$rel")" ] \
+  || fail "visually-similar slider: the two ends return the same objects"
+echo "ok   visually-similar slider (ends differ, no repeats)"
+
 echo "SMOKE OK: $BASE"
