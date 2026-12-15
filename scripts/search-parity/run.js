@@ -1,5 +1,5 @@
 // CS-66 parity harness: runs every case in cases.js against prod ElasticSearch (through the live site's
-// /api/search) and against the V2 translator (pgSearch.js on Postgres V2, read-only login), then writes a
+// /api/search) and against the V2 translator (server/services/pgSearchService.js on Postgres V2, read-only login), then writes a
 // report. READ-ONLY on both sides.
 //
 //   PG_HOST=… PG_USER=… PG_PASSWORD=… PG_DATABASE=postgres node scripts/search-parity/run.js [out.md]
@@ -8,7 +8,8 @@
 process.env.PG_SEARCH_MAX_SIZE = process.env.PG_SEARCH_MAX_SIZE || "10000"; // compare whole result sets
 const fs = require("fs");
 const { Pool } = require("pg");
-const pg = require("./pgSearch");
+// The site's own V2 search service, so the harness tests exactly what ships.
+const pg = require("../../server/services/pgSearchService");
 const { cases } = require("./cases");
 
 const SITE = process.env.SITE || "https://collection.barnesfoundation.org";
@@ -130,7 +131,7 @@ const pct = (a, b) => (b ? Math.round((100 * a) / b) : 100);
   L.push(
     `# CS-66 search parity: prod ElasticSearch vs V2 translator`,
     "",
-    `Run ${new Date().toISOString()} · ES = ${SITE}/api/search · V2 = scripts/search-parity/pgSearch.js on Postgres V2 (read-only).`,
+    `Run ${new Date().toISOString()} · ES = ${SITE}/api/search · V2 = server/services/pgSearchService.js on Postgres V2 (read-only).`,
     ""
   );
   L.push(
