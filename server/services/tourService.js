@@ -1,5 +1,5 @@
 const tours = require("../constants/tours");
-const elasticSearchService = require("./elasticSearchService");
+const searchBackend = require("./searchBackend");
 const graphQLClient = require("../utils/graphCmsClient");
 
 const formatSearchBody = (tour) => {
@@ -48,7 +48,7 @@ const getTourObjects = async (tourId, tourData) => {
   // Return the tour data except for the test tour
   if (tourId !== "test-tour" && tourId !== "test") {
     const body = formatSearchBody(tourData);
-    const esRes = await elasticSearchService.performSearch(body);
+    const esRes = await searchBackend.performSearch(body);
     const objects = esRes.hits.hits;
     const tour = { tourData, objects };
     return tour;

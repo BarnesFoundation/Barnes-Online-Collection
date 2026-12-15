@@ -3,6 +3,8 @@
 # EXPECT_RENDITIONS=true (default) requires Postgres V2 carousel renditions on search hits; set it to
 # false for an env running with EnablePostgresV2=false (prod until CS-55 is activated), which then
 # asserts there are none.
+# EXPECT_SEARCH_BACKEND=v2 requires search to be answered by the Postgres V2 store (SEARCH_BACKEND=v2);
+# the default, es, asserts it was not.
 #
 # Covers the paths that have actually broken before:
 #   - POST /api/search (the object grid) — CloudFront OAC once rejected POST bodies while GET worked
@@ -54,6 +56,17 @@ post=$(curl -sS -m 60 -X POST "$BASE/api/search" -H 'Content-Type: application/j
 n=$(jq -r '.hits.total.value // 0' <<<"$post")
 [ "$n" -gt 0 ] || fail "POST /api/search returned no hits: $(head -c 300 <<<"$post")"
 echo "ok   POST /api/search ($n hits)"
+
+# Which store answered search. A V2 stack marks its responses with x-search-backend: v2; an
+# ElasticSearch one sends no such header. EXPECT_SEARCH_BACKEND=v2 (PR previews) requires the marker.
+sb=$(curl -sS -o /dev/null -D - -m 60 -X POST "$BASE/api/search" -H 'Content-Type: application/json' -d "{\"body\":$q}" \
+  | tr -d '\r' | awk -F': ' 'tolower($1)=="x-search-backend"{print $2}')
+if [ "${EXPECT_SEARCH_BACKEND:-es}" = "v2" ]; then
+  [ "$sb" = "v2" ] || fail "search was not answered by Postgres V2 (x-search-backend='$sb'; SEARCH_BACKEND not v2?)"
+else
+  [ -z "$sb" ] || fail "search answered by '$sb' but this env should use ElasticSearch"
+fi
+echo "ok   search backend: ${sb:-es}"
 
 # The `renditions` key is always set (empty when the V2 read fails or is disabled), so count real ones
 # over a wide sample: only a few percent of objects have carousel images.

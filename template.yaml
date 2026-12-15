@@ -119,6 +119,14 @@ Parameters:
       Postgres V2 carousel renditions (CS-55). "false" omits the PG_* settings entirely, so the app's
       V2 read fails fast and it serves the primary image only, which is prod's behavior today (CS-55 is
       shipped but not activated on prod). Activating CS-55 on prod is its own, later step.
+  SearchBackend:
+    Type: String
+    AllowedValues: ["es", "v2"]
+    Default: "es"
+    Description: >
+      Where the site's collection reads (search, object pages, related works, tours, artist suggestions)
+      come from: "es" = ElasticSearch, as before; "v2" = the Postgres V2 store, which needs
+      EnablePostgresV2=true. Roll back by setting it to "es".
   WufooSubdomain:
     Type: String
     Default: ""
@@ -190,6 +198,14 @@ Parameters:
       "false" deploys only the Lambda + function URL, no distribution. PR previews use it: they are served
       by the one shared preview distribution in infra/preview-edge.yaml, which routes pr-<n>.preview... here.
 
+Rules:
+  # SearchBackend=v2 reads from Postgres, so refuse a stack that would leave the PG_* settings out.
+  V2SearchNeedsPostgres:
+    RuleCondition: !Equals [!Ref SearchBackend, "v2"]
+    Assertions:
+      - Assert: !Equals [!Ref EnablePostgresV2, "true"]
+        AssertDescription: SearchBackend=v2 needs EnablePostgresV2=true.
+
 Conditions:
   HasCustomDomain: !Not [!Equals [!Ref DomainName, ""]]
   # The cert is decoupled from the alias so a distribution can hold the cert BEFORE it takes the alias,
@@ -244,6 +260,8 @@ Resources:
           PG_SCHEMA: !If [UsePostgresV2, !Ref PgSchema, !Ref "AWS::NoValue"]
           PG_USER: !If [UsePostgresV2, !Ref PgUser, !Ref "AWS::NoValue"]
           PG_IAM_AUTH: !If [UsePostgresV2, "true", !Ref "AWS::NoValue"]
+          # es | v2: where the collection reads come from (server/services/searchBackend.js)
+          SEARCH_BACKEND: !Ref SearchBackend
           # ElasticSearch (Elastic Cloud)
           ELASTICSEARCH_HOST: !Ref ElasticsearchHost
           ELASTICSEARCH_PORT: !Ref ElasticsearchPort
