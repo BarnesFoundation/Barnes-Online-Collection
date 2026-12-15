@@ -4,6 +4,7 @@
 //   "set"    = same works, order irrelevant (random/salted sorts, filters)
 //   "ranked" = keyword search, compare the top of the list
 //   "mlt"    = "visually similar" (ES more_like_this vs pgvector): overlap only, a different algorithm
+// A case may carry `expected`: a known, accepted reason the two sides differ, printed in the report.
 const bodybuilder = require("bodybuilder");
 const assets = require("../../public/resources/searchAssets.json");
 
@@ -59,6 +60,18 @@ const filtered = (fn, { isLocation = false, keepSort = false } = {}) => {
   const body = b.build();
   if (!keepSort) body.sort = salted;
   return body;
+};
+
+// ES quirks V2 deliberately doesn't copy in keyword search: ES's culture.* is an exact, case-sensitive
+// match on the whole value (so "pueblo" never matches culture "Pueblo"), and ES keeps stop words
+// ("of", "a"), so any title with "of" matches "portrait of a woman".
+const CULTURE_NOTE =
+  "V2 broader: matches words in culture; ES only matches the whole culture value";
+const KEYWORD_NOTES = {
+  pueblo: CULTURE_NOTE,
+  "Pennsylvania German": CULTURE_NOTE,
+  "portrait of a woman":
+    "V2 narrower: ES also matches the stop words 'of' and 'a'",
 };
 
 const keyword = (term) => {
@@ -117,7 +130,12 @@ for (const t of [
   "iron hinge",
   "Modigliani",
 ])
-  cases.push({ name: `keyword: ${t}`, kind: "ranked", body: keyword(t) });
+  cases.push({
+    name: `keyword: ${t}`,
+    kind: "ranked",
+    body: keyword(t),
+    expected: KEYWORD_NOTES[t],
+  });
 // Category (classification)
 for (const { key } of assets.classifications.slice(0, 8))
   cases.push({
@@ -162,6 +180,8 @@ for (const [from, to] of [
   cases.push({
     name: `years: ${from}–${to}`,
     kind: "set",
+    expected:
+      "ES bug: most ES records have a blank endDate, so the ES filter misses them; V2 is correct by decision",
     body: filtered((b) =>
       b
         .query("range", "beginDate", { gte: from })
@@ -223,19 +243,27 @@ for (const f of ["vertical", "horizontal", "diagonal", "curvy"])
     kind: "set",
     body: dis([{ range: { [f]: { gte: 0.7 } } }]),
   });
+// ES indexes the descriptor numbers as text, and its analyzer drops the minus sign, so ES compares
+// absolute values (|line| >= 0.5). V2 compares the signed number. Counting |value| in V2 reproduces
+// ES to within the works ES has frozen.
+const SIGN_NOTE =
+  "ES bug: descriptors indexed as text lose their minus sign (ES compares absolute values); V2 uses the signed value";
 cases.push({
   name: "lines: broken",
   kind: "set",
+  expected: SIGN_NOTE,
   body: dis([{ range: { line: { gte: 0.5 } } }]),
 });
 cases.push({
   name: "light: 30",
   kind: "set",
+  expected: SIGN_NOTE,
   body: dis([{ range: { light: { lte: 0.31 } } }]),
 });
 cases.push({
   name: "space: 30",
   kind: "set",
+  expected: SIGN_NOTE,
   body: dis([{ range: { space: { lte: 0.31 } } }]),
 });
 // Search + filter combined
@@ -259,6 +287,8 @@ for (const id of [5187, 4720, 7199])
   cases.push({
     name: `similar to ${id}`,
     kind: "mlt",
+    expected:
+      "by design: ES more_like_this (shared words) vs V2 image embeddings",
     body: bodybuilder()
       .filter("exists", "imageSecret")
       .from(0)

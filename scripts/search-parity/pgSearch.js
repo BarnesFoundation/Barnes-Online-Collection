@@ -66,6 +66,25 @@ const COL_TO_FIELD = {
 const ALL_COLS = Object.keys(COL_TO_FIELD);
 const ALWAYS = ["id", "invno", "image_secret", "image_original_secret"];
 
+// Accent folding. ElasticSearch folds accents, so "cezanne" finds "Cézanne". The V2 `search_tsv` column
+// keeps them, and a read-only login can't add `unaccent`, so fold with one fixed letter map applied to
+// both sides: in SQL to the stored tsvector, in JS to the query text. Letters NFD can't split are listed.
+const FOLD_FROM =
+  "àáâãäåāăąçćĉċčďđèéêëēĕėęěĝğġģĥħìíîïĩīĭįıĵķĺļľŀłñńņňòóôõöøōŏőŕŗřśŝşšţťŧùúûüũūŭůűųŵýÿŷźżž";
+const FOLD_SPECIAL = { đ: "d", ħ: "h", ı: "i", ŀ: "l", ł: "l", ø: "o", ŧ: "t" };
+const FOLD_TO = [...FOLD_FROM]
+  .map((ch) => FOLD_SPECIAL[ch] || ch.normalize("NFD")[0])
+  .join("");
+const FOLD_MAP = Object.fromEntries(
+  [...FOLD_FROM].map((ch, i) => [ch, FOLD_TO[i]])
+);
+const fold = (s) =>
+  [...String(s).toLowerCase()].map((ch) => FOLD_MAP[ch] || ch).join("");
+// The tsvector's text form is `'lexeme':positions`; mapping letter to letter keeps it valid, so it casts
+// straight back with weights and positions intact. The map is a constant, so it's inlined, not bound.
+const FOLDED_TSV = `translate(search_tsv::text, '${FOLD_FROM}', '${FOLD_TO}')::tsvector`;
+const MAX_TERMS = 10;
+
 const asString = (b) => (typeof b === "string" ? JSON.parse(b) : b);
 const arr = (x) => (Array.isArray(x) ? x : x == null ? [] : [x]);
 
@@ -265,10 +284,20 @@ function translate(body) {
       case "range": {
         const field = Object.keys(c)[0];
         const spec = c[field];
+        // Year filter: the work's whole date span must sit inside the chosen years. The dates are text
+        // columns, so compare them as numbers (as text, "-299" and "100" sort wrong), and leave out
+        // undated works, which the store holds as 0–0.
+        const year = (col) =>
+          `(CASE WHEN ${col} ~ '^-?[0-9]+$' THEN ${col}::int END)`;
+        const dated = "NOT (begin_date = '0' AND end_date = '0')";
         if (field === "beginDate" && spec.gte != null)
-          where.push(`begin_date >= ${p(parseInt(spec.gte, 10))}`);
+          where.push(
+            `${year("begin_date")} >= ${p(parseInt(spec.gte, 10))} AND ${dated}`
+          );
         else if (field === "endDate" && spec.lte != null)
-          where.push(`end_date <= ${p(parseInt(spec.lte, 10))}`);
+          where.push(
+            `${year("end_date")} <= ${p(parseInt(spec.lte, 10))} AND ${dated}`
+          );
         else {
           const rc = rangeCond(field, spec);
           if (rc) where.push(rc);
@@ -292,11 +321,20 @@ function translate(body) {
 
   // global keyword search -> tsvector rank. Reuse ONE placeholder in both WHERE and ORDER BY so the
   // params array matches the count query (which has only the WHERE clause) — no bind-count mismatch.
-  if (searchQuery) {
-    const sp = p(searchQuery);
-    where.push(`search_tsv @@ websearch_to_tsquery('english', ${sp})`);
+  // The site sends a plain multi_match (no operator), which ES runs as ANY word in ANY field, best match
+  // first. So: fold accents, split on spaces, and OR one plainto_tsquery per word (Postgres drops stop
+  // words and stems each one, as ES's analyzers do).
+  const terms = searchQuery
+    ? fold(searchQuery).split(/\s+/).filter(Boolean).slice(0, MAX_TERMS)
+    : [];
+  if (terms.length) {
+    const tsq =
+      "(" +
+      terms.map((t) => `plainto_tsquery('english', ${p(t)})`).join(" || ") +
+      ")";
+    where.push(`${FOLDED_TSV} @@ ${tsq}`);
     if (!orderBy)
-      orderBy = `ts_rank(search_tsv, websearch_to_tsquery('english', ${sp})) DESC, ensemble_index NULLS LAST`;
+      orderBy = `ts_rank(${FOLDED_TSV}, ${tsq}) DESC, ensemble_index NULLS LAST, id`;
   }
 
   // sort translation (only when not already set by search/function_score)

@@ -64,7 +64,7 @@ const pct = (a, b) => (b ? Math.round((100 * a) / b) : 100);
       err = e.message;
     }
     if (err) {
-      rows.push({ name: c.name, kind: c.kind, err });
+      rows.push({ name: c.name, kind: c.kind, expected: c.expected, err });
       continue;
     }
     const eSet = new Set(E.ids),
@@ -73,6 +73,7 @@ const pct = (a, b) => (b ? Math.round((100 * a) / b) : 100);
     const r = {
       name: c.name,
       kind: c.kind,
+      expected: c.expected,
       esTotal: E.total,
       v2Total: V.total,
       both,
@@ -133,12 +134,12 @@ const pct = (a, b) => (b ? Math.round((100 * a) / b) : 100);
     ""
   );
   L.push(
-    "| Case | Kind | ES total | V2 total | In both | Only ES | Only V2 | Top-N overlap | Same #1 |",
-    "|---|---|---|---|---|---|---|---|---|"
+    "| Case | Kind | ES total | V2 total | In both | Only ES | Only V2 | Top-N overlap | Same #1 | Expected difference |",
+    "|---|---|---|---|---|---|---|---|---|---|"
   );
   for (const r of rows) {
     if (r.err) {
-      L.push(`| ${r.name} | ${r.kind} | ERROR: ${r.err} ||||||| |`);
+      L.push(`| ${r.name} | ${r.kind} | ERROR: ${r.err} |||||||| |`);
       continue;
     }
     L.push(
@@ -146,7 +147,7 @@ const pct = (a, b) => (b ? Math.round((100 * a) / b) : 100);
         r.onlyEs.length
       } | ${r.onlyV2.length} | ${r.topOverlap ?? ""} | ${
         r.firstSame === undefined ? "" : r.firstSame ? "yes" : "no"
-      } |`
+      } | ${r.expected || ""} |`
     );
   }
   L.push(
