@@ -4,7 +4,8 @@ name: Deploy dev (Lambda)
 # main don't deploy anything; dev changes only when someone publishes a pre-release, so it stays
 # on the build being QA'd. The release flow is:
 #   1. publish a GitHub pre-release (tag v*, target main)         -> this workflow deploys it to dev
-#   2. QA it on dev.collection.barnesfoundation.org
+#   2. QA it on dev.collection.barnesfoundation.org (if its smoke test fails, the previous version is
+#      put back automatically and the run fails)
 #   3. edit that release and untick "pre-release" (promote it)     -> deploy-prod.yml ships the same commit
 # A manual run (Actions -> Run workflow) redeploys any ref that is on main.
 # AWS access is GitHub OIDC -> the role in infra/gha-deploy-role.yaml; no AWS keys or app secrets are
@@ -87,6 +88,18 @@ jobs:
           role-to-assume: ${{ env.DEPLOY_ROLE }}
           aws-region: ${{ env.AWS_REGION }}
 
+      - name: Remember the version that is live now
+        # If the new build fails its smoke test, the last step puts this one back.
+        run: |
+          if aws cloudformation describe-stacks --stack-name "$STACK_NAME" >/dev/null 2>&1; then
+            aws cloudformation get-template --stack-name "$STACK_NAME" --template-stage Original \
+              --query TemplateBody --output text > previous-template.yaml
+            aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+              --query "Stacks[0].Parameters[].[ParameterKey,ParameterValue]" --output text \
+              | awk -F'\t' '{print $1"="$2}' > previous-parameters.txt
+            echo "Saved the live template and $(wc -l < previous-parameters.txt) parameters."
+          fi
+
       - name: Deploy stack
         run: |
           aws cloudformation package \
@@ -115,8 +128,31 @@ jobs:
           aws cloudfront wait invalidation-completed --distribution-id "$DIST" --id "$INV"
 
       - name: Smoke test
+        id: smoke
         # Against the public URL people actually use (DNS -> this stack's CloudFront distribution).
         run: bash scripts/smoke-test.sh "https://$DOMAIN_NAME"
+
+      - name: Smoke test failed, so put the previous version back
+        # The new build deployed but doesn't pass, so it must not stay live. Redeploy the template and
+        # parameters that were live before this run (their packaged code is still in the artifacts
+        # bucket), clear the CDN, and leave the run red so the release shows as failed.
+        if: failure() && steps.smoke.outcome == 'failure'
+        run: |
+          [ -s previous-template.yaml ] || { echo "::error::No saved version to roll back to."; exit 1; }
+          mapfile -t PARAMS < previous-parameters.txt
+          aws cloudformation deploy \
+            --template-file previous-template.yaml --stack-name "$STACK_NAME" \
+            --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND \
+            --parameter-overrides "${PARAMS[@]}" \
+            --tags project=barnes-online-collection env=dev \
+            --no-fail-on-empty-changeset
+          DIST=$(aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+            --query "Stacks[0].Outputs[?OutputKey=='DistributionId'].OutputValue" --output text)
+          INV=$(aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" \
+            --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$DIST" --id "$INV"
+          curl -fsS -m 30 "https://$DOMAIN_NAME/health" >/dev/null && echo "Rolled back; the previous version answers /health."
+          echo "::error::The new build failed its smoke test and was rolled back. Dev is on the previous version."
 
       - name: On failure, show why the stack update failed
         if: failure()

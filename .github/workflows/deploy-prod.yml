@@ -43,7 +43,29 @@ env:
   ACM_CERT_ARN: arn:aws:acm:us-east-1:744014450301:certificate/0510ebbf-854f-4aaf-85d9-2d70323661fb
 
 jobs:
+  # Promoting an older release (for example clearing "pre-release" on a stale one to tidy up) would
+  # otherwise queue a prod deploy of old code. Only the newest release may go to prod; this check runs
+  # before the approval gate, so a mistake fails straight away. Manual runs skip it.
+  newest-release-only:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refuse anything but the newest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          newest=$(gh release list -R "$GITHUB_REPOSITORY" --exclude-drafts --limit 1 --json tagName -q '.[0].tagName')
+          if [ "$newest" != "$TAG" ]; then
+            echo "::error::$TAG is not the newest release ($newest is). Only the newest release can be promoted to prod. To retire an old pre-release, leave it or delete it."
+            exit 1
+          fi
+          echo "$TAG is the newest release."
+
   deploy:
+    needs: newest-release-only
+    # Runs after the check passes, or without it for a manual run.
+    if: ${{ !cancelled() && (needs.newest-release-only.result == 'success' || needs.newest-release-only.result == 'skipped') }}
     runs-on: ubuntu-latest
     environment: production   # required reviewers: Leigh or Steve
     timeout-minutes: 30
