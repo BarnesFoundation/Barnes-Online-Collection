@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const bodybuilder = require("bodybuilder");
 const esClient = require("../server/utils/esClient");
+const searchBackend = require("../server/services/searchBackend");
 const ensemblesList = require("../src/ensembleIndexes");
 const constantsDirectory = path.resolve(__dirname, "../public/resources");
 const { copyrights, years, cultures, culturesMap } = require("./staticLists");
@@ -19,6 +20,14 @@ const getUniqueSearchValues = async (
   aggregationField,
   subAggregation
 ) => {
+  // On the Postgres V2 store the same lists come from a GROUP BY.
+  if (searchBackend.isV2) {
+    return require("../server/services/pgSearchService").getUniqueValues(
+      aggregationField,
+      subAggregation
+    );
+  }
+
   // Add the sub-aggregation query if subAggregation defined
   const nest = subAggregation
     ? (a) =>

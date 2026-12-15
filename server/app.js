@@ -37,7 +37,8 @@ const { splitQuery } = require("./utils/splitQuery");
 const buildSearchAssets = require("../scripts/build-search-assets");
 const craftService = require("./services/craftService");
 const tourService = require("./services/tourService");
-const elasticSearchService = require("./services/elasticSearchService");
+// ElasticSearch or the Postgres V2 store, by SEARCH_BACKEND (see searchBackend.js).
+const searchBackend = require("./services/searchBackend");
 const objectAssetService = require("./services/objectAssetService");
 const {
   BARNES_SETTINGS,
@@ -189,14 +190,17 @@ app.get("/api/latestIndex", (req, res) => {
 
 app.get("/api/objects/:object_id", async (req, res) => {
   const objectId = req.params.object_id;
-  const objectResponse = await elasticSearchService.getObjectById(objectId);
+  const objectResponse = await searchBackend.getObjectById(objectId);
 
   return res.json(objectResponse);
 });
 app.use("/api/search", async (req, res) => {
   // Get the body from a GET or POST request
   const searchQuery = req.method === "GET" ? req.query.body : req.body.body;
-  const searchResponse = await elasticSearchService.search(searchQuery);
+  const searchResponse = await searchBackend.search(searchQuery);
+  // Lets the post-deploy smoke test confirm which store answered. Only sent for V2, so ElasticSearch
+  // responses stay exactly as they were.
+  if (searchBackend.isV2) res.set("x-search-backend", "v2");
 
   // Enrich each hit with its carousel renditions from the V2 collection store (replaces the former
   // live NetX DAMS fetch). Guard against error responses that carry no hits.
@@ -222,7 +226,7 @@ function getObjectDescriptors(objectID) {
     .rawOption("_source", BASIC_FIELDS)
     .build();
 
-  return elasticSearchService
+  return searchBackend
     .search(body)
     .then((searchResponse) => {
       const hits = searchResponse.hits.hits;
@@ -252,7 +256,7 @@ function getRelatedObjects(objectID) {
     .rawOption("_source", BASIC_FIELDS)
     .build();
 
-  return elasticSearchService
+  return searchBackend
     .search(body)
     .then((searchResponse) => searchResponse.hits.hits)
     .catch((error) =>
@@ -408,7 +412,7 @@ const getObject = (id) => {
 
   body = body.query("match", "_id", id).build();
 
-  return elasticSearchService.search(body).then((searchResponse) => {
+  return searchBackend.search(body).then((searchResponse) => {
     const objects = searchResponse.hits.hits.map((object) =>
       Object.assign({}, object._source, { id: object._id })
     );

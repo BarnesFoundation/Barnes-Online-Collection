@@ -1,6 +1,7 @@
 const axios = require("axios");
 const memoryCache = require("memory-cache");
 const esClient = require("../utils/esClient");
+const searchBackend = require("./searchBackend");
 const { ui } = require("../../src/shared/config");
 
 let craftRequestConfig = {
@@ -51,10 +52,8 @@ const getSuggestions = async (request, response) => {
   response.json(suggestionResponse.data);
 };
 
-/** Fetches the auto-suggest results for a query against the Craft site */
-const getAutoSuggestions = async (request, response) => {
-  const { q: query } = request.query;
-
+/** Artist buckets from ElasticSearch: [{ key, doc_count }] */
+const getEsArtistBuckets = async (query) => {
   const {
     aggregations: {
       people: { buckets },
@@ -89,6 +88,17 @@ const getAutoSuggestions = async (request, response) => {
       },
     },
   });
+
+  return buckets;
+};
+
+/** Fetches the auto-suggest results for a query against the Craft site */
+const getAutoSuggestions = async (request, response) => {
+  const { q: query } = request.query;
+
+  const buckets = searchBackend.isV2
+    ? await require("./pgSearchService").getArtistSuggestions(query)
+    : await getEsArtistBuckets(query);
 
   // Wrap return results in <strong> tags.
   const highlighted = buckets.map(({ key, doc_count }) => {
