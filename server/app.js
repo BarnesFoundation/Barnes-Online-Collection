@@ -11,6 +11,7 @@ const path = require("path");
 const request = require("request");
 const s3 = new AWS.S3();
 const { trackFileDownload } = require("./analytics");
+const { pickRelated } = require("./utils/pickRelated");
 
 const htpasswdFilePath = path.resolve(__dirname, "../.htpasswd");
 const { ui, meta } = require("../src/shared/config");
@@ -29,8 +30,6 @@ const META_IMAGE = meta.metaImage;
 const DEFAULT_TITLE_URL = meta.defaultTitleURL;
 const META_NOT_FOUND_TITLE = meta.metaNotFoundTitle;
 const META_NOT_FOUND_DESCRIPTION = meta.metaNotFoundDescription;
-
-const clamp = (num, min, max) => Math.max(min, Math.min(max, num));
 
 const { oneDay } = require("./constants/times");
 const { withTrailingSlash } = require("./utils/withTrailingSlash");
@@ -84,11 +83,7 @@ const relatedCache = (req, res, next) => {
         for (let d = 0; d <= 100; d += 10) {
           const warmKey = cacheKey(objectID, d);
           if (!memoryCache.get(warmKey)) {
-            memoryCache.put(
-              warmKey,
-              computeRelated(objectDescriptors, sorted, d),
-              oneDay
-            );
+            memoryCache.put(warmKey, computeRelated(sorted, d), oneDay);
           }
         }
       })
@@ -243,7 +238,7 @@ function getRelatedObjects(objectID) {
   let body = bodybuilder()
     .filter("exists", "imageSecret")
     .from(0)
-    .size(25)
+    .size(BARNES_SETTINGS.relatedPoolSize)
     .query("more_like_this", {
       like: [
         {
@@ -300,14 +295,12 @@ const getDistance = (from, to) => {
   return distanceKeys.length > 0 ? distance / distanceKeys.length : Infinity;
 };
 
-const computeRelated = (objectDescriptors, sorted, dissimilarPercent) => {
-  const similarPercent = 100 - clamp(dissimilarPercent, 0, 100);
-  const similarRatio = similarPercent / 100.0;
-  const maxSize = Math.min(BARNES_SETTINGS.size, sorted.length);
-  const similarItemCount = Math.floor(maxSize * similarRatio);
-  const similarItems = sorted.slice(0, similarItemCount);
-  const dissimilarItems = sorted.slice(-(maxSize - similarItemCount));
-  const objects = similarItems.concat(dissimilarItems).map((object) => ({
+const computeRelated = (sorted, dissimilarPercent) => {
+  const objects = pickRelated(
+    sorted,
+    dissimilarPercent,
+    BARNES_SETTINGS.relatedResultSize
+  ).map((object) => ({
     _index: esIndex,
     _type: "object",
     _id: object.id,
@@ -347,8 +340,8 @@ const getRelated = (objectID, dissimilarPercent) => {
     throw new Error(`[error] in getRelated: objectID undefined`);
   }
 
-  return fetchAndSortRelated(objectID).then(({ objectDescriptors, sorted }) =>
-    computeRelated(objectDescriptors, sorted, dissimilarPercent)
+  return fetchAndSortRelated(objectID).then(({ sorted }) =>
+    computeRelated(sorted, dissimilarPercent)
   );
 };
 

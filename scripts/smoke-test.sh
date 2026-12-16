@@ -133,4 +133,25 @@ code=$(tail -n1 <<<"$obj")
 grep -q '<div id="root">' <<<"$obj" || fail "missing object id did not serve the app shell: $(head -c 200 <<<"$obj")"
 echo "ok   missing object id -> 404 app shell"
 
+# The visually-similar slider. Its two ends have to return different objects, and no position may
+# repeat one. Both broke when the candidate pool was no bigger than the response: the ends met in
+# the middle of the pool, so every position returned the same objects, and the most-similar end
+# returned each of them twice.
+rel=""
+for p in 0 50 100; do
+  ids=$(curl -sS -m 60 "$BASE/api/related?objectID=7069&dissimilarPercent=$p" \
+    | jq -r '[.hits.hits[]._id] | "\(length) \(unique | length) \(sort | join(","))"')
+  n=$(cut -d' ' -f1 <<<"$ids"); u=$(cut -d' ' -f2 <<<"$ids"); set=$(cut -d' ' -f3- <<<"$ids")
+  [ "$n" -gt 0 ] || fail "/api/related returned no objects at ${p}% dissimilar"
+  [ "$n" = "$u" ] || fail "/api/related repeats objects at ${p}% dissimilar ($n returned, $u distinct)"
+  rel="$rel$set"$'\n'
+done
+near=$(sed -n 1p <<<"$rel"); mid=$(sed -n 2p <<<"$rel"); far=$(sed -n 3p <<<"$rel")
+[ "$near" != "$far" ] || fail "visually-similar slider: the two ends return the same objects"
+# The middle has to move too. The first fix only grew a tail off the far end, so the nearest
+# objects still led every result and the grid looked stuck until the slider hit 100%.
+[ "$near" != "$mid" ] || fail "visually-similar slider: halfway matches the 'more similar' end"
+[ "$mid" != "$far" ] || fail "visually-similar slider: halfway matches the 'more surprising' end"
+echo "ok   visually-similar slider (every position differs, no repeats)"
+
 echo "SMOKE OK: $BASE"
