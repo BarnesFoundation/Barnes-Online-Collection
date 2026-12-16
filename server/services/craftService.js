@@ -22,6 +22,12 @@ if (process.env.NODE_ENV.toLowerCase() !== "production") {
   };
 }
 
+// Card links that should go somewhere other than the Craft entry's own page,
+// keyed by Craft slug. The card links to `${mainWebsiteURL}/${customSlug}`.
+const linkOverrides = {
+  "library-archives": "research",
+};
+
 /** Returns the entries from the main Craft site */
 const getEntries = async () => {
   // Request for fetching entry
@@ -36,7 +42,11 @@ const getEntries = async () => {
     entryRequest("the-barnes-arboretum"),
   ];
   const responses = await Promise.all(entriesRequests);
-  return responses.map((response) => response.data);
+  return responses.map((response) => {
+    const entry = response.data;
+    const path = linkOverrides[entry && entry.slug];
+    return path ? { ...entry, customSlug: path } : entry;
+  });
 };
 
 /** Fetches the results for a query against the Craft site */
