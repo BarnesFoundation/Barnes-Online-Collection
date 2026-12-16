@@ -119,6 +119,16 @@ jobs:
           role-to-assume: ${{ env.DEPLOY_ROLE }}
           aws-region: ${{ env.AWS_REGION }}
 
+      - name: Remember the version that is live now
+        # If the new build fails its smoke test, the rollback step below puts this one back.
+        run: |
+          aws cloudformation get-template --stack-name "$STACK_NAME" --template-stage Original \
+            --query TemplateBody --output text > previous-template.yaml
+          aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+            --query "Stacks[0].Parameters[].[ParameterKey,ParameterValue]" --output text \
+            | awk -F'\t' '{print $1"="$2}' > previous-parameters.txt
+          echo "Saved the live template and $(wc -l < previous-parameters.txt) parameters."
+
       - name: Deploy stack
         # Values differing from the template's (dev) defaults, mirrored from the prod EB env.
         # EnablePostgresV2=false keeps CS-55 dormant, as it is on prod today; activating it is its own step.
@@ -153,6 +163,7 @@ jobs:
           aws cloudfront wait invalidation-completed --distribution-id "$DIST" --id "$INV"
 
       - name: Smoke test
+        id: smoke
         # The public URL (the stack's own CloudFront URL if DOMAIN_NAME were ever empty).
         env:
           EXPECT_RENDITIONS: "false"   # Postgres V2 off on prod until CS-55 is activated
@@ -161,6 +172,31 @@ jobs:
             URL="https://$(aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
               --query "Stacks[0].Outputs[?OutputKey=='DistributionDomainName'].OutputValue" --output text)"; fi
           bash scripts/smoke-test.sh "$URL"
+
+      - name: Smoke test failed, so put the previous version back
+        # The new build deployed but doesn't pass, so it must not stay live. Redeploy the template and
+        # parameters that were live before this run (their packaged code is still in the artifacts
+        # bucket), clear the CDN, and leave the run red so the release shows as failed.
+        if: failure() && steps.smoke.outcome == 'failure'
+        run: |
+          [ -s previous-template.yaml ] || { echo "::error::No saved version to roll back to."; exit 1; }
+          mapfile -t PARAMS < previous-parameters.txt
+          aws cloudformation deploy \
+            --template-file previous-template.yaml --stack-name "$STACK_NAME" \
+            --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND \
+            --parameter-overrides "${PARAMS[@]}" \
+            --tags project=barnes-online-collection env=prod \
+            --no-fail-on-empty-changeset
+          DIST=$(aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+            --query "Stacks[0].Outputs[?OutputKey=='DistributionId'].OutputValue" --output text)
+          INV=$(aws cloudfront create-invalidation --distribution-id "$DIST" --paths "/*" \
+            --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$DIST" --id "$INV"
+          if [ -n "$DOMAIN_NAME" ]; then URL="https://$DOMAIN_NAME"; else
+            URL="https://$(aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+              --query "Stacks[0].Outputs[?OutputKey=='DistributionDomainName'].OutputValue" --output text)"; fi
+          curl -fsS -m 30 "$URL/health" >/dev/null && echo "Rolled back; the previous version answers /health."
+          echo "::error::The new build failed its smoke test and was rolled back. Prod is on the previous version."
 
       - name: On failure, show why the stack update failed
         if: failure()
