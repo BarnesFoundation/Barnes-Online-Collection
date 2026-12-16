@@ -130,6 +130,9 @@ jobs:
       - name: Smoke test
         id: smoke
         # Against the public URL people actually use (DNS -> this stack's CloudFront distribution).
+        # Dev reads the collection from Postgres V2 (SearchBackend=v2 above); check the V2 store answered.
+        env:
+          EXPECT_SEARCH_BACKEND: v2
         run: bash scripts/smoke-test.sh "https://$DOMAIN_NAME"
 
       - name: Smoke test failed, so put the previous version back
