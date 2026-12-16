@@ -37,11 +37,14 @@ Dev stays on that build until the next pre-release.
 ## Deploy to prod
 
 1. After QA on dev, open the same release, **untick "Set as a pre-release"**, and click **Update release**.
-2. **Actions** → _Deploy prod (Lambda)_ starts and waits for approval. Leigh or Steve: open the run →
-   **Review deployments** → approve.
+2. **Actions** → _Deploy prod (Lambda)_ starts and waits for approval. Anyone on the SE team (Leigh, Steve,
+   Matt or Olivia): open the run → **Review deployments** → approve.
 3. About 5 minutes later, green means it deployed and passed the smoke test on the live site.
 
 Prod always gets the exact commit that was tested on dev.
+
+A release deploys the commit its tag points at. Reusing a tag from an earlier release deploys that older
+commit, so give every release a new tag cut from the current `main`.
 
 ## Check a deploy
 
