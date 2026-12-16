@@ -206,11 +206,9 @@ class SiteHeader extends Component {
       isGlobalSearchActive,
       isSecond,
       isTour,
-      isNotFound,
     } = this.props;
 
     let isArtObjectClassNames = isArtObject ? "art-object-header" : null; // Define class to change color of header and padding.
-    let isNotFoundClassNames = isNotFound ? "not-found-header" : null; // Define class to change color of header and padding.
     if (isArtObjectClassNames && isSecond)
       isArtObjectClassNames = `${isArtObjectClassNames} art-object-header--absolute`; // For second menu on artist page, absolutely position second menu.
 
@@ -262,7 +260,7 @@ class SiteHeader extends Component {
           aria-hidden={ariaHidden}
           role="banner"
         >
-          <div className={`container ${isNotFoundClassNames}`}>
+          <div className="container">
             <Logos
               ref={(ref) => (this.startRef = ref)}
               tabIndex={tabIndex}
@@ -424,7 +422,7 @@ class SiteHeaderGlobalSearch extends Component {
   };
 
   render() {
-    const { isArtObject, isTour, isNotFound } = this.props;
+    const { isArtObject, isTour } = this.props;
     const { isGlobalSearchActive, overlayActive } = this.state;
 
     // Apply shaded overlay classes. These are applied in this order so the z-index of higher is not overwritten.
@@ -443,7 +441,6 @@ class SiteHeaderGlobalSearch extends Component {
             this.setGlobalSearchStatus(!isGlobalSearchActive)
           }
           isTour={Boolean(isTour)}
-          isNotFound={Boolean(isNotFound)}
         />
         <ConnectedSiteHeader
           isGlobalSearchHeader
@@ -454,7 +451,6 @@ class SiteHeaderGlobalSearch extends Component {
             this.setGlobalSearchStatus(!isGlobalSearchActive)
           }
           isTour={Boolean(isTour)}
-          isNotFound={Boolean(isNotFound)}
         />
         {/* Lock scroll on global search activation. */}
         <LockScroll isLocked={isGlobalSearchActive} />

@@ -27,6 +27,8 @@ const META_PLACENAME = meta.metaPlaceName;
 const META_DESCRIPTION = meta.metaDescription;
 const META_IMAGE = meta.metaImage;
 const DEFAULT_TITLE_URL = meta.defaultTitleURL;
+const META_NOT_FOUND_TITLE = meta.metaNotFoundTitle;
+const META_NOT_FOUND_DESCRIPTION = meta.metaNotFoundDescription;
 
 const clamp = (num, min, max) => Math.max(min, Math.min(max, num));
 
@@ -490,6 +492,26 @@ const renderAppLandingPage = (req, res, next) => {
     .catch(next);
 };
 
+const renderAppNotFoundPage = (req, res, next) => {
+  getIndexHtmlPromise()
+    .then((htmlFileContent) => {
+      const template = Handlebars.compile(htmlFileContent);
+
+      const html = template({
+        // The collection home, not the URL that missed: a canonical pointing at a page that
+        // answers 404 is a signal to drop the real one.
+        metaCanonical: canonicalRoot + "/",
+        metaDescription: META_NOT_FOUND_DESCRIPTION,
+        metaPlacename: META_PLACENAME,
+        metaImage: META_IMAGE,
+        metaTitle: META_NOT_FOUND_TITLE,
+      });
+
+      res.status(404).send(html);
+    })
+    .catch(next);
+};
+
 const getTitleSlug = (id) => {
   const objectTitleData = artObjectTitles[id] || {};
   const slug = objectTitleData.slug || DEFAULT_TITLE_URL;
@@ -627,8 +649,14 @@ app.get("/api/advancedSearchSuggest", craftService.getAutoSuggestions);
 app.get("/api/tour/:slug", tourService.getTour);
 app.get("/api/eye-spy/:id", tourService.getTour);
 
-app.use(function (req, res) {
-  res.status(404).send("Error 404: Page not Found");
+// The 404 view is a React component behind the router's `path="*"`, so it renders only if we
+// send the app shell. Anything that cannot use a page keeps a plain body.
+app.use(function (req, res, next) {
+  if (req.path.startsWith("/api/") || !req.accepts("html")) {
+    return res.status(404).send("Error 404: Page not Found");
+  }
+
+  return renderAppNotFoundPage(req, res, next);
 });
 
 app.use(function (error, req, res, next) {

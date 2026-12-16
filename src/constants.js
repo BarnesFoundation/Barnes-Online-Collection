@@ -91,6 +91,8 @@ export const META_IMAGE = meta.metaImage;
 export const META_DESCRIPTION = meta.metaDescription;
 export const META_PLACENAME = meta.metaPlaceName;
 export const DEFAULT_TITLE_URL = meta.defaultTitleURL;
+export const META_NOT_FOUND_TITLE = meta.metaNotFoundTitle;
+export const META_NOT_FOUND_DESCRIPTION = meta.metaNotFoundDescription;
 
 // breakpoints
 export const BREAKPOINTS = {

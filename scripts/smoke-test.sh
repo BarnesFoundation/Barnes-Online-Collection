@@ -108,4 +108,21 @@ code=$(curl -sg -o /dev/null -w '%{http_code}' -m 30 "$BASE/objects/?qtype=filte
 [ "$code" = 200 ] || fail "filter URL with raw braces -> $code"
 echo "ok   filter URL with raw braces"
 
+# A URL that matches nothing has to come back as the app shell carrying a 404, so the router's
+# `path="*"` can render the NotFound page. The catch-all used to answer in bare text, which meant
+# the 404 page existed in the bundle but no visitor ever saw it.
+nf=$(curl -s -m 30 -w '\n%{http_code}' "$BASE/this-page-does-not-exist-smoke-test")
+code=$(tail -n1 <<<"$nf")
+[ "$code" = "404" ] || fail "unknown URL -> $code (want 404)"
+grep -q '<div id="root">' <<<"$nf" || fail "unknown URL did not serve the app shell: $(head -c 200 <<<"$nf")"
+grep -q 'Barnes Collection Online — Not Found' <<<"$nf" || fail "404 shell is missing the Not Found meta tags"
+echo "ok   unknown URL -> 404 app shell"
+
+# An API path keeps a plain body; serving a page to something parsing JSON helps nobody.
+api=$(curl -s -m 30 -w '\n%{http_code}' "$BASE/api/this-endpoint-does-not-exist")
+code=$(tail -n1 <<<"$api")
+[ "$code" = "404" ] || fail "unknown /api URL -> $code (want 404)"
+if grep -q '<div id="root">' <<<"$api"; then fail "unknown /api URL served the app shell"; fi
+echo "ok   unknown /api URL -> plain 404"
+
 echo "SMOKE OK: $BASE"
