@@ -19,6 +19,13 @@ export const clearObject = () => {
   };
 };
 
+export const setObjectNotFound = (id) => {
+  return {
+    type: ActionTypes.SET_OBJECT_NOT_FOUND,
+    payload: id,
+  };
+};
+
 export const getObject = (id) => {
   let body = getObjectRequestBody();
 
@@ -66,18 +73,21 @@ export const getObject = (id) => {
         cancelToken: source.token,
       })
       .then((response) => {
-        if (response.data.hits.total === 0) {
-          source.cancel(`No object with id '${id}' found`);
-        } else {
-          const objects = response.data.hits.hits.map((object) =>
-            Object.assign({}, object._source, { id: object._id })
-          );
-          const object = objects.find((object) => {
-            return parseInt(object.id, 10) === parseInt(id, 10);
-          });
+        const objects = response.data.hits.hits.map((object) =>
+          Object.assign({}, object._source, { id: object._id })
+        );
+        const object = objects.find((object) => {
+          return parseInt(object.id, 10) === parseInt(id, 10);
+        });
 
-          dispatch(setObject(object));
+        // No match is a missing object, not a failure: the page renders the 404 view. Checking
+        // the match rather than `hits.total` also sidesteps that field being an object here.
+        if (!object) {
+          dispatch(setObjectNotFound(id));
+          return;
         }
+
+        dispatch(setObject(object));
       })
       .catch((thrown) => {
         if (axios.isCancel(thrown)) {

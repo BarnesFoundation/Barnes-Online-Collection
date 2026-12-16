@@ -125,4 +125,12 @@ code=$(tail -n1 <<<"$api")
 if grep -q '<div id="root">' <<<"$api"; then fail "unknown /api URL served the app shell"; fi
 echo "ok   unknown /api URL -> plain 404"
 
+# An object id that does not exist is a missing page, not an error: same 404 shell as any other
+# unknown URL. It used to answer in bare text from the object route, ahead of the catch-all.
+obj=$(curl -sL -m 30 -w '\n%{http_code}' "$BASE/objects/99999999")
+code=$(tail -n1 <<<"$obj")
+[ "$code" = "404" ] || fail "missing object id -> $code (want 404)"
+grep -q '<div id="root">' <<<"$obj" || fail "missing object id did not serve the app shell: $(head -c 200 <<<"$obj")"
+echo "ok   missing object id -> 404 app shell"
+
 echo "SMOKE OK: $BASE"

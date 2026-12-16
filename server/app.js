@@ -434,8 +434,10 @@ const renderAppObjectPage = (req, res, next) => {
     .then((objectData) => {
       const canonicalUrl = canonicalRoot + req.originalUrl;
 
-      if (!objectData.id) {
-        throw new Error(`bad object ID in url: ${objectID}`);
+      // No such object: the 404 page, which the client reaches too once its own lookup comes
+      // back empty.
+      if (!objectData || !objectData.id) {
+        return renderAppNotFoundPage(req, res, next);
       }
 
       objectData = generateObjectImageUrls(objectData);
@@ -462,8 +464,9 @@ const renderAppObjectPage = (req, res, next) => {
         .catch(next);
     })
     .catch((error) => {
-      console.error(`[error] ${error.message}`);
-      res.status(404).send("Page does not exist!");
+      // A lookup that threw is an outage, not a missing object. Answering 404 here told crawlers
+      // to drop real objects whenever the search backend was down.
+      next(error);
     });
 };
 
