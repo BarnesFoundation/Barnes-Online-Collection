@@ -131,7 +131,9 @@ jobs:
 
       - name: Deploy stack
         # Values differing from the template's (dev) defaults, mirrored from the prod EB env.
-        # EnablePostgresV2=false keeps CS-55 dormant, as it is on prod today; activating it is its own step.
+        # EnablePostgresV2=true + SearchBackend=v2: search, object pages, related works and tours read the
+        # Postgres V2 store (CS-66), which also turns on the CS-55 carousels. Roll back with SearchBackend=es
+        # (and EnablePostgresV2=false to drop CS-55 too) in a new release.
         run: |
           aws cloudformation package \
             --template-file template.yaml \
@@ -140,7 +142,7 @@ jobs:
           aws cloudformation deploy \
             --template-file packaged.yaml --stack-name "$STACK_NAME" \
             --capabilities CAPABILITY_IAM CAPABILITY_AUTO_EXPAND \
-            --parameter-overrides EnvName=prod NodeEnvValue=production EnablePostgresV2=false \
+            --parameter-overrides EnvName=prod NodeEnvValue=production EnablePostgresV2=true SearchBackend=v2 \
               ElasticsearchHost=a3bf81f3efa82d7e9a6b1c6fcc91e1d3.us-east-1.aws.found.io \
               ReactAppCanonicalRoot=https://collection.barnesfoundation.org \
               ReactAppWwwUrl=https://barnesfoundation.org \
@@ -166,7 +168,7 @@ jobs:
         id: smoke
         # The public URL (the stack's own CloudFront URL if DOMAIN_NAME were ever empty).
         env:
-          EXPECT_RENDITIONS: "false"   # Postgres V2 off on prod until CS-55 is activated
+          EXPECT_SEARCH_BACKEND: v2    # search must be answered by the Postgres V2 store
         run: |
           if [ -n "$DOMAIN_NAME" ]; then URL="https://$DOMAIN_NAME"; else
             URL="https://$(aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
