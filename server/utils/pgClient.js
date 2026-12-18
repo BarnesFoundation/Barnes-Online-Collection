@@ -5,6 +5,7 @@
 // is needed — which is required for RDS Proxy compatibility (RDS Proxy for Postgres rejects the
 // `options=-c search_path=...` startup parameter). Works identically against direct RDS.
 const { Pool } = require("pg");
+const { pgSsl } = require("./pgSsl");
 
 const port = parseInt(process.env.PG_PORT || "5432", 10);
 // When PG_IAM_AUTH=true, authenticate to RDS Proxy with a short-lived IAM token instead of a stored
@@ -43,7 +44,7 @@ const pool = new Pool({
   user: process.env.PG_USER,
   password,
   database: process.env.PG_DATABASE || "postgres",
-  ssl: { rejectUnauthorized: false },
+  ssl: pgSsl(),
   max: 8,
   idleTimeoutMillis: 30000,
 });
