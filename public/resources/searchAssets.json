@@ -1,14 +1,12 @@
 {
 	"artists": [
 		{
-			"sortedName": "Unidentified Maker",
 			"key": "Unidentified Maker",
-			"doc_count": 1670
+			"doc_count": 1564
 		},
 		{
-			"sortedName": "Unidentified artist",
 			"key": "Unidentified artist",
-			"doc_count": 275
+			"doc_count": 267
 		},
 		{
 			"key": "Pierre-Auguste Renoir",
@@ -43,11 +41,6 @@
 			"doc_count": 44
 		},
 		{
-			"sortedName": "Renoir Jean",
-			"key": "Jean Renoir",
-			"doc_count": 39
-		},
-		{
 			"key": "Chaim Soutine",
 			"doc_count": 21
 		},
@@ -58,9 +51,6 @@
 		{
 			"key": "Henri Rousseau",
 			"doc_count": 18
-		},
-		{
-			"doc_count": 17
 		},
 		{
 			"key": "Amedeo Modigliani",
@@ -139,10 +129,6 @@
 			"doc_count": 7
 		},
 		{
-			"key": "Charles Prendergast",
-			"doc_count": 6
-		},
-		{
 			"key": "Ernest Lawson",
 			"doc_count": 6
 		},
@@ -175,11 +161,19 @@
 			"doc_count": 6
 		},
 		{
+			"key": "Charles Prendergast",
+			"doc_count": 5
+		},
+		{
 			"key": "Francis McCarthy",
 			"doc_count": 5
 		},
 		{
 			"key": "Honoré Daumier",
+			"doc_count": 5
+		},
+		{
+			"key": "Jean Renoir",
 			"doc_count": 5
 		},
 		{
@@ -207,11 +201,11 @@
 			"doc_count": 4
 		},
 		{
-			"key": "El Greco (Domenikos Theotokopoulos)",
+			"key": "Édouard Manet",
 			"doc_count": 4
 		},
 		{
-			"key": "Francisco de Goya",
+			"key": "El Greco (Domenikos Theotokopoulos)",
 			"doc_count": 4
 		},
 		{
@@ -243,10 +237,6 @@
 			"doc_count": 4
 		},
 		{
-			"key": "Édouard Manet",
-			"doc_count": 4
-		},
-		{
 			"key": "André Derain",
 			"doc_count": 3
 		},
@@ -256,6 +246,10 @@
 		},
 		{
 			"key": "Corneille de Lyon",
+			"doc_count": 3
+		},
+		{
+			"key": "Francisco de Goya",
 			"doc_count": 3
 		},
 		{
@@ -271,10 +265,6 @@
 			"doc_count": 3
 		},
 		{
-			"key": "José Benito Ortega",
-			"doc_count": 3
-		},
-		{
 			"key": "Marie Laurencin",
 			"doc_count": 3
 		},
@@ -284,11 +274,6 @@
 		},
 		{
 			"key": "Peter Rubens",
-			"doc_count": 3
-		},
-		{
-			"sortedName": "Lotiron Robert",
-			"key": "Robert Lotiron",
 			"doc_count": 3
 		},
 		{
@@ -360,16 +345,15 @@
 			"doc_count": 2
 		},
 		{
+			"key": "José Benito Ortega",
+			"doc_count": 2
+		},
+		{
 			"key": "Lenna Glackens",
 			"doc_count": 2
 		},
 		{
 			"key": "Louis Marcoussis",
-			"doc_count": 2
-		},
-		{
-			"sortedName": "Ward Lynd",
-			"key": "Lynd Ward",
 			"doc_count": 2
 		},
 		{
@@ -409,6 +393,10 @@
 			"doc_count": 2
 		},
 		{
+			"key": "Robert Lotiron",
+			"doc_count": 2
+		},
+		{
 			"key": "Rosalia Toribio",
 			"doc_count": 2
 		},
@@ -445,10 +433,6 @@
 			"doc_count": 2
 		},
 		{
-			"key": "A. Moreau",
-			"doc_count": 1
-		},
-		{
 			"key": "Acoma Mary ; Unidentified Maker",
 			"doc_count": 1
 		},
@@ -466,6 +450,10 @@
 		},
 		{
 			"key": "Alice Halicka",
+			"doc_count": 1
+		},
+		{
+			"key": "A. Moreau",
 			"doc_count": 1
 		},
 		{
@@ -513,11 +501,6 @@
 			"doc_count": 1
 		},
 		{
-			"sortedName": "Kreiter C.",
-			"key": "C. Kreiter",
-			"doc_count": 1
-		},
-		{
 			"key": "Camille Pissarro",
 			"doc_count": 1
 		},
@@ -538,11 +521,11 @@
 			"doc_count": 1
 		},
 		{
-			"key": "Cristoforo di Bindoccio ; Meo di Piero",
+			"key": "David Ellinger",
 			"doc_count": 1
 		},
 		{
-			"key": "David Ellinger",
+			"key": "de Spindt",
 			"doc_count": 1
 		},
 		{
@@ -551,10 +534,6 @@
 		},
 		{
 			"key": "Dutch Master ; Flemish Master",
-			"doc_count": 1
-		},
-		{
-			"key": "E. Webster",
 			"doc_count": 1
 		},
 		{
@@ -574,6 +553,10 @@
 			"doc_count": 1
 		},
 		{
+			"key": "E. Webster",
+			"doc_count": 1
+		},
+		{
 			"key": "Flemish Master ; Cologne Master",
 			"doc_count": 1
 		},
@@ -582,11 +565,11 @@
 			"doc_count": 1
 		},
 		{
-			"key": "Frans Hals",
+			"key": "François Clouet",
 			"doc_count": 1
 		},
 		{
-			"key": "François Clouet",
+			"key": "Frans Hals",
 			"doc_count": 1
 		},
 		{
@@ -658,6 +641,10 @@
 			"doc_count": 1
 		},
 		{
+			"key": "Hélène Perdriat",
+			"doc_count": 1
+		},
+		{
 			"key": "Helen Toombs",
 			"doc_count": 1
 		},
@@ -686,15 +673,7 @@
 			"doc_count": 1
 		},
 		{
-			"key": "Hélène Perdriat",
-			"doc_count": 1
-		},
-		{
 			"key": "Israel Trask",
-			"doc_count": 1
-		},
-		{
-			"key": "Jack Arycon",
 			"doc_count": 1
 		},
 		{
@@ -714,11 +693,11 @@
 			"doc_count": 1
 		},
 		{
-			"key": "Jean Fouquet",
+			"key": "Jean-Antoine Watteau ; Jean-Baptiste Pater",
 			"doc_count": 1
 		},
 		{
-			"key": "Jean-Antoine Watteau ; Jean-Baptiste Pater",
+			"key": "Jean Fouquet",
 			"doc_count": 1
 		},
 		{
@@ -734,11 +713,11 @@
 			"doc_count": 1
 		},
 		{
-			"key": "Johann Eyer",
+			"key": "Johannes Leman",
 			"doc_count": 1
 		},
 		{
-			"key": "Johannes Leman",
+			"key": "Johann Eyer",
 			"doc_count": 1
 		},
 		{
@@ -803,6 +782,22 @@
 		},
 		{
 			"key": "Kristján DavíÐsson",
+			"doc_count": 1
+		},
+		{
+			"key": "Krona Bronstein",
+			"doc_count": 1
+		},
+		{
+			"key": "Liz Clarke",
+			"doc_count": 1
+		},
+		{
+			"key": "Lucas Cranach",
+			"doc_count": 1
+		},
+		{
+			"key": "Lucas van Leyden",
 			"doc_count": 1
 		}
 	],
@@ -904,15 +899,15 @@
 	"mediums": [
 		{
 			"key": "Iron",
-			"doc_count": 886
+			"doc_count": 878
 		},
 		{
 			"key": "Oil on canvas",
-			"doc_count": 537
+			"doc_count": 536
 		},
 		{
 			"key": "Wood",
-			"doc_count": 97
+			"doc_count": 96
 		},
 		{
 			"key": "Silver alloy, turquoise",
@@ -924,7 +919,7 @@
 		},
 		{
 			"key": "Glass",
-			"doc_count": 60
+			"doc_count": 59
 		},
 		{
 			"key": "Oil on panel",
@@ -932,7 +927,7 @@
 		},
 		{
 			"key": "Ceramic",
-			"doc_count": 40
+			"doc_count": 39
 		},
 		{
 			"key": "Redware",
@@ -947,43 +942,27 @@
 			"doc_count": 33
 		},
 		{
-			"key": "Wool",
-			"doc_count": 32
-		},
-		{
 			"key": "Water-based paint on wood panel",
 			"doc_count": 31
-		},
-		{
-			"key": "Earthenware with polychrome decoration over tin-glaze",
-			"doc_count": 27
-		},
-		{
-			"key": "Cotton",
-			"doc_count": 24
-		},
-		{
-			"key": "Bone",
-			"doc_count": 23
 		},
 		{
 			"key": "Metal",
 			"doc_count": 23
 		},
 		{
-			"key": "Silver alloy, turquoise, copper alloy",
-			"doc_count": 18
+			"key": "Bone",
+			"doc_count": 20
 		},
 		{
 			"key": "Chinese black ink and heavily applied pigments on silk",
 			"doc_count": 17
 		},
 		{
-			"key": "Fired clay, basalt temper and slip",
+			"key": "Japanese woodblock print",
 			"doc_count": 17
 		},
 		{
-			"key": "Japanese woodblock print",
+			"key": "Silver alloy, turquoise, copper alloy",
 			"doc_count": 17
 		},
 		{
@@ -1007,6 +986,14 @@
 			"doc_count": 15
 		},
 		{
+			"key": "Cotton",
+			"doc_count": 13
+		},
+		{
+			"key": "Fired clay, basalt temper and slip",
+			"doc_count": 13
+		},
+		{
 			"key": "Silver alloy, turquoise, leather",
 			"doc_count": 13
 		},
@@ -1024,10 +1011,6 @@
 		},
 		{
 			"key": "Silver alloy, copper alloy",
-			"doc_count": 12
-		},
-		{
-			"key": "Wool and cotton",
 			"doc_count": 12
 		},
 		{
@@ -1052,7 +1035,7 @@
 		},
 		{
 			"key": "Iron and brass",
-			"doc_count": 10
+			"doc_count": 9
 		},
 		{
 			"key": "Reverse painting on glass",
@@ -1071,12 +1054,8 @@
 			"doc_count": 8
 		},
 		{
-			"key": "Silver alloy, leather",
+			"key": "Wool",
 			"doc_count": 8
-		},
-		{
-			"key": "Limestone with polychromy and gilding",
-			"doc_count": 7
 		},
 		{
 			"key": "Oil on paperboard",
@@ -1087,7 +1066,7 @@
 			"doc_count": 7
 		},
 		{
-			"key": "Tempera and gold on panel",
+			"key": "Silver alloy, leather",
 			"doc_count": 7
 		},
 		{
@@ -1099,11 +1078,7 @@
 			"doc_count": 7
 		},
 		{
-			"key": "",
-			"doc_count": 6
-		},
-		{
-			"key": "Earthenware",
+			"key": "Limestone with polychromy and gilding",
 			"doc_count": 6
 		},
 		{
@@ -1116,6 +1091,10 @@
 		},
 		{
 			"key": "Painted pine",
+			"doc_count": 6
+		},
+		{
+			"key": "Tempera and gold on panel",
 			"doc_count": 6
 		},
 		{
@@ -1136,6 +1115,10 @@
 		},
 		{
 			"key": "Charcoal on laid paper",
+			"doc_count": 5
+		},
+		{
+			"key": "Earthenware",
 			"doc_count": 5
 		},
 		{
@@ -1183,19 +1166,11 @@
 			"doc_count": 4
 		},
 		{
-			"key": "Maple and rush",
-			"doc_count": 4
-		},
-		{
 			"key": "Oil on wood panel (later mounted to plywood)",
 			"doc_count": 4
 		},
 		{
 			"key": "Opaque paint and gold on paper",
-			"doc_count": 4
-		},
-		{
-			"key": "Painted wood",
 			"doc_count": 4
 		},
 		{
@@ -1215,19 +1190,11 @@
 			"doc_count": 4
 		},
 		{
-			"key": "Brush and iron gall ink with graphite underdrawing on antique laid paper",
-			"doc_count": 3
-		},
-		{
 			"key": "Carved and painted wood",
 			"doc_count": 3
 		},
 		{
 			"key": "Cotton warp and wool weft with silk highlights",
-			"doc_count": 3
-		},
-		{
-			"key": "Earthenware with polychrome decoration",
 			"doc_count": 3
 		},
 		{
@@ -1239,15 +1206,11 @@
 			"doc_count": 3
 		},
 		{
-			"key": "Linen and cotton",
-			"doc_count": 3
-		},
-		{
-			"key": "Linen ground with cotton embroidery",
-			"doc_count": 3
-		},
-		{
 			"key": "Maple",
+			"doc_count": 3
+		},
+		{
+			"key": "Maple and rush",
 			"doc_count": 3
 		},
 		{
@@ -1268,6 +1231,10 @@
 		},
 		{
 			"key": "Oil on paperboard (later mounted to plywood panel)",
+			"doc_count": 3
+		},
+		{
+			"key": "Painted wood",
 			"doc_count": 3
 		},
 		{
@@ -1327,6 +1294,10 @@
 			"doc_count": 2
 		},
 		{
+			"key": "Brush and iron gall ink with graphite underdrawing on antique laid paper",
+			"doc_count": 2
+		},
+		{
 			"key": "Charcoal on wove paper",
 			"doc_count": 2
 		},
@@ -1339,6 +1310,10 @@
 			"doc_count": 2
 		},
 		{
+			"key": "Earthenware with polychrome decoration over tin-glaze",
+			"doc_count": 2
+		},
+		{
 			"key": "Elephant ivory",
 			"doc_count": 2
 		},
@@ -1348,10 +1323,6 @@
 		},
 		{
 			"key": "Fired clay, ground sherd temper and slip",
-			"doc_count": 2
-		},
-		{
-			"key": "Fired clay, quartz temper and slip",
 			"doc_count": 2
 		},
 		{
@@ -1387,18 +1358,6 @@
 			"doc_count": 2
 		},
 		{
-			"key": "Linen",
-			"doc_count": 2
-		},
-		{
-			"key": "Linen and wool",
-			"doc_count": 2
-		},
-		{
-			"key": "Linen, cotton",
-			"doc_count": 2
-		},
-		{
 			"key": "Oak and cherry",
 			"doc_count": 2
 		},
@@ -1419,11 +1378,11 @@
 			"doc_count": 2
 		},
 		{
-			"key": "Oil on Beaver Board",
+			"key": "Oil on academy board (later mounted to hardboard)",
 			"doc_count": 2
 		},
 		{
-			"key": "Oil on academy board (later mounted to hardboard)",
+			"key": "Oil on Beaver Board",
 			"doc_count": 2
 		},
 		{
@@ -1467,10 +1426,6 @@
 			"doc_count": 2
 		},
 		{
-			"key": "Opaque water-based paint with graphite on ruled blue wove paper",
-			"doc_count": 2
-		},
-		{
 			"key": "Painted enamel on copper",
 			"doc_count": 2
 		},
@@ -1507,15 +1462,7 @@
 			"doc_count": 2
 		},
 		{
-			"key": "Silk",
-			"doc_count": 2
-		},
-		{
 			"key": "Silk and cotton or bast",
-			"doc_count": 2
-		},
-		{
-			"key": "Silk velvet",
 			"doc_count": 2
 		},
 		{
@@ -1536,10 +1483,6 @@
 		},
 		{
 			"key": "Tempera with brown ink scribe lines, inscribed red ink, and gold and silver on parchment",
-			"doc_count": 2
-		},
-		{
-			"key": "Tempera, gold leaf, granular gold paint, inscribed red and brown inks with lead pencil scribe lines and underdrawing on parchment",
 			"doc_count": 2
 		},
 		{
@@ -1579,15 +1522,11 @@
 			"doc_count": 2
 		},
 		{
-			"key": "Wood (estimate walnut)",
-			"doc_count": 2
-		},
-		{
 			"key": "Wood and metal",
 			"doc_count": 2
 		},
 		{
-			"key": "Wood engraving on Japanese paper",
+			"key": "Wood (estimate walnut)",
 			"doc_count": 2
 		},
 		{
@@ -1627,10 +1566,6 @@
 			"doc_count": 1
 		},
 		{
-			"key": "Bast, linen and silk embroidery",
-			"doc_count": 1
-		},
-		{
 			"key": "Birch; pine secondary",
 			"doc_count": 1
 		},
@@ -1647,15 +1582,15 @@
 			"doc_count": 1
 		},
 		{
+			"key": "Black crayon, charcoal, ink washes, and white gouache on wove paper",
+			"doc_count": 1
+		},
+		{
 			"key": "Black crayon on Japanese paper",
 			"doc_count": 1
 		},
 		{
 			"key": "Black crayon on thin wove paper",
-			"doc_count": 1
-		},
-		{
-			"key": "Black crayon, charcoal, ink washes, and white gouache on wove paper",
 			"doc_count": 1
 		},
 		{
@@ -1695,42 +1630,98 @@
 			"doc_count": 1
 		},
 		{
+			"key": "Brush and ink, charcoal, graphite, black crayon, and white gouache on paperboard",
+			"doc_count": 1
+		},
+		{
+			"key": "Brush and ink, charcoal, pastel, and black crayon on blue laid paper",
+			"doc_count": 1
+		},
+		{
 			"key": "Brush and ink with red ink seal on Japanese paper",
 			"doc_count": 1
 		},
 		{
-			"key": "Brush and ink, charcoal, graphite, black crayon, and white gouache on paperboard",
+			"key": "Buff colored earthenware",
+			"doc_count": 1
+		},
+		{
+			"key": "Carved and painted pine",
+			"doc_count": 1
+		},
+		{
+			"key": "Carved, gessoed, and painted wood",
+			"doc_count": 1
+		},
+		{
+			"key": "Casein on cardboard",
+			"doc_count": 1
+		},
+		{
+			"key": "Cearmic",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal and graphite on wove paper",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal and watercolor on wove paper",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal, black crayon, pen and ink, graphite, and white paint on thin paperboard",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal on brown wove paper",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal on tan wove paper",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal on thin tan wove paper",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal, watercolor and gouache with graphite on paperboard",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal, watercolor, and white gouache with graphite on paperboard",
+			"doc_count": 1
+		},
+		{
+			"key": "Cherry",
 			"doc_count": 1
 		}
 	],
 	"classifications": [
 		{
 			"key": "Paintings",
-			"doc_count": 1019
+			"doc_count": 1012
 		},
 		{
 			"key": "Metalworks",
-			"doc_count": 887
-		},
-		{
-			"key": "Vessels",
-			"doc_count": 291
+			"doc_count": 879
 		},
 		{
 			"key": "Sculptures",
-			"doc_count": 261
+			"doc_count": 256
+		},
+		{
+			"key": "Vessels",
+			"doc_count": 250
 		},
 		{
 			"key": "Jewelry",
-			"doc_count": 153
-		},
-		{
-			"key": "Furniture",
 			"doc_count": 150
 		},
 		{
-			"key": "Textiles",
-			"doc_count": 130
+			"key": "Furniture",
+			"doc_count": 147
 		},
 		{
 			"key": "Drawings",
@@ -1738,19 +1729,23 @@
 		},
 		{
 			"key": "Tools and Equipment",
-			"doc_count": 97
+			"doc_count": 95
 		},
 		{
 			"key": "Lighting Devices",
-			"doc_count": 88
+			"doc_count": 87
 		},
 		{
 			"key": "Prints",
-			"doc_count": 47
+			"doc_count": 44
+		},
+		{
+			"key": "Textiles",
+			"doc_count": 44
 		},
 		{
 			"key": "Manuscripts",
-			"doc_count": 24
+			"doc_count": 22
 		},
 		{
 			"key": "Flatware",
