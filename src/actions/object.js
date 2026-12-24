@@ -41,6 +41,7 @@ export const getObject = (id) => {
       "ensembleIndex",
       "objRightsTypeId",
       "onview",
+      "onLoan",
       "invno",
       "image",
       "curatorialApproval",
