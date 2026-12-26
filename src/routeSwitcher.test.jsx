@@ -101,6 +101,18 @@ describe("browser history with a work open over the landing page", () => {
     expect(shown()).toBe("6608:visually-similar");
   });
 
+  it("opens each tab at the top", () => {
+    const modal = () => container.querySelector(".component-modal");
+    open(WORK);
+    modal().scrollTop = 500;
+    open(`${WORK}ensemble`);
+    expect(modal().scrollTop).toBe(0);
+
+    modal().scrollTop = 500;
+    back();
+    expect(modal().scrollTop).toBe(0);
+  });
+
   it("closes the work when going back to the landing page", () => {
     open(WORK);
     back();

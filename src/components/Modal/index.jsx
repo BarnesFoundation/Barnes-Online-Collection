@@ -31,8 +31,12 @@ class Modal extends Component {
   }
 
   componentDidUpdate(prevProps) {
-    // ensure the modal is always scrolled to the top
-    if (this.el && this.props.modalIsOpen !== prevProps.modalIsOpen) {
+    // ensure the modal is always scrolled to the top, including when its tab changes
+    if (
+      this.el &&
+      (this.props.modalIsOpen !== prevProps.modalIsOpen ||
+        this.props.panelSlug !== prevProps.panelSlug)
+    ) {
       this.el.scrollTop = 0;
     }
 
