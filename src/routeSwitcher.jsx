@@ -68,23 +68,16 @@ class RouteSwitcher extends Component {
 
     // set these to be used by the render function
     this.primaryRouteLocation = isModal ? modalPreviousLocation : nextLocation;
+    // One route for every tab: separate routes would unmount the modal when Back or Forward changes
+    // the tab, and unmounting on a POP closes the modal and sends the visitor to its parent page.
     this.modalRouteComponents = isModal ? (
-      <div>
-        <PropsRoute
-          exact
-          path="/objects/:id/:title"
-          component={ArtObjectPageModal}
-          isModal={true}
-          modalPreviousLocation={modalPreviousLocation.pathname || null}
-        />
-        <PropsRoute
-          exact
-          path="/objects/:id/:title/:panel"
-          component={ArtObjectPageModal}
-          isModal={true}
-          modalPreviousLocation={modalPreviousLocation.pathname || null}
-        />
-      </div>
+      <PropsRoute
+        exact
+        path="/objects/:id/:title/:panel?"
+        component={ArtObjectPageModal}
+        isModal={true}
+        modalPreviousLocation={modalPreviousLocation.pathname || null}
+      />
     ) : null;
   }
 
