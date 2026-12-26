@@ -41,8 +41,9 @@ class ModalArtObjectPage extends Component {
   }
 
   render() {
+    // Keyed by work, so another work opens at the top while a tab change keeps the modal in place.
     return (
-      <Modal>
+      <Modal key={this.state.requestObjectId}>
         <ArtObjectPageShell
           slug={this.state.panelSlug}
           requestObjectId={this.state.requestObjectId}
