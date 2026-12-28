@@ -487,7 +487,9 @@ class LandingPage extends Component {
       objects: liveObjects,
       modalIsOpen,
     } = this.props;
-    const metaTags = getMetaTagsFromObject(object);
+    // The last work opened stays in the store after its modal closes, so only name the page after it
+    // while the modal is open.
+    const metaTags = modalIsOpen ? getMetaTagsFromObject(object) : null;
     const isSearchPending = Boolean(objectsQuery && objectsQuery.isPending);
     const pageType = "landing";
 
