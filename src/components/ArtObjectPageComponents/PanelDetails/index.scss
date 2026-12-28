@@ -9,7 +9,7 @@
         white-space: pre-wrap;
 
         &.color-light,
-        &.color-light a:not(:hover):not(:focus) {
+        &.color-light a:not(.a-brand-link):not(:hover):not(:focus) {
           color: $color-grey-light-accessibility;
         }
       }
