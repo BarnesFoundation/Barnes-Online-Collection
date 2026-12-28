@@ -110,6 +110,7 @@ jobs:
         # before dev or prod switch; the smoke test checks the V2 store actually answered.
         env:
           EXPECT_SEARCH_BACKEND: v2
+          SETTLE_SECONDS: 20
         run: bash scripts/smoke-test.sh "https://$PREVIEW_HOST"
 
       - name: Comment the preview link on the PR
