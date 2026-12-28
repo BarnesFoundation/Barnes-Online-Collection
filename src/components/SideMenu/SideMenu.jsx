@@ -92,6 +92,8 @@ class SideMenu extends Component {
 
     this.sto = null;
 
+    this.ref = null;
+    this.returnFocusTo = null;
     this.startRef = null;
     this.endRef = null;
   }
@@ -104,7 +106,14 @@ class SideMenu extends Component {
     if (prevProps.isOpen !== this.props.isOpen) {
       if (this.props.isOpen) {
         this.setState({ isOverlayActive: OVERLAY_STATES.ACTIVE });
+
+        // Move the focus into the menu, and remember where to return it.
+        this.returnFocusTo = document.activeElement;
+        if (this.startRef) this.startRef.focus({ preventScroll: true });
       } else {
+        if (this.returnFocusTo) this.returnFocusTo.focus();
+        this.returnFocusTo = null;
+
         // Set to transition state if menu has been closed.
         this.setState({ isOverlayActive: OVERLAY_STATES.TRANSITION });
 
@@ -120,7 +129,22 @@ class SideMenu extends Component {
    * Listen for tabs to keep tabs within side menu.
    */
   keyListener = (e) => {
-    const { isOpen, closeMenu } = this.props;
+    const { isOpen, closeMenu, children } = this.props;
+
+    // With custom content, find the first and last things Tab can reach each time, as they change.
+    if (e.key === "Tab" && isOpen && children && this.ref) {
+      const tabbable = [
+        ...this.ref.querySelectorAll('a[href], button, input, [tabindex="0"]'),
+      ].filter((el) => el.tabIndex >= 0 && el.offsetParent);
+      const first = tabbable[0];
+      const last = tabbable[tabbable.length - 1];
+
+      if (document.activeElement === (e.shiftKey ? first : last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+      return;
+    }
 
     // Keep tab contained on tab.
     if (
@@ -202,11 +226,19 @@ class SideMenu extends Component {
       <div
         className={sideMenuClassNames}
         aria-hidden={!isOpen}
+        inert={isOpen ? undefined : ""}
+        ref={(ref) => (this.ref = ref)}
         // style={{
         //   visibility: isOpen ? 'visible' : 'hidden'
         // }}
       >
-        <div className={gNavClassNames} data-behavior="nav">
+        <div
+          className={gNavClassNames}
+          data-behavior="nav"
+          role={children ? "dialog" : undefined}
+          aria-modal={children ? true : undefined}
+          aria-label={children ? "Artists" : undefined}
+        >
           <div className="g-nav__inner" {...additionalProps}>
             <button
               onClick={handleNavCloseBtnClick}

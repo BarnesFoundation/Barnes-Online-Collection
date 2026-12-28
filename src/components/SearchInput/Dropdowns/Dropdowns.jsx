@@ -37,68 +37,118 @@ const DROPDOWN_TERMS_ARRAY = [
   DROPDOWN_TERMS.ARTIST,
 ];
 
+// Each set of dropdowns gets its own number, so the ids that name its lists stay unique.
+let dropdownsCount = 0;
+
 /**
  * Formatted listed content for child of DropdownMenu or ArtistSideMenu.
+ * Tab reaches one option; the arrow keys, Home, End and the first letter move between them, and
+ * Enter or Space selects.
  * @see getDropdownContent
  * */
-const ListedContent = ({
-  data,
-  activeTerms,
-  pendingTerms = [],
-  setActiveTerm,
-  isArtists,
-  isSideMenu,
-}) => (
-  <ul className="dropdown__list" role="listbox" aria-labelledby="dropdown_elem">
-    {data
-      .filter(({ key }) => key) // Filter out null items.
-      .map(({ key, doc_count }) => {
-        // The following lines allow for toggling between applied and yet to be applied.
-        const activeTermsHasKey = activeTerms.includes(key);
-        const pendingTermsHasKey = pendingTerms
-          .map(({ term }) => term)
-          .includes(key);
-        const isActiveItem =
-          (activeTermsHasKey && !pendingTermsHasKey) ||
-          (!activeTermsHasKey && pendingTermsHasKey);
+class ListedContent extends Component {
+  constructor(props) {
+    super(props);
 
-        let listItemClassNames = "dropdown__list-item";
-        if (isActiveItem)
-          listItemClassNames = `${listItemClassNames} ${listItemClassNames}--active`;
+    this.ref = null;
+    this.state = { focusedKey: null };
+  }
 
-        // Apply special styling to icon so that is it adjacent to li for side menu only.
-        let dropdownIconClassNames = "dropdown__icon";
-        if (isArtists && isSideMenu)
-          dropdownIconClassNames = `${dropdownIconClassNames} dropdown__icon--artist`;
+  isActive = (key) => {
+    const { activeTerms, pendingTerms = [] } = this.props;
 
-        return (
-          <li
-            key={key}
-            className={listItemClassNames}
-            onClick={() => setActiveTerm(key)}
-            onKeyPress={(e) => {
-              if (e.key === "Enter") {
-                setActiveTerm(key);
-              }
-            }}
-            tabIndex={0}
-            role="option"
-            aria-selected={isActiveItem}
-          >
-            <span>{key}</span>
-            {isArtists && (
-              <span className="side-menu__artist-doc-count">
-                &nbsp;({doc_count})
-              </span>
-            )}
-            {isActiveItem && (
-              <Icon svgId="icon-checkmark" classes={dropdownIconClassNames} />
-            )}
-          </li>
-        );
-      })}
-  </ul>
-);
+    // The following lines allow for toggling between applied and yet to be applied.
+    const activeTermsHasKey = activeTerms.includes(key);
+    const pendingTermsHasKey = pendingTerms
+      .map(({ term }) => term)
+      .includes(key);
+
+    return activeTermsHasKey !== pendingTermsHasKey;
+  };
+
+  onKeyDown = (e, items, index) => {
+    const { setActiveTerm } = this.props;
+    const last = items.length - 1;
+    let nextIndex = null;
+
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+    if (e.key === "Enter" || e.key === " ") setActiveTerm(items[index].key);
+    else if (e.key === "ArrowDown") nextIndex = Math.min(index + 1, last);
+    else if (e.key === "ArrowUp") nextIndex = Math.max(index - 1, 0);
+    else if (e.key === "Home") nextIndex = 0;
+    else if (e.key === "End") nextIndex = last;
+    else if (e.key.length === 1) {
+      // Go to the next option that starts with this letter, starting over at the end.
+      const offset = [...items.slice(index + 1), ...items].findIndex(
+        ({ key }) => key.toLowerCase().startsWith(e.key.toLowerCase())
+      );
+      if (offset === -1) return;
+      nextIndex = (index + 1 + offset) % items.length;
+    } else return;
+
+    e.preventDefault();
+    if (nextIndex !== null) this.ref.children[nextIndex].focus();
+  };
+
+  render() {
+    const { data, setActiveTerm, isArtists, isSideMenu, labelledBy } =
+      this.props;
+    const { focusedKey } = this.state;
+
+    const items = data.filter(({ key }) => key); // Filter out null items.
+    const tabbableItem =
+      items.find(({ key }) => key === focusedKey) ||
+      items.find(({ key }) => this.isActive(key)) ||
+      items[0];
+
+    return (
+      <ul
+        className="dropdown__list"
+        role="listbox"
+        aria-multiselectable="true"
+        aria-labelledby={labelledBy}
+        ref={(ref) => (this.ref = ref)}
+      >
+        {items.map(({ key, doc_count }, i) => {
+          const isActiveItem = this.isActive(key);
+
+          let listItemClassNames = "dropdown__list-item";
+          if (isActiveItem)
+            listItemClassNames = `${listItemClassNames} ${listItemClassNames}--active`;
+
+          // Apply special styling to icon so that is it adjacent to li for side menu only.
+          let dropdownIconClassNames = "dropdown__icon";
+          if (isArtists && isSideMenu)
+            dropdownIconClassNames = `${dropdownIconClassNames} dropdown__icon--artist`;
+
+          return (
+            <li
+              key={key}
+              className={listItemClassNames}
+              onClick={() => setActiveTerm(key)}
+              onKeyDown={(e) => this.onKeyDown(e, items, i)}
+              onFocus={() => this.setState({ focusedKey: key })}
+              tabIndex={key === tabbableItem.key ? 0 : -1}
+              role="option"
+              aria-selected={isActiveItem}
+            >
+              <span>{key}</span>
+              {isArtists && (
+                <span className="side-menu__artist-doc-count">
+                  &nbsp;({doc_count})
+                </span>
+              )}
+              {isActiveItem && (
+                <Icon svgId="icon-checkmark" classes={dropdownIconClassNames} />
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
+}
 
 /** Actual dropdown menu. */
 class DropdownMenu extends Component {
@@ -155,6 +205,8 @@ class DropdownMenu extends Component {
     return (
       <div
         className={`${dropdownClassNames}`}
+        role="dialog"
+        aria-label={headerText}
         style={{
           ...additionalStyle,
         }}
@@ -164,7 +216,12 @@ class DropdownMenu extends Component {
         }}
       >
         {/** Both icons function the same, the first is an arrow for mobile, the second is an x for desktop. */}
-        <div className="dropdown__header" onClick={clear}>
+        <button
+          type="button"
+          className="dropdown__header"
+          onClick={clear}
+          aria-label={`${headerText}, close`}
+        >
           <Icon
             svgId="-icon_arrow_down"
             classes="dropdown__icon dropdown__icon--back"
@@ -174,7 +231,7 @@ class DropdownMenu extends Component {
             svgId="-icon_close"
             classes="dropdown__icon dropdown__icon--x"
           />
-        </div>
+        </button>
 
         {hasQuickScroll && this.scrollRef && this.heightRef && (
           <QuickScroll scrollRef={this.scrollRef} heightRef={this.heightRef} />
@@ -210,6 +267,43 @@ class DropdownSection extends Component {
       activeItem: null, // What dropdown is selected.
       dropdownTermsMap: null,
     };
+
+    this.ref = null;
+    this.idPrefix = `filter-${(dropdownsCount += 1)}`;
+  }
+
+  getButtonId = (term) => `${this.idPrefix}-${term.toLowerCase()}`;
+
+  /** Remember if the focus is in the dropdown that is about to close. */
+  getSnapshotBeforeUpdate(prevProps, prevState) {
+    const dropdown = this.ref && this.ref.querySelector(".dropdown");
+
+    return Boolean(
+      prevState.activeItem !== this.state.activeItem &&
+        dropdown &&
+        dropdown.contains(document.activeElement)
+    );
+  }
+
+  /**
+   * Move the focus into a dropdown when it opens, and back to its button when it closes.
+   * The artist side menu does this itself. @see SideMenu.jsx
+   */
+  componentDidUpdate(prevProps, prevState, wasFocusInDropdown) {
+    const { activeItem } = this.state;
+    if (prevState.activeItem === activeItem || !this.ref) return;
+
+    const dropdown = this.ref.querySelector(".dropdown");
+
+    if (activeItem && dropdown) {
+      const option = dropdown.querySelector('[role="option"][tabindex="0"]');
+      const target = option || dropdown.querySelector(".dropdown__header");
+
+      // The first option is already in view, so don't move the page to it.
+      target.focus({ preventScroll: !option || !option.previousSibling });
+    } else if (!activeItem && wasFocusInDropdown) {
+      document.getElementById(this.getButtonId(prevState.activeItem)).focus();
+    }
   }
 
   /**
@@ -380,6 +474,7 @@ class DropdownSection extends Component {
       data,
       activeTerms,
       pendingTerms,
+      labelledBy: this.getButtonId(term),
     };
 
     switch (activeItem) {
@@ -531,7 +626,7 @@ class DropdownSection extends Component {
 
     return (
       dropdownTermsMap && (
-        <div className="dropdowns-menu">
+        <div className="dropdowns-menu" ref={(ref) => (this.ref = ref)}>
           {DROPDOWN_TERMS_ARRAY.map((term, i) => {
             const isLastDropdown = i === DROPDOWN_TERMS_ARRAY.length - 1;
             const isActiveItem = activeItem === term;
@@ -552,9 +647,12 @@ class DropdownSection extends Component {
               <div key={term} className="dropdowns-menu__button-wrapper">
                 <button
                   key={term}
+                  id={this.getButtonId(term)}
+                  type="button"
                   className={buttonClassName}
                   onClick={() => this.setActiveItem(term)}
-                  aria-haspopup="listbox"
+                  aria-haspopup="dialog"
+                  aria-expanded={isActiveItem}
                 >
                   <span className="dropdowns-menu__button-content">
                     {term}
@@ -601,6 +699,7 @@ class DropdownSection extends Component {
                   <ListedContent
                     isArtists
                     isSideMenu
+                    labelledBy={this.getButtonId(DROPDOWN_TERMS.ARTIST)}
                     data={sortedData}
                     activeTerms={activeTerms}
                     setActiveTerm={this.setActiveTerm}

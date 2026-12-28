@@ -10,20 +10,23 @@ const DropdownApply = ({ closeFilterSet, isApply, apply }) => {
   return (
     <div className="dropdown-apply-section">
       <div>
-        <btn
+        <button
+          type="button"
           className={`${buttonClass} dropdown-apply-section__button`}
           onClick={isApply ? apply : null}
+          disabled={!isApply}
         >
           Apply
-        </btn>
+        </button>
       </div>
       <div>
-        <btn
+        <button
+          type="button"
           className="btn dropdown-apply-section__button dropdown-apply-section__button--cancel"
           onClick={closeFilterSet}
         >
           Cancel
-        </btn>
+        </button>
       </div>
     </div>
   );

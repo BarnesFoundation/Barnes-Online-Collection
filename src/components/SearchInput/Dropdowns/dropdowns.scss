@@ -269,6 +269,14 @@
   &__header {
     cursor: pointer;
 
+    // Remove the browser's button styling.
+    appearance: none;
+    border: 0;
+    color: inherit;
+    display: block;
+    font: inherit;
+    text-align: inherit;
+
     background-color: $color-grey-ultra-light-2;
 
     position: relative;
@@ -415,6 +423,11 @@
 
     &--active {
       color: $color-red-barnes;
+    }
+
+    // Inside the item, because the list cuts off anything around it.
+    &[is-focused="true"] {
+      outline-offset: -1px;
     }
 
     &:hover {

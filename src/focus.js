@@ -1,29 +1,37 @@
-let activeElement;
-
 const FOCUS_ATTRIBUTE = "is-focused";
 
-// Listen for document tabs.
+let activeElement;
+let isUsingKeyboard = false;
+
+const unmark = () => {
+  if (activeElement) activeElement.removeAttribute(FOCUS_ATTRIBUTE);
+  activeElement = null;
+};
+
+const mark = (element) => {
+  unmark();
+  if (element && element !== document.body) {
+    activeElement = element;
+    activeElement.setAttribute(FOCUS_ATTRIBUTE, true);
+  }
+};
+
+// Show the outline on whatever the keyboard moves to: with Tab, the arrow keys, or when opening or
+// closing a panel moves the focus.
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Tab") {
-    if (activeElement) {
-      activeElement.removeAttribute(FOCUS_ATTRIBUTE);
-    }
+  isUsingKeyboard = true;
 
-    // After the current event loop, run function that adds border.
-    setTimeout(() => {
-      activeElement = document.activeElement;
-      activeElement.setAttribute(FOCUS_ATTRIBUTE, true);
-    }, 0);
-  }
-
-  if (e.key === "Escape" && activeElement) {
-    activeElement.removeAttribute(FOCUS_ATTRIBUTE);
-  }
+  // After the current event loop, in case the focus stays where it was.
+  if (e.key === "Tab") setTimeout(() => mark(document.activeElement), 0);
+  if (e.key === "Escape") unmark();
 });
 
-// Click event acts as an unfocus.
-document.addEventListener("click", () => {
-  if (activeElement) {
-    activeElement.removeAttribute(FOCUS_ATTRIBUTE);
-  }
+document.addEventListener("focusin", (e) => {
+  if (isUsingKeyboard) mark(e.target);
+});
+
+// Using the mouse or touch acts as an unfocus.
+document.addEventListener("mousedown", () => {
+  isUsingKeyboard = false;
+  unmark();
 });

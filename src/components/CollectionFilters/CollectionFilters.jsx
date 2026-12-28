@@ -60,9 +60,17 @@ class CollectionFilters extends Component {
       this.ref &&
       document.activeElement &&
       this.ref.contains(document.activeElement) &&
-      !isArtistMenuToggled
+      !isArtistMenuToggled &&
+      // If a dropdown is open, Escape closes only that. @see ClickTracker.jsx
+      !e.target.closest(".dropdown") &&
+      !this.ref.querySelector(".dropdown")
     ) {
+      // What has focus is about to go away, so return to the button that opened it.
+      const button = this.ref.querySelector(
+        ".btn-collection-filter.is-selected"
+      );
       selectFilterSet(null);
+      if (button) button.focus();
     }
   };
 

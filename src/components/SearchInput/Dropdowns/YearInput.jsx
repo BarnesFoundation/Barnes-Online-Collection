@@ -101,6 +101,7 @@ class YearInputTextBox extends Component {
       <input
         type="text"
         className="year-input__text-input"
+        aria-label={this.props.label}
         onChange={({ target: { value } }) => this.validateInput(value)}
         value={value}
       />
@@ -142,6 +143,12 @@ class YearInput extends Component {
     const { appliedYears, years } = this.props;
     const { MIN, MAX } = this.state;
 
+    // This version of rc-slider has no option to name its handles for screen readers.
+    const [begin, end] = this.sliderRef.querySelectorAll('[role="slider"]');
+    begin.setAttribute("aria-label", "From year");
+    end.setAttribute("aria-label", "To year");
+    this.updateSliderText();
+
     if (appliedYears && appliedYears.dateRange && appliedYears.dateRange.term) {
       // If for whatever reason property does not exist, default to constant.
       this.setState({
@@ -152,6 +159,23 @@ class YearInput extends Component {
       });
     }
   }
+
+  componentDidUpdate() {
+    this.updateSliderText();
+  }
+
+  /** The slider counts steps, so give screen readers the year each handle is on. */
+  updateSliderText = () => {
+    const { beginDate, endDate } = this.state;
+    const handles = this.sliderRef.querySelectorAll('[role="slider"]');
+
+    [beginDate, endDate].forEach((year, i) =>
+      handles[i].setAttribute(
+        "aria-valuetext",
+        year < 0 ? `${year * -1} BC` : `${year}`
+      )
+    );
+  };
 
   /**
    * Update error state of inputs.
@@ -307,7 +331,10 @@ class YearInput extends Component {
         <div className="year-input__header">
           {this.getFormattedYearsString()}
         </div>
-        <div className="component-slider year-input__slider">
+        <div
+          className="component-slider year-input__slider"
+          ref={(ref) => (this.sliderRef = ref)}
+        >
           <Range
             min={MIN}
             max={MAX}
@@ -324,12 +351,16 @@ class YearInput extends Component {
         <div className="year-input__bottom">
           <div className="year-input__header color-light">Custom range</div>
           {isError && (
-            <div className="form-field__error form-field__error--summary year-input__error">
+            <div
+              className="form-field__error form-field__error--summary year-input__error"
+              role="alert"
+            >
               Please enter a valid year.
             </div>
           )}
           <div className="year-input__text-input-group">
             <YearInputTextBox
+              label="From year"
               min={MIN}
               max={endDateIndex}
               updateInput={(beginDateIndex, beginDate) =>
@@ -348,6 +379,7 @@ class YearInput extends Component {
               years={years}
             />
             <YearInputTextBox
+              label="To year"
               min={beginDateIndex}
               max={MAX}
               updateInput={(endDateIndex, endDate) =>
