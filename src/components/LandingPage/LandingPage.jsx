@@ -498,6 +498,7 @@ class LandingPage extends Component {
     return (
       <div
         className="app app-landing-page"
+        inert={modalIsOpen ? "" : undefined}
         style={{
           visibility: !modalIsOpen ? "visible" : "hidden",
         }}
