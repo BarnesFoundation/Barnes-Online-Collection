@@ -460,8 +460,38 @@ function translate(body, { published = null } = {}) {
   };
 }
 
+// The words two works are compared on. A title counts for more than medium or culture, and
+// "Untitled" isn't a title two works can share.
+const COMPARE_WORDS = `(
+    setweight(to_tsvector('${TS_CONFIG}', CASE WHEN title ILIKE 'untitled%' THEN '' ELSE coalesce(title, '') END), 'A') ||
+    setweight(to_tsvector('${TS_CONFIG}', concat_ws(' ', medium, culture)), 'C'))`;
+
 /**
- * "More like this" for the related-works panel: the nearest works by image embedding (pgvector).
+ * Related works for a work with no embedding (it has no photo, or hasn't been embedded yet): the
+ * works that share the most with it. Same artist counts most, then classification, then culture and
+ * shared words. An unidentified artist or maker isn't a match. Params: $1 id, $2 limit.
+ */
+const sharedFieldsSql = (pub) => `
+  WITH work AS (
+    SELECT id AS w_id, classification AS w_classification, culture AS w_culture,
+      CASE WHEN people ILIKE 'unidentified%' THEN '' ELSE people END AS w_people,
+      (SELECT string_agg(quote_literal(lexeme), ' | ')::tsquery
+         FROM unnest(${COMPARE_WORDS})) AS w_words
+    FROM ${TABLE} WHERE id = $1 ${pub}
+  ), scored AS (
+    SELECT ${COLS_SQL},
+      CASE WHEN people <> '' AND people = w_people THEN 3 ELSE 0 END +
+      CASE WHEN classification <> '' AND classification = w_classification THEN 2 ELSE 0 END +
+      CASE WHEN culture <> '' AND culture = w_culture THEN 1 ELSE 0 END +
+      2 * coalesce(ts_rank(${COMPARE_WORDS}, w_words), 0) AS score
+    FROM ${TABLE} CROSS JOIN work
+    WHERE image_secret <> '' AND id <> w_id ${pub}
+  )
+  SELECT ${COLS_SQL} FROM scored WHERE score > 0 ORDER BY score DESC, id LIMIT $2`;
+
+/**
+ * "More like this" for the related-works panel: the nearest works by image embedding (pgvector), or
+ * by shared fields for a work that has no embedding.
  * This is a different algorithm from ElasticSearch's more_like_this, which scored shared words.
  */
 async function moreLikeThis(id, size, projection, published) {
@@ -472,7 +502,9 @@ async function moreLikeThis(id, size, projection, published) {
       AND (SELECT embedding FROM ${TABLE} WHERE id = $1 ${pub}) IS NOT NULL
     ORDER BY embedding <=> (SELECT embedding FROM ${TABLE} WHERE id = $1)
     LIMIT $2`;
-  const { rows } = await getPool().query(sql, [id, lim]);
+  let { rows } = await getPool().query(sql, [id, lim]);
+  if (!rows.length)
+    ({ rows } = await getPool().query(sharedFieldsSql(pub), [id, lim]));
   return esResponse(rows, rows.length, projection);
 }
 

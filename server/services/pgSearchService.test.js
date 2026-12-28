@@ -163,9 +163,11 @@ describe("unpublished works (removed_at set)", () => {
     await pgSearch.performSearch({
       query: { more_like_this: { like: [{ _id: "5187" }] } },
     });
-    const sql = pool.queries[1].sql;
-    expect(sql).toContain("embedding <=>");
-    expect(sql.match(/removed_at IS NULL/g)).toHaveLength(2);
+    const [, byEmbedding, bySharedFields] = pool.queries;
+    expect(byEmbedding.sql).toContain("embedding <=>");
+    [byEmbedding, bySharedFields].forEach(({ sql }) =>
+      expect(sql.match(/removed_at IS NULL/g)).toHaveLength(2)
+    );
   });
 
   it("are left out of artist suggestions and the dropdown lists", async () => {
@@ -185,6 +187,38 @@ describe("unpublished works (removed_at set)", () => {
     pgSearch.setPool(pool);
     await pgSearch.performSearch({ query: { match_all: {} } });
     expect(searchSql(pool).sql).not.toContain("removed_at");
+  });
+});
+
+describe("related works", () => {
+  const related = (rowsFor) => {
+    const pool = fakePool({ rowsFor });
+    pgSearch.setPool(pool);
+    return pgSearch
+      .performSearch({
+        size: 150,
+        query: { more_like_this: { like: [{ _id: "3362" }] } },
+      })
+      .then((res) => ({ ids: res.hits.hits.map((h) => h._id), pool }));
+  };
+  const isByEmbedding = (sql) => sql.includes("embedding <=>");
+
+  it("come from the image embedding when the work has one", async () => {
+    const { ids, pool } = await related((sql) =>
+      isByEmbedding(sql) ? [{ id: 5128 }] : [{ id: 1 }]
+    );
+    expect(ids.map(Number)).toEqual([5128]);
+    expect(pool.queries).toHaveLength(2); // the removed_at check, then one read
+  });
+
+  it("come from shared fields when the work has no embedding", async () => {
+    const { ids, pool } = await related((sql) =>
+      isByEmbedding(sql) ? [] : [{ id: 5794 }]
+    );
+    expect(ids.map(Number)).toEqual([5794]);
+    expect(pool.queries[2].params).toEqual([3362, 150]);
+    // Only works with a photo can be shown in the grid.
+    expect(pool.queries[2].sql).toContain("image_secret <> ''");
   });
 });
 
