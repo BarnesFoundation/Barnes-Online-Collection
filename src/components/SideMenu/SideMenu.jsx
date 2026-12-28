@@ -36,7 +36,7 @@ const REGULAR_LINKS = [
  * If there is children for @see SideMenu.jsx, this is not rendered.
  */
 const DefaultSideMenu = ({ setEndRef, isOpen }) => (
-  <nav className="g-nav__links" aria-labelledby="g-nav__title">
+  <nav className="g-nav__links" aria-label="Site menu">
     <div className="g-nav__important-links">
       {IMPORTANT_LINKS.map(({ href, text, isCurrent }) => (
         <a
@@ -212,19 +212,22 @@ class SideMenu extends Component {
               onClick={handleNavCloseBtnClick}
               className="g-nav__close btn btn--icon-only html4-hidden"
               type="button"
-              aria-labelledby="nav-close-title"
+              aria-label="Close menu"
               data-nav-hide
               tabIndex={isOpen ? 0 : -1}
               ref={(ref) => (this.startRef = ref)}
             >
-              <svg className="icon--close" width={20} height={20}>
-                <title id="nav-close-title">Close menu</title>
+              <svg
+                className="icon--close"
+                width={20}
+                height={20}
+                aria-hidden="true"
+                focusable="false"
+              >
                 <use xlinkHref="#icon--icon_close" />
               </svg>
             </button>
-            <h2 className="visuallyhidden" id="g-nav__title">
-              Main menu
-            </h2>
+            <h2 className="visuallyhidden">Site menu</h2>
             {children || (
               <DefaultSideMenu
                 setEndRef={(ref) => (this.endRef = ref)}

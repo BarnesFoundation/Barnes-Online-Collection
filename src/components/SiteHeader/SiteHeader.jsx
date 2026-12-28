@@ -21,9 +21,9 @@ const Logo = ({ size, width, height, logo, className }) => (
     className={`a-logo__svg a-logo__svg--${size} ${className ? className : ""}`}
     width={width}
     height={height}
-    aria-labelledby="logo-title"
+    aria-hidden="true"
+    focusable="false"
   >
-    <title id="logo-title">Barnes</title>
     <use xlinkHref={`#icon--logo-${logo ? logo : size}`}></use>
   </svg>
 );
@@ -44,12 +44,13 @@ const logo100Sizes = [
   { size: "xl", width: 200, height: 150, logo: "100" },
 ];
 
-const Logos = ({ ref, tabIndex, isCentennial }) => (
+const Logos = ({ linkRef, tabIndex, isCentennial }) => (
   <a
     className="a-logo g-header__logo"
     href={MAIN_WEBSITE_DOMAIN}
+    aria-label="Barnes Foundation"
     tabIndex={tabIndex}
-    ref={ref}
+    ref={linkRef}
   >
     {isCentennial
       ? logo100Sizes.map((logo) => (
@@ -100,6 +101,10 @@ class SiteHeader extends Component {
 
     this.startRef = null;
     this.endRef = null;
+    this.searchToggleRef = null;
+    this.menuToggleRef = null;
+    this.isRestoringScroll = false;
+    this.globalSearchRef = null;
   }
 
   keyListener = (e) => {
@@ -116,6 +121,9 @@ class SiteHeader extends Component {
       this.endRef &&
       document.activeElement === this.endRef
     ) {
+      // Keep Tab inside the open search panel instead of moving to the page behind it.
+      if (e.shiftKey || !isGlobalSearchActive) return;
+      e.preventDefault();
       this.startRef.focus();
     }
 
@@ -135,6 +143,30 @@ class SiteHeader extends Component {
   componentDidMount() {
     window.addEventListener("scroll", this.scroll);
     document.addEventListener("keydown", this.keyListener);
+  }
+
+  /**
+   * The search panel is in a second header that slides over this one. Move focus into it when it
+   * opens and back to the search button when it closes, so focus never stays behind the panel.
+   */
+  componentDidUpdate(prevProps) {
+    const { isGlobalSearchHeader, isGlobalSearchActive } = this.props;
+    if (prevProps.isGlobalSearchActive === isGlobalSearchActive) return;
+
+    if (isGlobalSearchActive && isGlobalSearchHeader && this.globalSearchRef) {
+      const input = this.globalSearchRef.querySelector("input");
+      if (input) input.focus({ preventScroll: true });
+    }
+
+    if (!isGlobalSearchActive && !isGlobalSearchHeader) {
+      // Show this header again before focusing its button, and keep it shown when the scroll lock
+      // puts the page back where it was.
+      this.isRestoringScroll = true;
+      this.setState({ isHeaderHidden: HEADER_HIDDEN.DEFAULT }, () => {
+        if (this.searchToggleRef)
+          this.searchToggleRef.focus({ preventScroll: true });
+      });
+    }
   }
 
   /**
@@ -170,7 +202,10 @@ class SiteHeader extends Component {
 
           if (!isSideMenuOpen && !isArtistMenuToggled) {
             let isHeaderHidden = HEADER_HIDDEN.DEFAULT; // Default is fixed position at top 0.
-            if (
+            if (this.isRestoringScroll) {
+              if (currentScrollHeight > 50)
+                isHeaderHidden = HEADER_HIDDEN.LOCKED;
+            } else if (
               (currentScrollHeight > 50 &&
                 previousScrollHeight < currentScrollHeight) ||
               isGlobalSearchActive
@@ -186,6 +221,8 @@ class SiteHeader extends Component {
             // Update React component state.
             this.setState({ isHeaderHidden });
           }
+
+          if (!isGlobalSearchActive) this.isRestoringScroll = false;
 
           // Update closure state.
           scrollState.height = currentScrollHeight; // Update scrollState height variable.
@@ -214,10 +251,12 @@ class SiteHeader extends Component {
 
     // Set up g-header classes.
     let ariaHidden = false;
-    let ariaExpandedNav = false;
+    // Only one of the two headers is in use at a time: this one, or the search one covering it.
+    const isCovered = !isGlobalSearchHeader && isGlobalSearchActive;
     let tabIndex =
-      ((!isGlobalSearchHeader && isHeaderHidden === HEADER_HIDDEN.LOCKED) ||
-        (!isGlobalSearchHeader && isHeaderHidden === HEADER_HIDDEN.DEFAULT) ||
+      ((!isGlobalSearchHeader &&
+        !isCovered &&
+        isHeaderHidden !== HEADER_HIDDEN.UNLOCKED) ||
         (isGlobalSearchHeader && isGlobalSearchActive)) &&
       !isSideMenuOpen
         ? 0
@@ -238,8 +277,8 @@ class SiteHeader extends Component {
     ) {
       gHeaderClassNames = `${gHeaderClassNames} g-header--locked`;
       ariaHidden = false;
-      ariaExpandedNav = true;
     }
+    if (isCovered) ariaHidden = true;
 
     let gHeaderNavLinkClassNames = "g-header__nav__link";
     if (!isGlobalSearchActive)
@@ -262,11 +301,11 @@ class SiteHeader extends Component {
         >
           <div className="container">
             <Logos
-              ref={(ref) => (this.startRef = ref)}
+              linkRef={(ref) => (this.startRef = ref)}
               tabIndex={tabIndex}
               isCentennial={false}
             />
-            <nav className={gHeaderNavClassNames}>
+            <nav className={gHeaderNavClassNames} aria-label="Main">
               <a
                 className="g-header__nav__link"
                 href={MAIN_WEBSITE_DOMAIN + "/whats-on"}
@@ -295,32 +334,40 @@ class SiteHeader extends Component {
               >
                 Take a Class
               </a>
-              <btn
+              <button
                 onClick={toggleGlobalSearch}
-                onKeyPress={(e) => {
-                  if (e.key === "Enter") {
-                    toggleGlobalSearch();
-                  }
-                }}
                 className={gHeaderBtnClassNames}
+                type="button"
                 tabIndex={tabIndex}
-                aria-expanded={ariaExpandedNav}
+                aria-label="Search"
+                aria-expanded={isGlobalSearchActive}
+                aria-controls="global-search"
+                ref={(ref) => (this.searchToggleRef = ref)}
               >
-                <svg width="26" height="26">
-                  <title id="search-open-title">Search</title>
+                <svg
+                  width="26"
+                  height="26"
+                  aria-hidden="true"
+                  focusable="false"
+                >
                   <use xlinkHref="#icon--icon_search"></use>
                 </svg>
-              </btn>
+              </button>
               <button
                 onClick={this.openSideMenu}
                 className="g-header__nav__btn btn btn--icon-only html4-hidden"
                 data-nav-show
                 type="button"
-                aria-labelledby="nav-open-title"
+                aria-label="Menu"
                 tabIndex={tabIndex}
+                ref={(ref) => (this.menuToggleRef = ref)}
               >
-                <svg width="26" height="26">
-                  <title id="nav-open-title">Menu</title>
+                <svg
+                  width="26"
+                  height="26"
+                  aria-hidden="true"
+                  focusable="false"
+                >
                   <use xlinkHref="#icon--icon_menu"></use>
                 </svg>
               </button>
@@ -333,7 +380,11 @@ class SiteHeader extends Component {
           ) : null}
 
           {isGlobalSearchHeader && (
-            <div className="global-search">
+            <div
+              className="global-search"
+              id="global-search"
+              ref={(ref) => (this.globalSearchRef = ref)}
+            >
               {isGlobalSearchActive && (
                 <SearchBar
                   autoSuggest={true}
@@ -383,8 +434,8 @@ class SiteHeader extends Component {
                 this.setState({ isSideMenuOpen: false });
               }, 0);
 
-              if (this.startRef) {
-                this.startRef.focus();
+              if (this.menuToggleRef) {
+                this.menuToggleRef.focus();
               }
             }}
             isOpen={isSideMenuOpen}

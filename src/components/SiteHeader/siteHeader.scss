@@ -186,6 +186,10 @@ html:not([class=""]) {
     overflow-y: inherit;
   }
 
+  .search__input::placeholder {
+    color: $color-grey-light-accessibility;
+  }
+
   &__buttons-area {
     padding-top: 30px;
     padding-bottom: 30px;
@@ -210,7 +214,7 @@ html:not([class=""]) {
   &__buttons-term {
     font-weight: bold;
     font-size: 18px;
-    color: $color-grey-light;
+    color: $color-grey-light-accessibility;
   }
 
   &__buttons-group {
@@ -220,6 +224,13 @@ html:not([class=""]) {
 
     align-items: left;
   }
+}
+
+// The search button shows at every size. The toolkit hides every header button but the last on
+// phones, and gives only the last one the edge spacing.
+.g-header .g-header__btn__search {
+  display: inline-block;
+  margin-right: -2px;
 }
 
 // Focus for accessibility.
