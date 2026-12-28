@@ -1,12 +1,17 @@
 <!-- Draft or blocked? Start with "Not ready to merge" and list what is left to do. -->
 
 ## Description
-<!-- One or two sentences on the problem and who it affects. Then about five bullets, using the ones that apply. Add before and after screenshots if a page looks different. -->
+<!-- One or two sentences on the problem and who it affects. Then about five bullets, using the ones that apply. -->
 - **Cause:**
 - **Change:**
 - **Decision:**
 - **Look closely at:**
 - **Not included:**
+
+<!-- Does a page look different? Add screenshots here. If not, delete this table. -->
+| Before | After |
+|---|---|
+|  |  |
 
 ## Jira
 <!-- Link the card. No card yet? Create one first, and keep its status current. -->
@@ -17,6 +22,7 @@
 - **Who to tell when it's live, and how:** <!-- A team, a person or "no one". Release notes, a personal message, the support ticket, or an email reply? -->
 
 ## Testing Notes
+<!-- Link straight to what to review: the page on dev or the preview build, a document, or a file. -->
 | What to check | Expected |
 |---|---|
 |  |  |
