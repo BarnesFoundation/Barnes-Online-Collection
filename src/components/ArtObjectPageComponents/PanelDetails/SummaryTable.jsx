@@ -70,17 +70,27 @@ class SummaryTable extends Component {
 
     return (
       <div className="m-block table-flexbox component-summary-table m-block--flush-top m-block--shallow m-block--no-border">
-        <div className="table-row">
-          <div className="text">Location</div>
-          <div className="text color-light">
-            {this.props.onview && (
-              <span>
-                On View: <a href={ensembleUrl}>{roomAndTitleText}</a>
-              </span>
-            )}
-            {!this.props.onview && <span>Off View</span>}
+        {/* An on-loan work is never on view, so "Currently on loan" comes first. Otherwise the row
+            only appears when the work is on view: an "Off View" line confused visitors. */}
+        {this.props.onLoan ? (
+          <div className="table-row">
+            <div className="text">Location</div>
+            <div className="text color-light">
+              <span>Currently on loan</span>
+            </div>
           </div>
-        </div>
+        ) : (
+          this.props.onview && (
+            <div className="table-row">
+              <div className="text">Location</div>
+              <div className="text color-light">
+                <span>
+                  On View: <a href={ensembleUrl}>{roomAndTitleText}</a>
+                </span>
+              </div>
+            </div>
+          )
+        )}
         {this.props.people && (
           <div className="table-row">
             <div className="text">Artist</div>
@@ -116,14 +126,6 @@ class SummaryTable extends Component {
         <div className="table-row">
           <div className="text">Dimensions</div>
           <div className="text color-light">{this.props.dimensions}</div>
-        </div>
-        <div className="table-row">
-          <div className="text">Viewing Status</div>
-          <div className="text color-light">
-            {this.props.onview && this.props.onview === "1"
-              ? "Currently on view"
-              : "Currently not on view"}
-          </div>
         </div>
         <div className="table-row">
           <div className="text">Copyright Status</div>
