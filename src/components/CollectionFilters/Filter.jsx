@@ -81,6 +81,8 @@ class Filter extends Component {
             handleClick={this.handleButtonFilter}
             style={{ background: this.props.filter.color }}
             classes={this.getClasses()}
+            label={this.props.filter.term}
+            isApplied={this.isFilterApplied()}
           />
         );
       case "lines_composition":
@@ -89,6 +91,7 @@ class Filter extends Component {
           <LineFilter
             handleClick={this.handleButtonFilter}
             classes={this.getClasses()}
+            isApplied={this.isFilterApplied()}
             slug={this.props.filter.slug}
             name={this.props.filter.name}
             svgId={this.props.filter.svgId}

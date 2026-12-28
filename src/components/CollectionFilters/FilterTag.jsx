@@ -43,6 +43,27 @@ class FilterTag extends Component {
     }
   }
 
+  /** Name for screen readers, as some tags only show a picture or a number. */
+  getLabel() {
+    const { filterType, value, term, name } = this.props.filter;
+
+    switch (filterType) {
+      case "colors":
+        return term;
+      case "lines_composition":
+      case "lines_linearity":
+        return `${name} lines`;
+      case "light":
+        return `light ${value}%`;
+      case "space":
+        return `space ${value}%`;
+      case "search":
+        return `"${value}"`;
+      default:
+        return value;
+    }
+  }
+
   handleClick = (e) => {
     e.preventDefault();
     if (this.props.advancedFilter) {
@@ -57,6 +78,7 @@ class FilterTag extends Component {
       <button
         className={`applied-filter-tag applied-filter-tag-${this.props.filter.filterType}`}
         onClick={this.handleClick}
+        aria-label={`Remove filter: ${this.getLabel()}`}
       >
         {this.getFilterIcon()}
         {this.getFilterContent()}
