@@ -9,12 +9,12 @@
 - **Not included:**
 
 ## Jira
-<!-- Link the card, or say why there isn't one. -->
+<!-- Link the card. No card yet? Create one first, and keep its status current. -->
 
 ## Origin
-- **Who asked:** <!-- The team or person who first brought it up. Did they report a problem or ask for a change? In a public repo, name only the team. -->
-- **In the SOW (statement of work)?** <!-- "Yes, line 3.2" / "No, it's a bug fix" / "No, it's routine maintenance" / "No, it's a new request, approved by <name>" / "No, it's a new request, not approved yet" / "Not sure" -->
-- **Who to tell when it's live:** <!-- A team, a person or "no one" -->
+- **Who asked, and how:** <!-- The team or person who first brought it up. Did they report a problem or ask for a change, and where: email, switchboard, Jira, support ticket, Teams, a meeting? In a public repo, name only the team. -->
+- **In an approved SOW (statement of work) or the Strategic Technology Plan?** <!-- "Yes, SOW line 3.2" / "Yes, Strategic Technology Plan project 4" / "No, it's a bug fix" / "No, it's routine maintenance" / "No, it's a new request, approved by <name>" / "No, it's a new request, not approved yet" / "Not sure" -->
+- **Who to tell when it's live, and how:** <!-- A team, a person or "no one". Release notes, a personal message, the support ticket, or an email reply? -->
 
 ## Testing Notes
 | What to check | Expected |
@@ -23,3 +23,5 @@
 
 **Already tested:** <!-- Only what was actually run -->
 **Not tested:**
+
+<!-- AI agents: end with this line. Written by **<agent>** (AI agent). -->
