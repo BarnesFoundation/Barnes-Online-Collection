@@ -5,7 +5,11 @@ module.exports = {
   canonicalRoot:
     process.env.REACT_APP_CANONICAL_ROOT ||
     "https://collection.barnesfoundation.org",
-  newsletterURL: process.env.REACT_APP_NEWSLETTER_URL,
+  // Same newsletter lambda barnesfoundation.org posts to (CS-43). The deploy workflows don't set
+  // REACT_APP_NEWSLETTER_URL, so without this default the footer form posted to `undefined`.
+  newsletterURL:
+    process.env.REACT_APP_NEWSLETTER_URL ||
+    "https://signup.barnesfoundation.org/subscribeToNewsletter",
 
   // NetX instance url
   netxBaseURL: process.env.REACT_APP_NETX_BASE_URL || "",
