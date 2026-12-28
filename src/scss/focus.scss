@@ -6,3 +6,9 @@
 
   // z-index: 999;
 }
+
+// The skip link moves here. An outline around the whole page would not show where that is.
+main,
+main[is-focused="true"] {
+  outline: none !important;
+}

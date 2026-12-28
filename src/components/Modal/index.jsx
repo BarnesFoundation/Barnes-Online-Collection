@@ -49,17 +49,19 @@ class Modal extends Component {
           this.el = div;
         }}
       >
-        <div className="close-container">
-          <div className="container close-container__content">
-            <button className="btn-close" onClick={this.handleClickBtnClose}>
-              <Icon
-                svgId="-icon_close"
-                classes="icon-cross-page btn-close__icon"
-              />
-            </button>
+        <main>
+          <div className="close-container">
+            <div className="container close-container__content">
+              <button className="btn-close" onClick={this.handleClickBtnClose}>
+                <Icon
+                  svgId="-icon_close"
+                  classes="icon-cross-page btn-close__icon"
+                />
+              </button>
+            </div>
           </div>
-        </div>
-        {this.props.children}
+          {this.props.children}
+        </main>
         <Footer />
       </div>
     );

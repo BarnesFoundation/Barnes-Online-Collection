@@ -58,11 +58,11 @@ class PanelEnsemble extends Component {
             />
           </div>
           <div>
-            <h3 className="h3">
+            <p className="h3">
               Dr. Barnes arranged his collection in “ensembles”
               <br className="medium-and-up" /> to bring out visual
               relationships.
-            </h3>
+            </p>
             <h2 className="h2">{`On view: ${roomAndTitleText}`}</h2>
           </div>
         </div>

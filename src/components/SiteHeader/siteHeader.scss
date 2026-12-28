@@ -6,6 +6,25 @@ html:not([class=""]) {
   padding-top: 0px;
 }
 
+// Appears at the top of the page when Tab reaches it.
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: $z-index-g-nav + 1;
+  padding: 10px 20px;
+  background-color: $color-white;
+  color: $color-black;
+
+  &:not(:focus) {
+    transform: translateY(-200%);
+  }
+
+  @media print {
+    display: none;
+  }
+}
+
 // This is to adjust hero width.
 .o-hero {
   &__copy {

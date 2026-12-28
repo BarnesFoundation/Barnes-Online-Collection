@@ -78,10 +78,12 @@ class ArtObjectPage extends Component {
         <SiteHtmlHelmetHead metaTags={metaTags} />
         <HtmlClassManager />
         <SiteHeader isArtObject />
-        <ArtObjectPageShell
-          slug={this.state.panelSlug}
-          requestObjectId={this.state.requestObjectId}
-        />
+        <main id="main-content" tabIndex={-1}>
+          <ArtObjectPageShell
+            slug={this.state.panelSlug}
+            requestObjectId={this.state.requestObjectId}
+          />
+        </main>
         <Footer />
       </div>
     );

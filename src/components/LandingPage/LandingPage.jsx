@@ -509,36 +509,41 @@ class LandingPage extends Component {
         <div className="landing-page">
           {/* Prevent FOUC on mount. */}
           <div style={{ minHeight: "100vh" }}>
-            <LandingPageHeader />
+            <main id="main-content" tabIndex={-1}>
+              <h1 className="visuallyhidden">
+                The Barnes Foundation Collection
+              </h1>
+              <LandingPageHeader />
 
-            <div className="m-block m-block--shallow m-block--no-border m-block--flush-top collection-filters-wrap">
-              <CollectionFilters />
-            </div>
-            <div className="shaded-background">
-              {/** Shaded background. */}
-              {/* <div
+              <div className="m-block m-block--shallow m-block--no-border m-block--flush-top collection-filters-wrap">
+                <CollectionFilters />
+              </div>
+              <div className="shaded-background">
+                {/** Shaded background. */}
+                {/* <div
                 className={isBackgroundActiveClasses}
                 onClick={() => {
                   // TODO => Change this to include mobile filters.
                   closeFilterSet()
                 }}>  
               </div> */}
-              <div className="container">
-                <ArtObjectGrid
-                  gridStyle="full-size"
-                  shouldLinksUseModal
-                  modalPreviousLocation="/"
-                  isSearchPending={isSearchPending}
-                  liveObjects={liveObjects}
-                  pageType={pageType}
-                  hasMoreResults
-                  setResetTruncateThreshold={(resetTruncateThreshold) =>
-                    this.setState({ resetTruncateThreshold })
-                  }
-                />
+                <div className="container">
+                  <ArtObjectGrid
+                    gridStyle="full-size"
+                    shouldLinksUseModal
+                    modalPreviousLocation="/"
+                    isSearchPending={isSearchPending}
+                    liveObjects={liveObjects}
+                    pageType={pageType}
+                    hasMoreResults
+                    setResetTruncateThreshold={(resetTruncateThreshold) =>
+                      this.setState({ resetTruncateThreshold })
+                    }
+                  />
+                </div>
               </div>
-              <Footer hasHours />
-            </div>
+            </main>
+            <Footer hasHours />
           </div>
         </div>
       </div>

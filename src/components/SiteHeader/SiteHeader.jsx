@@ -400,6 +400,16 @@ const mapStateToProps = (state) => ({
 });
 const ConnectedSiteHeader = connect(mapStateToProps)(SiteHeader);
 
+/** Move to the page's content without adding to the address, which would add a step for the Back button. */
+const skipToContent = (e) => {
+  const main = document.getElementById("main-content");
+
+  if (main) {
+    e.preventDefault();
+    main.focus();
+  }
+};
+
 class SiteHeaderGlobalSearch extends Component {
   constructor(props) {
     super(props);
@@ -434,6 +444,9 @@ class SiteHeaderGlobalSearch extends Component {
 
     return (
       <div>
+        <a className="skip-link" href="#main-content" onClick={skipToContent}>
+          Skip to content
+        </a>
         <ConnectedSiteHeader
           isArtObject={Boolean(isArtObject)}
           isGlobalSearchActive={isGlobalSearchActive}
