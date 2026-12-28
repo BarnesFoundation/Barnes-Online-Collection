@@ -364,15 +364,6 @@ export const Footer = ({ hasHours }) => {
                 </a>
                 <a
                   className="g-footer__social__link"
-                  href="https://twitter.com/the_barnes"
-                >
-                  <svg width={20} height={20}>
-                    <title>twitter</title>
-                    <use xlinkHref="#icon--icon_twitter" />
-                  </svg>
-                </a>
-                <a
-                  className="g-footer__social__link"
                   href="http://www.youtube.com/barnesfoundation"
                 >
                   <svg width={20} height={20}>
