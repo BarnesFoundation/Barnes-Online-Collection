@@ -17,6 +17,15 @@ class CustomSlider extends Component {
     this.onSliderChange = this.onSliderChange.bind(this);
   }
 
+  /** This version of rc-slider has no option to name its handle for screen readers. */
+  componentDidMount() {
+    const handle = this.ref && this.ref.querySelector('[role="slider"]');
+    const { labelLeft, labelRight } = this.props;
+
+    if (handle)
+      handle.setAttribute("aria-label", `${labelLeft} to ${labelRight}`);
+  }
+
   onSliderChange(value) {
     this.props.handleChange(value);
   }
@@ -25,6 +34,7 @@ class CustomSlider extends Component {
     return (
       <div
         className="component-slider"
+        ref={(ref) => (this.ref = ref)}
         data-label-style={this.props.labelStyle}
       >
         <span className="slider-label slider-label-left font-smallprint hidden show-for-style-inline">

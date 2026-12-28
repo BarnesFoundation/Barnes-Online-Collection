@@ -79,6 +79,8 @@ class TabbedSubMenu extends Component {
             }}
             onClick={this.handleContentTabClick(tabData.slug, isDisabled)}
             data-is-disabled={isDisabled}
+            aria-disabled={isDisabled || undefined}
+            tabIndex={isDisabled ? -1 : undefined}
           >
             {tabData.title}
           </Link>
@@ -89,7 +91,11 @@ class TabbedSubMenu extends Component {
     return (
       <div>
         <div className="container">
-          <nav className="m-tabs m-tabs--post-cta" data-behavior="Tabs">
+          <nav
+            className="m-tabs m-tabs--post-cta"
+            data-behavior="Tabs"
+            aria-label="About this artwork"
+          >
             <MediaQuery maxWidth={BREAKPOINTS.mobile_max}>
               <FlickityMenu tabsList={tabsList} selectedIndex={selectedIndex} />
             </MediaQuery>
