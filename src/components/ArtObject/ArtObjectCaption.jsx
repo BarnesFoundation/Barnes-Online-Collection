@@ -26,10 +26,13 @@ const ArtObjectCaption = ({ title, people, highlight, isThumbnail }) => {
   if (isThumbnail)
     captionClassName = `${captionClassName} art-object-caption--thumbnail`;
 
+  // Without an artist the title is the caption's first heading, so it takes that level.
+  const TitleHeading = people ? "h3" : "h2";
+
   return (
     <div className={captionClassName}>
       {people && <h2 className="h2 font-simple-heading">{people}</h2>}
-      {people && <h3 className="h3 color-light">{title}</h3>}
+      {title && <TitleHeading className="h3 color-light">{title}</TitleHeading>}
       {highlightText && (
         <h4 className="h4 color-light">{`(${highlightText})`}</h4>
       )}
