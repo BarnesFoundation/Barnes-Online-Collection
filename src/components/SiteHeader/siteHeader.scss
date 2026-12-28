@@ -222,6 +222,13 @@ html:not([class=""]) {
   }
 }
 
+// The search button shows at every size. The toolkit hides every header button but the last on
+// phones, and gives only the last one the edge spacing.
+.g-header .g-header__btn__search {
+  display: inline-block;
+  margin-right: -2px;
+}
+
 // Focus for accessibility.
 .g-header__nav__btn,
 .g-header__nav__link,

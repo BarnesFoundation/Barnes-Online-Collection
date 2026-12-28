@@ -123,6 +123,7 @@ class Newsletter extends Component {
               <button
                 className="m-newsletter__btn btn btn--icon"
                 type="submit"
+                aria-label="Subscribe"
                 onClick={(e) => {
                   e.preventDefault();
                   this.submit();
@@ -142,7 +143,7 @@ class Newsletter extends Component {
 
           {/** Form errors, either user input or server error. */}
           <div
-            aria-hidden={isError === ERROR_STATUS.USER}
+            aria-hidden={isError !== ERROR_STATUS.USER}
             className={emailErrorClass}
             role="alert"
             tabIndex="-1"
@@ -152,7 +153,7 @@ class Newsletter extends Component {
           </div>
 
           <div
-            aria-hidden={isError === ERROR_STATUS.SERVER}
+            aria-hidden={isError !== ERROR_STATUS.SERVER}
             className={serverErrorClass}
             role="alert"
             tabIndex="-1"

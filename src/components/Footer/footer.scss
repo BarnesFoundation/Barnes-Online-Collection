@@ -29,6 +29,12 @@
     }
   }
 
+  // The default grey is too light on white to read easily (3.4:1, and 4.5:1 is the minimum).
+  .m-newsletter__input:not(:focus),
+  .m-newsletter__input::placeholder {
+    color: $color-grey-light-accessibility;
+  }
+
   &__social-container {
     justify-content: normal;
   }
