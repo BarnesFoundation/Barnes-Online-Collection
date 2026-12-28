@@ -14,6 +14,20 @@ const ARTISTS_RADIOS_ARRAY = [
   ARTISTS_RADIOS.ALPHABETICAL,
 ];
 
+// The two radio buttons of a panel share a name, which must differ from any other panel's.
+let artistMenuCount = 0;
+
+/** Sort by last name when every artist has a sorted name, and otherwise by the name as shown. */
+const sortByName = (data) => {
+  const hasSortedNames = data.every(
+    ({ key, sortedName }) => !key || sortedName
+  );
+  const getName = ({ key, sortedName }) =>
+    (hasSortedNames ? sortedName : key) || "";
+
+  return [...data].sort((a, b) => getName(a).localeCompare(getName(b)));
+};
+
 export class ArtistSideMenuContent extends Component {
   constructor(props) {
     super(props);
@@ -22,6 +36,8 @@ export class ArtistSideMenuContent extends Component {
       artistRadio: ARTISTS_RADIOS.ABUNDANCE,
       data: this.props.data,
     };
+
+    this.radioName = `artist-sort-${(artistMenuCount += 1)}`;
   }
 
   /**
@@ -34,8 +50,8 @@ export class ArtistSideMenuContent extends Component {
       artistRadio,
       data:
         artistRadio === ARTISTS_RADIOS.ALPHABETICAL
-          ? data.sort((a, b) => a.sortedName.localeCompare(b.sortedName))
-          : data.sort((a, b) => {
+          ? sortByName(data)
+          : [...data].sort((a, b) => {
               if (a.doc_count > b.doc_count) return -1;
               if (a.doc_count < b.doc_count) return 1;
               return 0;
@@ -49,7 +65,11 @@ export class ArtistSideMenuContent extends Component {
 
     return (
       <div>
-        <div className="side-menu__radio-selection-container">
+        <div
+          className="side-menu__radio-selection-container"
+          role="radiogroup"
+          aria-label="Sort artists by"
+        >
           {ARTISTS_RADIOS_ARRAY.map((value) => {
             const isActive = artistRadio === value;
 
@@ -58,30 +78,22 @@ export class ArtistSideMenuContent extends Component {
               radioTextClassNames = `${radioTextClassNames} side-menu__radio-text--active`;
 
             return (
-              <span
+              // The menus around this cancel clicks, which would stop the radio button from changing.
+              <label
                 key={value}
                 className="side-menu__radio-container"
-                onClick={() => this.changeSort(value)}
+                onClick={(e) => e.stopPropagation()}
               >
                 <input
                   type="radio"
-                  className="side-menu__radio"
+                  name={this.radioName}
+                  className="side-menu__radio visuallyhidden"
                   value={value}
                   checked={isActive}
                   onChange={() => this.changeSort(value)}
                 />
-                <span
-                  className={radioTextClassNames}
-                  tabIndex={0}
-                  onKeyPress={(e) => {
-                    if (e.key === "Enter") {
-                      this.changeSort(value);
-                    }
-                  }}
-                >
-                  {value}
-                </span>
-              </span>
+                <span className={radioTextClassNames}>{value}</span>
+              </label>
             );
           })}
         </div>

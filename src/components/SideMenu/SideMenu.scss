@@ -85,14 +85,17 @@
 
   &__radio-container {
     position: relative;
+
+    // Remove the site's form label styling.
+    font: inherit;
+    letter-spacing: inherit;
+    margin-bottom: 0;
   }
 
-  &__radio {
-    display: none;
-
-    &:checked {
-      background-color: $color-red-barnes;
-    }
+  // The radio button itself is visually hidden, so its text shows the focus.
+  &__radio[is-focused="true"] + #{&}__radio-text {
+    outline: 1px solid $color-red-barnes;
+    outline-offset: 5px;
   }
 
   &__radio-text {

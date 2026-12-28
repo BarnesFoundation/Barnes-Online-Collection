@@ -116,6 +116,15 @@ class Suggestions extends Component {
               className="m-search-suggestion"
               href={href}
               onClick={onClick}
+              // Suggestions without a link act as buttons.
+              role={href ? undefined : "button"}
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (!href && (e.key === "Enter" || e.key === " ")) {
+                  e.preventDefault();
+                  onClick();
+                }
+              }}
               dangerouslySetInnerHTML={{ __html: suggestionText }}
             ></a>
           );
@@ -127,6 +136,9 @@ class Suggestions extends Component {
 
 const MINIMUM_WAIT = 1000;
 
+// Each search bar gets its own number, so the id that links its label stays unique.
+let searchBarCount = 0;
+
 /**
  * Controlled input component w/ search on enter.
  */
@@ -135,6 +147,7 @@ class SearchBar extends Component {
     super(props);
 
     this.ref = null;
+    this.inputId = `search-input-${(searchBarCount += 1)}`;
 
     this.state = {
       // For controlled input component
@@ -160,7 +173,9 @@ class SearchBar extends Component {
   searchOnEnter = (e) => {
     const { isFocused, value } = this.state;
 
-    if (e.key === "Enter" && isFocused && value) this.enter();
+    // Enter on anything else, like a filter, belongs to that element.
+    if (e.key === "Enter" && isFocused && value && e.target === this.ref)
+      this.enter();
   };
 
   /**
@@ -346,8 +361,14 @@ class SearchBar extends Component {
   };
 
   render() {
-    const { autoSuggest, className, placeholder, onFocus, tabIndex } =
-      this.props;
+    const {
+      autoSuggest,
+      className,
+      placeholder,
+      onFocus,
+      tabIndex,
+      isCollectionAdvancedSearch,
+    } = this.props;
     const { autoSuggestResults, value, isFocused } = this.state;
 
     let searchClassName = "search__searchbar";
@@ -358,7 +379,14 @@ class SearchBar extends Component {
         <div className="search__input-group">
           <div className="font-zeta search__header">SEARCH COLLECTION</div>
           <ClickTracker resetFunction={() => this.setFocus(false)}>
+            <label className="visuallyhidden" htmlFor={this.inputId}>
+              {isCollectionAdvancedSearch
+                ? "Search the collection"
+                : "Search the Barnes website"}
+            </label>
             <input
+              id={this.inputId}
+              ref={(ref) => (this.ref = ref)}
               className="search__input"
               type="text"
               value={this.state.value}
