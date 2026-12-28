@@ -172,9 +172,9 @@ export default class TourPage extends React.Component {
           <HtmlClassManager />
           <SiteHeader isTour />
           {/* Display the tour if it was located */}
-          <div>
+          <main id="main-content" tabIndex={-1}>
             <Spinner />
-          </div>
+          </main>
           <Footer />
         </div>
       );
@@ -186,12 +186,12 @@ export default class TourPage extends React.Component {
         <HtmlClassManager />
         <SiteHeader isTour />
         {/* Display the tour if it was located */}
-        <div>
+        <main id="main-content" tabIndex={-1}>
           <StickyList
             {...this.state}
             handleSelectLanguage={this.handleSelectLanguage.bind(this)}
           />
-        </div>
+        </main>
         <Footer />
       </div>
     ) : (

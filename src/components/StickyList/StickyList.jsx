@@ -36,9 +36,9 @@ export default class StickyList extends Component {
             alt=""
           />
           <div className="sticky-list__hero__text">
-            <h2 className="sticky-list__hero__text-title">{title}</h2>
+            <h1 className="sticky-list__hero__text-title">{title}</h1>
             {subtitle && subtitle.length && (
-              <h3 className="sticky-list__hero__text-subtitle">{subtitle}</h3>
+              <p className="sticky-list__hero__text-subtitle">{subtitle}</p>
             )}
           </div>
         </div>

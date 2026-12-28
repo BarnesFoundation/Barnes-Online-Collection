@@ -21,9 +21,9 @@ class ColorFilters extends Component {
           <div className="color-filters-container">{this.buildFilters()}</div>
         </MediaQuery>
         <MediaQuery maxWidth={BREAKPOINTS.tablet_max}>
-          <h6 className="font-zeta mobile-filters-header mobile-filters-header--scrollable">
+          <h2 className="font-zeta mobile-filters-header mobile-filters-header--scrollable">
             Colors
-          </h6>
+          </h2>
           <div className="mobile-filters-section mobile-filters-section--scrollable">
             <div className="color-filters-container">{this.buildFilters()}</div>
           </div>

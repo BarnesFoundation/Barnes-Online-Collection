@@ -57,16 +57,16 @@ class ArtObjectPageShell extends Component {
               </span>
             </a>
           )}
-          <h1 className="art-object__title art-object__title--main art-object__title--top font-gamma">
+          <p className="art-object__title art-object__title--main art-object__title--top font-gamma">
             {object.people}
-          </h1>
+          </p>
           <h1 className="art-object__title art-object__title--main font-gamma color-light">
             {object.title}
           </h1>
-          <h1 className="art-object__title art-object__title--date font-epsilon">
+          <p className="art-object__title art-object__title--date font-epsilon">
             {object.displayDate && `${object.displayDate}.`}{" "}
             {this.props.object.medium}
-          </h1>
+          </p>
         </div>
         <TabbedSubMenu
           slug={this.props.slug}

@@ -38,9 +38,9 @@ class LineFilters extends Component {
           {this.getLineFilters()}
         </MediaQuery>
         <MediaQuery maxWidth={BREAKPOINTS.tablet_max}>
-          <h6 className="font-zeta mobile-filters-header mobile-filters-header--scrollable">
+          <h2 className="font-zeta mobile-filters-header mobile-filters-header--scrollable">
             Lines
-          </h6>
+          </h2>
           <div className="mobile-filters-section mobile-filters-section--scrollable">
             {this.getLineFilters()}
           </div>

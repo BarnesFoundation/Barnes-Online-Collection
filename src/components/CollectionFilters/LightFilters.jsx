@@ -18,7 +18,7 @@ class LightFilters extends Component {
       <div className="light-filters-container">
         <MediaQuery maxWidth={BREAKPOINTS.tablet_max}>
           <div className="mobile-filters-section">
-            <h6 className="mobile-filters-header font-zeta">Light</h6>
+            <h2 className="mobile-filters-header font-zeta">Light</h2>
             {this.buildFilter()}
           </div>
         </MediaQuery>
