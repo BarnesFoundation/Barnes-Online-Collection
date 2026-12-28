@@ -52,9 +52,13 @@ const MasonryGrid = ({ children }) => (
  * Search results grid component.
  * @see searchResultsGrid.scss for styling.
  * */
-const SearchResultsGrid = ({ children, isRoomResult }) => (
-  <div className={!isRoomResult ? "search-results-grid" : null}>{children}</div>
-);
+const SearchResultsGrid = ({ children, isRoomResult }) =>
+  // Room results are split by wall, and each wall has its own list.
+  isRoomResult ? (
+    <div>{children}</div>
+  ) : (
+    <ul className="search-results-grid">{children}</ul>
+  );
 
 /** Masonry grid element. */
 const GridListElement = ({
@@ -203,13 +207,13 @@ class ArtObjectGrid extends Component {
               className="location-results"
               key={`${ensembleIndexes[key].roomTitle}, ${ensembleIndexes[key].wallTitle}`}
             >
-              <h3 className="font-delta location-results__header">
+              <h2 className="font-delta location-results__header">
                 {ensembleIndexes[key].roomTitle}
                 {ensembleIndexes[key].wallTitle
                   ? `, ${ensembleIndexes[key].wallTitle}`
                   : ""}
-              </h3>
-              <div className="search-results-grid">
+              </h2>
+              <ul className="search-results-grid">
                 {value.map((object) => (
                   <GridListElement
                     key={object.id}
@@ -221,7 +225,7 @@ class ArtObjectGrid extends Component {
                     isSearchResult={isSearchResult}
                   />
                 ))}
-              </div>
+              </ul>
             </div>
           ))
       : liveObjects.map((object) => (

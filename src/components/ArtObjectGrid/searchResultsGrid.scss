@@ -2,6 +2,10 @@
 @import "../../scss/_mixins.scss";
 
 .search-results-grid {
+  // Remove the site's list spacing.
+  margin: 0;
+  padding: 0;
+
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   grid-auto-rows: auto;
