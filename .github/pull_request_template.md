@@ -12,7 +12,7 @@
 <!-- Link the card. No card yet? Create one first, and keep its status current. -->
 
 ## Origin
-- **Who asked, and how:** <!-- The team or person who first brought it up. Did they report a problem or ask for a change, and where: email, switchboard, Jira, support ticket, Teams, a meeting? In a public repo, name only the team. -->
+- **Who asked, and how:** <!-- Name the person, the agent they asked, and where: email, switchboard, Jira, support ticket, Teams, a meeting. Add a sentence of background. In a public repo, name only the team for people outside the dev team. -->
 - **In an approved SOW (statement of work) or the Strategic Technology Plan?** <!-- "Yes, SOW line 3.2" / "Yes, Strategic Technology Plan project 4" / "No, it's a bug fix" / "No, it's routine maintenance" / "No, it's a new request, approved by <name>" / "No, it's a new request, not approved yet" / "Not sure" -->
 - **Who to tell when it's live, and how:** <!-- A team, a person or "no one". Release notes, a personal message, the support ticket, or an email reply? -->
 
