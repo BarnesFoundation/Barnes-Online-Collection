@@ -17,6 +17,8 @@ class ColorFilter extends Component {
         onClick={this.handleClick}
         style={this.props.style}
         className={this.props.classes}
+        aria-label={this.props.label}
+        aria-pressed={this.props.isApplied}
       ></button>
     );
   }

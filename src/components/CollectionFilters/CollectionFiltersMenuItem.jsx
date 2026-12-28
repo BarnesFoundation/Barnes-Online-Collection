@@ -42,6 +42,9 @@ const CollectionFiltersMenuItem = ({
         }
       }}
       tabIndex={0}
+      // The text is hidden on phones.
+      aria-label={title}
+      aria-expanded={slug === visibleFilterSet}
     >
       <div className="button-inner">
         <div className="button-inner__content">

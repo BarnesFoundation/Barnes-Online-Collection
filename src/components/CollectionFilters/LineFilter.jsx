@@ -15,7 +15,11 @@ class LineFilter extends Component {
 
   render() {
     return (
-      <button onClick={this.handleClick} className={this.props.classes}>
+      <button
+        onClick={this.handleClick}
+        className={this.props.classes}
+        aria-pressed={this.props.isApplied}
+      >
         <Icon svgId={this.props.svgId} classes="collection-filter-icon" />
         {this.props.name}
       </button>
