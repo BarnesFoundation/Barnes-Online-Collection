@@ -311,6 +311,8 @@ class Image extends Component {
             <div className="image-art-object__button-group">
               <button
                 className="btn image-art-object__arrow-button image-art-object__arrow-button--left"
+                type="button"
+                aria-label="Previous image"
                 onClick={() => setActiveImageIndex(activeImageIndex - 1)}
               >
                 <Icon
@@ -323,6 +325,8 @@ class Image extends Component {
               </span>
               <button
                 className="btn image-art-object__arrow-button image-art-object__arrow-button--right"
+                type="button"
+                aria-label="Next image"
                 onClick={() => setActiveImageIndex(activeImageIndex + 1)}
               >
                 <Icon

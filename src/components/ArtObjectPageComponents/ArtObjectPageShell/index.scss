@@ -169,6 +169,11 @@
   }
 
   .m-tabs__link {
+    // The default grey is too light on white to read easily (3.4:1, and 4.5:1 is the minimum).
+    &:not([aria-current="true"]) {
+      color: $color-grey-light-accessibility;
+    }
+
     &[data-is-disabled="true"] {
       cursor: default;
       pointer-events: none;
@@ -235,7 +240,7 @@
   background-color: transparent;
   font: inherit;
 
-  color: $color__copy--light;
+  color: $color-grey-light-accessibility;
 
   &:hover {
     cursor: pointer;
@@ -243,6 +248,10 @@
   }
 
   // @include underline-spacing();
+}
+
+.art-object__back-link:not(:hover):not(:focus) {
+  color: $color-grey-light-accessibility;
 }
 
 .art-object__back-link {

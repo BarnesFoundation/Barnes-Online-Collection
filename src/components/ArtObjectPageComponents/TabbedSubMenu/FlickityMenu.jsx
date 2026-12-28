@@ -20,7 +20,18 @@ class FlickityMenu extends Component {
 
     // note: #flickityWorkaround - because we can't use react-flickity without changing webpack configs
     this.flickityInstance = new Flickity(this.componentEl, options);
+
+    // Flickity hides every tab but the selected one from screen readers. They are all links people
+    // can use, so show them again, now and each time the selection changes.
+    this.showAllTabs();
+    this.flickityInstance.on("select", this.showAllTabs);
   }
+
+  showAllTabs = () => {
+    this.componentEl
+      .querySelectorAll('.m-tabs__item[aria-hidden="true"]')
+      .forEach((tab) => tab.removeAttribute("aria-hidden"));
+  };
 
   componentWillUnmount() {
     // note: #flickityWorkaround - because we can't use react-flickity without changing webpack configs

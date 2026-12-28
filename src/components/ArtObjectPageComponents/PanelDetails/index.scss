@@ -7,6 +7,11 @@
       margin-bottom: 12px;
       .text {
         white-space: pre-wrap;
+
+        &.color-light,
+        &.color-light a:not(.a-brand-link):not(:hover):not(:focus) {
+          color: $color-grey-light-accessibility;
+        }
       }
     }
   }

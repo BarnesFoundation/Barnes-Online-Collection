@@ -7,8 +7,19 @@ $animationTime: 0.45s;
   border-bottom: $border-style;
   margin-bottom: 2rem;
 
-  [role="tabpanel"] {
-    display: block;
+  .m-support-accordion__heading {
+    margin: 0;
+  }
+
+  .m-support-accordion__title[aria-expanded="true"] {
+    .m-support-accordion__toggle--show {
+      display: none;
+    }
+
+    .m-support-accordion__toggle--hide {
+      color: $color-grey-light-accessibility;
+      display: block;
+    }
   }
 
   // shift the padding to the button so that you can click anywhere
@@ -38,6 +49,8 @@ $animationTime: 0.45s;
     &[aria-hidden="true"] {
       font-size: 0;
       opacity: 0;
+      // Keeps Tab from reaching links in closed sections.
+      visibility: hidden;
 
       & * {
         margin-top: 0;
@@ -50,11 +63,12 @@ $animationTime: 0.45s;
       transition: opacity $preAnimationFadeTime, font-size $preAnimationFadeTime,
         margin-top $preAnimationFadeTime, padding-top $preAnimationFadeTime,
         margin-bottom $preAnimationFadeTime,
-        padding-bottom $preAnimationFadeTime;
+        padding-bottom $preAnimationFadeTime, visibility 0s $preAnimationFadeTime;
 
       // undo the settings above for print media
       @media print {
         opacity: 1;
+        visibility: visible;
         transition: none;
         font-size: 1em;
       }
