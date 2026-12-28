@@ -28,12 +28,10 @@ const ArtObjectCaption = ({ title, people, highlight, isThumbnail }) => {
 
   return (
     <div className={captionClassName}>
-      <h2 className="h2 font-simple-heading">{people}</h2>
+      {people && <h2 className="h2 font-simple-heading">{people}</h2>}
       {people && <h3 className="h3 color-light">{title}</h3>}
-      {highlight && (
-        <h4 className="h4 color-light">
-          {highlightText && `(${highlightText})`}
-        </h4>
+      {highlightText && (
+        <h4 className="h4 color-light">{`(${highlightText})`}</h4>
       )}
     </div>
   );
