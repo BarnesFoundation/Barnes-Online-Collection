@@ -188,6 +188,37 @@ describe("unpublished works (removed_at set)", () => {
   });
 });
 
+describe("the artist list", () => {
+  it("gives every artist a name to sort by, from the maker named first", async () => {
+    const matisse = {
+      key: "Henri Matisse",
+      doc_count: 59,
+      sortedName: "Matisse Henri",
+    };
+    const queries = [];
+    pgSearch.setPool({
+      query: async (sql, params) => {
+        queries.push({ sql, params });
+        return { rows: sql.includes("makers") ? [matisse] : [{}] };
+      },
+    });
+    expect(await pgSearch.getUniqueValues("people.text", "sortedName")).toEqual(
+      [matisse]
+    );
+    const { sql, params } = queries.find((q) => q.sql.includes("makers"));
+    expect(sql).toContain("split_part(people, ';', 1)");
+    expect(sql).toContain("COALESCE(makers.sort_name, first_maker)");
+    expect(params).toEqual([200]);
+  });
+
+  it("refuses a sort name for any other list", async () => {
+    pgSearch.setPool(fakePool());
+    await expect(
+      pgSearch.getUniqueValues("classification", "sortedName")
+    ).rejects.toThrow("no V2 column");
+  });
+});
+
 describe("a missing work", () => {
   it("reads as {} by id", async () => {
     pgSearch.setPool(fakePool());

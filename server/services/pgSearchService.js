@@ -558,33 +558,63 @@ const AGG_COLUMNS = {
   "people.text": "people",
   "medium.keyword": "medium",
   classification: "classification",
-  sortedName: "sorted_name",
+};
+
+// Each maker's name with its last-name-first version from TMS, e.g. "Henri Matisse" and "Matisse
+// Henri". A few names have more than one version ("Utagawa Kunisada", "Utagawa Kunisada II"); min()
+// takes the plainest.
+const MAKER_SORT_NAMES = `SELECT maker->>'name' AS name, min(NULLIF(maker->>'sortName', '')) AS sort_name
+        FROM ${TABLE},
+          jsonb_array_elements(CASE WHEN jsonb_typeof(constituents) = 'array' THEN constituents END) AS maker
+        GROUP BY 1`;
+
+/**
+ * The artists with their counts and the name to sort each one by: [{ key, doc_count, sortedName }].
+ * Works by several makers ("Paul Cézanne ; Auguste Clot") sort by the maker named first. A maker
+ * with no last-name version sorts by the name as written, so every artist has a sortedName.
+ */
+const getArtistsWithSortNames = async (limit) => {
+  const published = await publishedFilter();
+  const { rows } = await getPool().query(
+    `WITH makers AS (${MAKER_SORT_NAMES}),
+      artists AS (
+        SELECT people AS key, count(*)::int AS doc_count,
+          trim(split_part(people, ';', 1)) AS first_maker
+        FROM ${TABLE}
+        WHERE people <> ''${published ? ` AND ${published}` : ""}
+        GROUP BY people
+      )
+      SELECT key, doc_count, COALESCE(makers.sort_name, first_maker) AS "sortedName"
+      FROM artists LEFT JOIN makers ON makers.name = first_maker
+      ORDER BY doc_count DESC, key LIMIT $1`,
+    [limit]
+  );
+  return rows;
 };
 
 /**
  * The distinct values of a field with their counts, as ES's terms aggregation returned them:
- * [{ key, doc_count[, <subField>] }], most common first, at most `size`. `subField` adds one
- * representative value of another field per bucket (ES used a top_hits sub-aggregation).
+ * [{ key, doc_count }], most common first, at most `size`. For the artists, `subField` "sortedName"
+ * adds the name to sort each one by (ES used a top_hits sub-aggregation).
  */
 const getUniqueValues = async (field, subField, size = 200) => {
   const col = AGG_COLUMNS[field];
-  const subCol = subField ? AGG_COLUMNS[subField] : null;
-  if (!col || (subField && !subCol))
+  const wantsSortNames = col === "people" && subField === "sortedName";
+  if (!col || (subField && !wantsSortNames))
     throw new Error(
       `no V2 column for ${field}${subField ? `/${subField}` : ""}`
     );
+  const limit = Math.min(1000, size);
+  if (wantsSortNames) return getArtistsWithSortNames(limit);
+
   const published = await publishedFilter();
   const { rows } = await getPool().query(
-    `SELECT ${col} AS key, count(*)::int AS doc_count${
-      subCol ? `, min(NULLIF(${subCol}, '')) AS sub` : ""
-    } FROM ${TABLE}
+    `SELECT ${col} AS key, count(*)::int AS doc_count FROM ${TABLE}
       WHERE ${col} <> ''${published ? ` AND ${published}` : ""}
       GROUP BY ${col} ORDER BY doc_count DESC, ${col} LIMIT $1`,
-    [Math.min(1000, size)]
+    [limit]
   );
-  return rows.map(({ key, doc_count, sub }) =>
-    subCol ? { key, doc_count, [subField]: sub } : { key, doc_count }
-  );
+  return rows;
 };
 
 module.exports = {
