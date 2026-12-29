@@ -3,806 +3,1001 @@
 		{
 			"sortedName": "Unidentified Maker",
 			"key": "Unidentified Maker",
-			"doc_count": 1670
+			"doc_count": 1564
 		},
 		{
 			"sortedName": "Unidentified artist",
 			"key": "Unidentified artist",
-			"doc_count": 275
+			"doc_count": 267
 		},
 		{
+			"sortedName": "Renoir Pierre-Auguste",
 			"key": "Pierre-Auguste Renoir",
 			"doc_count": 180
 		},
 		{
+			"sortedName": "Unidentified artist",
 			"key": "Unidentified artist ; Kichizô Inagaki",
 			"doc_count": 81
 		},
 		{
+			"sortedName": "Glackens William",
 			"key": "William Glackens",
 			"doc_count": 71
 		},
 		{
+			"sortedName": "Cézanne Paul",
 			"key": "Paul Cézanne",
 			"doc_count": 67
 		},
 		{
+			"sortedName": "Matisse Henri",
 			"key": "Henri Matisse",
 			"doc_count": 59
 		},
 		{
+			"sortedName": "Pascin Jules",
 			"key": "Jules Pascin",
 			"doc_count": 57
 		},
 		{
+			"sortedName": "Picasso Pablo",
 			"key": "Pablo Picasso",
 			"doc_count": 45
 		},
 		{
+			"sortedName": "Demuth Charles",
 			"key": "Charles Demuth",
 			"doc_count": 44
 		},
 		{
-			"sortedName": "Renoir Jean",
-			"key": "Jean Renoir",
-			"doc_count": 39
-		},
-		{
+			"sortedName": "Soutine Chaim",
 			"key": "Chaim Soutine",
 			"doc_count": 21
 		},
 		{
+			"sortedName": "Prendergast Maurice",
 			"key": "Maurice Prendergast",
 			"doc_count": 21
 		},
 		{
+			"sortedName": "Rousseau Henri",
 			"key": "Henri Rousseau",
 			"doc_count": 18
 		},
 		{
-			"doc_count": 17
-		},
-		{
+			"sortedName": "Modigliani Amedeo",
 			"key": "Amedeo Modigliani",
 			"doc_count": 16
 		},
 		{
+			"sortedName": "Chirico Giorgio de",
 			"key": "Giorgio de Chirico",
 			"doc_count": 13
 		},
 		{
+			"sortedName": "Hugo Jean",
 			"key": "Jean Hugo",
 			"doc_count": 12
 		},
 		{
+			"sortedName": "Utrillo Maurice",
 			"key": "Maurice Utrillo",
 			"doc_count": 12
 		},
 		{
+			"sortedName": "Degas Edgar",
 			"key": "Edgar Degas",
 			"doc_count": 11
 		},
 		{
+			"sortedName": "Utagawa Kunisada",
 			"key": "Utagawa Kunisada",
 			"doc_count": 11
 		},
 		{
+			"sortedName": "Maurer Alfred Henry",
 			"key": "Alfred Maurer",
 			"doc_count": 10
 		},
 		{
+			"sortedName": "Lipchitz Jacques",
 			"key": "Jacques Lipchitz",
 			"doc_count": 10
 		},
 		{
+			"sortedName": "Settanni Luigi",
 			"key": "Luigi Settanni",
 			"doc_count": 10
 		},
 		{
+			"sortedName": "Klee Paul",
 			"key": "Paul Klee",
 			"doc_count": 10
 		},
 		{
+			"sortedName": "Utagawa Kuniyoshi",
 			"key": "Utagawa Kuniyoshi",
 			"doc_count": 10
 		},
 		{
+			"sortedName": "Pinto Angelo",
 			"key": "Angelo Pinto",
 			"doc_count": 9
 		},
 		{
+			"sortedName": "Qiu Ying",
 			"key": "Qiu Ying",
 			"doc_count": 9
 		},
 		{
+			"sortedName": "Larson Emil",
 			"key": "Emil Larson",
 			"doc_count": 8
 		},
 		{
+			"sortedName": "Rouault Georges",
 			"key": "Georges Rouault",
 			"doc_count": 8
 		},
 		{
+			"sortedName": "Marquet Albert",
 			"key": "Albert Marquet",
 			"doc_count": 7
 		},
 		{
+			"sortedName": "Gritchenko Alexis",
 			"key": "Alexis Gritchenko",
 			"doc_count": 7
 		},
 		{
+			"sortedName": "Aragon José Raphael",
 			"key": "José Raphael Aragon",
 			"doc_count": 7
 		},
 		{
+			"sortedName": "van Gogh Vincent",
 			"key": "Vincent van Gogh",
 			"doc_count": 7
 		},
 		{
-			"key": "Charles Prendergast",
-			"doc_count": 6
-		},
-		{
+			"sortedName": "Lawson Ernest",
 			"key": "Ernest Lawson",
 			"doc_count": 6
 		},
 		{
+			"sortedName": "Seurat Georges",
 			"key": "Georges Seurat",
 			"doc_count": 6
 		},
 		{
+			"sortedName": "Corot Jean-Baptiste-Camille",
 			"key": "Jean-Baptiste-Camille Corot",
 			"doc_count": 6
 		},
 		{
+			"sortedName": "Aragon José",
 			"key": "José Aragon",
 			"doc_count": 6
 		},
 		{
+			"sortedName": "Fresquis Pedro Antonio",
 			"key": "Pedro Fresquis",
 			"doc_count": 6
 		},
 		{
+			"sortedName": "Unidentified Maker",
 			"key": "Unidentified Maker ; Kichizô Inagaki",
 			"doc_count": 6
 		},
 		{
+			"sortedName": "Utagawa Yoshiiku",
 			"key": "Utagawa Yoshiiku",
 			"doc_count": 6
 		},
 		{
+			"sortedName": "Wols",
 			"key": "Wols",
 			"doc_count": 6
 		},
 		{
+			"sortedName": "Prendergast Charles",
+			"key": "Charles Prendergast",
+			"doc_count": 5
+		},
+		{
+			"sortedName": "McCarthy Francis",
 			"key": "Francis McCarthy",
 			"doc_count": 5
 		},
 		{
+			"sortedName": "Daumier Honoré",
 			"key": "Honoré Daumier",
 			"doc_count": 5
 		},
 		{
+			"sortedName": "Renoir Jean",
+			"key": "Jean Renoir",
+			"doc_count": 5
+		},
+		{
+			"sortedName": "Preston May Wilson",
 			"key": "May Preston",
 			"doc_count": 5
 		},
 		{
+			"sortedName": "Signac Paul",
 			"key": "Paul Signac",
 			"doc_count": 5
 		},
 		{
+			"sortedName": "Altripp Alo",
 			"key": "Alo Altripp",
 			"doc_count": 4
 		},
 		{
+			"sortedName": "Zunie Catalina",
 			"key": "Catalina Zuni",
 			"doc_count": 4
 		},
 		{
+			"sortedName": "Monet Claude",
 			"key": "Claude Monet",
 			"doc_count": 4
 		},
 		{
+			"sortedName": "Dimock Edith",
 			"key": "Edith Dimock",
 			"doc_count": 4
 		},
 		{
-			"key": "El Greco (Domenikos Theotokopoulos)",
-			"doc_count": 4
-		},
-		{
-			"key": "Francisco de Goya",
-			"doc_count": 4
-		},
-		{
-			"key": "Georges Braque",
-			"doc_count": 4
-		},
-		{
-			"key": "Gustave Courbet",
-			"doc_count": 4
-		},
-		{
-			"key": "Horace Pippin",
-			"doc_count": 4
-		},
-		{
-			"key": "Jean-Siméon Chardin",
-			"doc_count": 4
-		},
-		{
-			"key": "John Kane",
-			"doc_count": 4
-		},
-		{
-			"key": "Pierre Bonnard",
-			"doc_count": 4
-		},
-		{
-			"key": "The A. J. Santero",
-			"doc_count": 4
-		},
-		{
+			"sortedName": "Manet Édouard",
 			"key": "Édouard Manet",
 			"doc_count": 4
 		},
 		{
+			"sortedName": "Greco El",
+			"key": "El Greco (Domenikos Theotokopoulos)",
+			"doc_count": 4
+		},
+		{
+			"sortedName": "Braque Georges",
+			"key": "Georges Braque",
+			"doc_count": 4
+		},
+		{
+			"sortedName": "Courbet Gustave",
+			"key": "Gustave Courbet",
+			"doc_count": 4
+		},
+		{
+			"sortedName": "Pippin Horace",
+			"key": "Horace Pippin",
+			"doc_count": 4
+		},
+		{
+			"sortedName": "Chardin Jean-Siméon",
+			"key": "Jean-Siméon Chardin",
+			"doc_count": 4
+		},
+		{
+			"sortedName": "Kane John",
+			"key": "John Kane",
+			"doc_count": 4
+		},
+		{
+			"sortedName": "Bonnard Pierre",
+			"key": "Pierre Bonnard",
+			"doc_count": 4
+		},
+		{
+			"sortedName": "The A. J. Santero",
+			"key": "The A. J. Santero",
+			"doc_count": 4
+		},
+		{
+			"sortedName": "Derain André",
 			"key": "André Derain",
 			"doc_count": 3
 		},
 		{
+			"sortedName": "Pinto Biagio",
 			"key": "Biagio Pinto",
 			"doc_count": 3
 		},
 		{
+			"sortedName": "Corneille de Lyon",
 			"key": "Corneille de Lyon",
 			"doc_count": 3
 		},
 		{
+			"sortedName": "Goya Francisco de",
+			"key": "Francisco de Goya",
+			"doc_count": 3
+		},
+		{
+			"sortedName": "Tintoretto Jacopo",
 			"key": "Jacopo Tintoretto",
 			"doc_count": 3
 		},
 		{
+			"sortedName": "Bourdichon Jean",
 			"key": "Jean Bourdichon",
 			"doc_count": 3
 		},
 		{
+			"sortedName": "Miró Joan",
 			"key": "Joan Miró",
 			"doc_count": 3
 		},
 		{
-			"key": "José Benito Ortega",
-			"doc_count": 3
-		},
-		{
+			"sortedName": "Laurencin Marie",
 			"key": "Marie Laurencin",
 			"doc_count": 3
 		},
 		{
+			"sortedName": "Hartley Marsden",
 			"key": "Marsden Hartley",
 			"doc_count": 3
 		},
 		{
+			"sortedName": "Rubens Peter Paul",
 			"key": "Peter Rubens",
 			"doc_count": 3
 		},
 		{
-			"sortedName": "Lotiron Robert",
-			"key": "Robert Lotiron",
-			"doc_count": 3
-		},
-		{
+			"sortedName": "Hankins Abraham P.",
 			"key": "Abraham Hankins",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Afro",
 			"key": "Afro",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Nulty Albert H.",
 			"key": "Albert Nulty",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Sisley Alfred",
 			"key": "Alfred Sisley",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Davies Arthur B.",
 			"key": "Arthur Davies",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Embriachi Baldassare",
 			"key": "Baldassare Embriachi",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Reiff Barbara",
 			"key": "Barbara Reiff",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Lorrain Claude",
 			"key": "Claude Lorrain",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Bailey Elaine",
 			"key": "Elaine Bailey",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "David Gerard",
 			"key": "Gerard David",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Guardi Giacomo",
 			"key": "Giacomo Guardi",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Toulouse-Lautrec Henri de",
 			"key": "Henri de Toulouse-Lautrec",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Morrice James",
 			"key": "James Morrice",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Preston James",
 			"key": "James Preston",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Guiraud Jean Baptiste",
 			"key": "Jean Guiraud",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Lurçat Jean",
 			"key": "Jean Lurçat",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Sloan John",
 			"key": "John Sloan",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Ortega José Benito",
+			"key": "José Benito Ortega",
+			"doc_count": 2
+		},
+		{
+			"sortedName": "Glackens Lenna",
 			"key": "Lenna Glackens",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Marcoussis Louis",
 			"key": "Louis Marcoussis",
 			"doc_count": 2
 		},
 		{
-			"sortedName": "Ward Lynd",
-			"key": "Lynd Ward",
-			"doc_count": 2
-		},
-		{
+			"sortedName": "Chagall Marc",
 			"key": "Marc Chagall",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Cassatt Mary",
 			"key": "Mary Cassatt",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Sterne Maurice",
 			"key": "Maurice Sterne",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Cézanne Paul",
 			"key": "Paul Cézanne ; Auguste Clot",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Gauguin Paul",
 			"key": "Paul Gauguin",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Morgan Randall",
 			"key": "Randall Morgan",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Dufy Raoul",
 			"key": "Raoul Dufy",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Rhenish Master",
 			"key": "Rhenish Master",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Laurent Robert",
 			"key": "Robert Laurent",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Lotiron Robert",
+			"key": "Robert Lotiron",
+			"doc_count": 2
+		},
+		{
+			"sortedName": "Toribio Rosalia Medina",
 			"key": "Rosalia Toribio",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Pinto Salvatore",
 			"key": "Salvatore Pinto",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Santo Niño Santero",
 			"key": "Santo Niño Santero",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Benton Thomas Hart",
 			"key": "Thomas Benton",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Maling Thomas G.",
 			"key": "Thomas Maling",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Wildes Thomas",
 			"key": "Thomas Wildes",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Unidentified artist",
 			"key": "Unidentified artist ; Kichizô Inagaki ; Barbus Müller ; Antoine Rabany",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "Utagawa Toyokuni I",
 			"key": "Utagawa Toyokuni",
 			"doc_count": 2
 		},
 		{
+			"sortedName": "de Mazia Violette",
 			"key": "Violette de Mazia",
 			"doc_count": 2
 		},
 		{
-			"key": "A. Moreau",
-			"doc_count": 1
-		},
-		{
+			"sortedName": "Acoma Mary",
 			"key": "Acoma Mary ; Unidentified Maker",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Monticelli Adolphe",
 			"key": "Adolphe Monticelli",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Lebourg Albert",
 			"key": "Albert Lebourg",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Dürer Albrecht",
 			"key": "Albrecht Dürer",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Halicka Alice",
 			"key": "Alice Halicka",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Moreau A. G.",
+			"key": "A. Moreau",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Ando Hiroshige",
 			"key": "Ando Hiroshige",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Dasburg Andrew Michael",
 			"key": "Andrew Dasburg",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Molleno Antonio",
 			"key": "Antonio Molleno",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Kaldis Aristodimos",
 			"key": "Aristodimos Kaldis",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Arroh-a-och",
 			"key": "Arroh-a-och",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Austrian Master",
 			"key": "Austrian Master",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Church Barton",
 			"key": "Barton Church",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Gozzoli Benozzo",
 			"key": "Benozzo Gozzoli",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Pinturicchio Bernardino",
 			"key": "Bernardino Pinturicchio ; Unidentified artist",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Grañén Blasco de",
 			"key": "Blasco de Grañén",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Pitati Bonifazio de'",
 			"key": "Bonifazio de' Pitati ; Giorgione",
 			"doc_count": 1
 		},
 		{
-			"sortedName": "Kreiter C.",
-			"key": "C. Kreiter",
-			"doc_count": 1
-		},
-		{
+			"sortedName": "Pissarro Camille",
 			"key": "Camille Pissarro",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Canaletto",
 			"key": "Canaletto",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Central German Master",
 			"key": "Central German Master",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Conder Charles",
 			"key": "Charles Conder",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Fromuth Charles",
 			"key": "Charles Fromuth",
 			"doc_count": 1
 		},
 		{
-			"key": "Cristoforo di Bindoccio ; Meo di Piero",
-			"doc_count": 1
-		},
-		{
+			"sortedName": "Ellinger David Y.",
 			"key": "David Ellinger",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Spindt de",
+			"key": "de Spindt",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Domenico Veneziano",
 			"key": "Domenico Veneziano ; Unidentified artist",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Dutch Master",
 			"key": "Dutch Master ; Flemish Master",
 			"doc_count": 1
 		},
 		{
-			"key": "E. Webster",
-			"doc_count": 1
-		},
-		{
+			"sortedName": "Tracy Ebenezer B.",
 			"key": "Ebenezer Tracy",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Vuillard Edouard",
 			"key": "Edouard Vuillard",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Bernard Emile",
 			"key": "Emile Bernard",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Delacroix Eugène",
 			"key": "Eugène Delacroix",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Webster E. Ambrose",
+			"key": "E. Webster",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Flemish Master",
 			"key": "Flemish Master ; Cologne Master",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Shubert Florence",
 			"key": "Florence Shubert",
 			"doc_count": 1
 		},
 		{
-			"key": "Frans Hals",
-			"doc_count": 1
-		},
-		{
+			"sortedName": "Clouet François",
 			"key": "François Clouet",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Hals Frans",
+			"key": "Frans Hals",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Velde Geer van",
 			"key": "Geer van Velde",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Gray George",
 			"key": "George Gray",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Kars George",
 			"key": "George Kars",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Luks George",
 			"key": "George Luks",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Rouault Georges",
 			"key": "Georges Rouault ; Unidentified artist",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Berckheyde Gerrit",
 			"key": "Gerrit Berckheyde",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Starnina Gherardo",
 			"key": "Gherardo Starnina",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Severini Gino",
 			"key": "Gino Severini",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Giovanni di Pietro",
 			"key": "Giovanni di Pietro ; Vecchietta (Lorenzio di Pietro)",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Miklos Gustave",
 			"key": "Gustave Miklos",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Pène du Bois Guy",
 			"key": "Guy Pène du Bois",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Baldung Hans",
 			"key": "Hans Baldung",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Memling Hans",
 			"key": "Hans Memling",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Kulmbach Hans von",
 			"key": "Hans von Kulmbach",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Sefarbi Harry",
 			"key": "Harry Sefarbi",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Hasegawa Sadanobu I",
 			"key": "Hasegawa Sadanobu",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Hashimot Sadahide",
 			"key": "Hashimot Sadahide",
 			"doc_count": 1
 		},
 		{
-			"key": "Helen Toombs",
-			"doc_count": 1
-		},
-		{
-			"key": "Henri Cross",
-			"doc_count": 1
-		},
-		{
-			"key": "Hieronymus Bosch",
-			"doc_count": 1
-		},
-		{
-			"key": "Hieronymus Bosch ; Unidentified artist",
-			"doc_count": 1
-		},
-		{
-			"key": "Hilda Husik",
-			"doc_count": 1
-		},
-		{
-			"key": "Howard Rackliffe",
-			"doc_count": 1
-		},
-		{
-			"key": "Hugh Mesibov",
-			"doc_count": 1
-		},
-		{
+			"sortedName": "Perdriat Hélène",
 			"key": "Hélène Perdriat",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Toombs Helen",
+			"key": "Helen Toombs",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Cross Henri Edmond",
+			"key": "Henri Cross",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Bosch Hieronymus",
+			"key": "Hieronymus Bosch",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Bosch Hieronymus",
+			"key": "Hieronymus Bosch ; Unidentified artist",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Husik Hilda",
+			"key": "Hilda Husik",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Rackliffe Howard",
+			"key": "Howard Rackliffe",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Mesibov Hugh",
+			"key": "Hugh Mesibov",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Trask Israel",
 			"key": "Israel Trask",
 			"doc_count": 1
 		},
 		{
-			"key": "Jack Arycon",
-			"doc_count": 1
-		},
-		{
+			"sortedName": "Lipchitz Jacques",
 			"key": "Jacques Lipchitz ;",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Lipchitz Jacques",
 			"key": "Jacques Lipchitz ; H. Rouard",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Couver Jan van",
 			"key": "Jan van Couver",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Goyen Jan van",
 			"key": "Jan van Goyen",
 			"doc_count": 1
 		},
 		{
-			"key": "Jean Fouquet",
-			"doc_count": 1
-		},
-		{
+			"sortedName": "Watteau Jean-Antoine",
 			"key": "Jean-Antoine Watteau ; Jean-Baptiste Pater",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Fouquet Jean",
+			"key": "Jean Fouquet",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Myers Jerome",
 			"key": "Jerome Myers",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Miró Joan",
 			"key": "Joan Miró ; Unidentified artist",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Bieber Johann",
 			"key": "Johann Bieber ; Jacob Bieber",
 			"doc_count": 1
 		},
 		{
-			"key": "Johann Eyer",
-			"doc_count": 1
-		},
-		{
+			"sortedName": "Leman Johannes",
 			"key": "Johannes Leman",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Eyer Johann Adam",
+			"key": "Johann Eyer",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Bieber John",
 			"key": "John Bieber",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Will John",
 			"key": "John Will",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Chandler Joseph Goodhue",
 			"key": "Joseph Chandler",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Constant Joseph",
 			"key": "Joseph Constant",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Lehn Joseph Long",
 			"key": "Joseph Lehn",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Letts Joshua",
 			"key": "Joshua Letts",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Juan de Flandes",
 			"key": "Juan de Flandes",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Groff June Gertrude",
 			"key": "June Groff",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Priebe Karl",
 			"key": "Karl Priebe",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Kichizô Inagaki",
 			"key": "Kichizô Inagaki ; Barnes Foundation Master",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Kichizô Inagaki",
 			"key": "Kichizô Inagaki ; Master of the Barnes Baule Couple",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Kichizô Inagaki",
 			"key": "Kichizô Inagaki ; Master of the Rounded Volumes",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Kichizô Inagaki",
 			"key": "Kichizô Inagaki ; Owie Kimou",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Kichizô Inagaki",
 			"key": "Kichizô Inagaki ; The Bouaflé Master",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "Kikumaro Kitagawa",
 			"key": "Kitagawa Kikumaro",
 			"doc_count": 1
 		},
 		{
+			"sortedName": "DavíÐsson Kristján",
 			"key": "Kristján DavíÐsson",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Bronstein Krona",
+			"key": "Krona Bronstein",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Clarke Liz",
+			"key": "Liz Clarke",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Cranach Lucas",
+			"key": "Lucas Cranach",
+			"doc_count": 1
+		},
+		{
+			"sortedName": "Lucas van Leyden",
+			"key": "Lucas van Leyden",
 			"doc_count": 1
 		}
 	],
@@ -904,15 +1099,15 @@
 	"mediums": [
 		{
 			"key": "Iron",
-			"doc_count": 886
+			"doc_count": 878
 		},
 		{
 			"key": "Oil on canvas",
-			"doc_count": 537
+			"doc_count": 536
 		},
 		{
 			"key": "Wood",
-			"doc_count": 97
+			"doc_count": 96
 		},
 		{
 			"key": "Silver alloy, turquoise",
@@ -924,7 +1119,7 @@
 		},
 		{
 			"key": "Glass",
-			"doc_count": 60
+			"doc_count": 59
 		},
 		{
 			"key": "Oil on panel",
@@ -932,7 +1127,7 @@
 		},
 		{
 			"key": "Ceramic",
-			"doc_count": 40
+			"doc_count": 39
 		},
 		{
 			"key": "Redware",
@@ -947,43 +1142,27 @@
 			"doc_count": 33
 		},
 		{
-			"key": "Wool",
-			"doc_count": 32
-		},
-		{
 			"key": "Water-based paint on wood panel",
 			"doc_count": 31
-		},
-		{
-			"key": "Earthenware with polychrome decoration over tin-glaze",
-			"doc_count": 27
-		},
-		{
-			"key": "Cotton",
-			"doc_count": 24
-		},
-		{
-			"key": "Bone",
-			"doc_count": 23
 		},
 		{
 			"key": "Metal",
 			"doc_count": 23
 		},
 		{
-			"key": "Silver alloy, turquoise, copper alloy",
-			"doc_count": 18
+			"key": "Bone",
+			"doc_count": 20
 		},
 		{
 			"key": "Chinese black ink and heavily applied pigments on silk",
 			"doc_count": 17
 		},
 		{
-			"key": "Fired clay, basalt temper and slip",
+			"key": "Japanese woodblock print",
 			"doc_count": 17
 		},
 		{
-			"key": "Japanese woodblock print",
+			"key": "Silver alloy, turquoise, copper alloy",
 			"doc_count": 17
 		},
 		{
@@ -1007,6 +1186,14 @@
 			"doc_count": 15
 		},
 		{
+			"key": "Cotton",
+			"doc_count": 13
+		},
+		{
+			"key": "Fired clay, basalt temper and slip",
+			"doc_count": 13
+		},
+		{
 			"key": "Silver alloy, turquoise, leather",
 			"doc_count": 13
 		},
@@ -1024,10 +1211,6 @@
 		},
 		{
 			"key": "Silver alloy, copper alloy",
-			"doc_count": 12
-		},
-		{
-			"key": "Wool and cotton",
 			"doc_count": 12
 		},
 		{
@@ -1052,7 +1235,7 @@
 		},
 		{
 			"key": "Iron and brass",
-			"doc_count": 10
+			"doc_count": 9
 		},
 		{
 			"key": "Reverse painting on glass",
@@ -1071,12 +1254,8 @@
 			"doc_count": 8
 		},
 		{
-			"key": "Silver alloy, leather",
+			"key": "Wool",
 			"doc_count": 8
-		},
-		{
-			"key": "Limestone with polychromy and gilding",
-			"doc_count": 7
 		},
 		{
 			"key": "Oil on paperboard",
@@ -1087,7 +1266,7 @@
 			"doc_count": 7
 		},
 		{
-			"key": "Tempera and gold on panel",
+			"key": "Silver alloy, leather",
 			"doc_count": 7
 		},
 		{
@@ -1099,11 +1278,7 @@
 			"doc_count": 7
 		},
 		{
-			"key": "",
-			"doc_count": 6
-		},
-		{
-			"key": "Earthenware",
+			"key": "Limestone with polychromy and gilding",
 			"doc_count": 6
 		},
 		{
@@ -1116,6 +1291,10 @@
 		},
 		{
 			"key": "Painted pine",
+			"doc_count": 6
+		},
+		{
+			"key": "Tempera and gold on panel",
 			"doc_count": 6
 		},
 		{
@@ -1136,6 +1315,10 @@
 		},
 		{
 			"key": "Charcoal on laid paper",
+			"doc_count": 5
+		},
+		{
+			"key": "Earthenware",
 			"doc_count": 5
 		},
 		{
@@ -1183,19 +1366,11 @@
 			"doc_count": 4
 		},
 		{
-			"key": "Maple and rush",
-			"doc_count": 4
-		},
-		{
 			"key": "Oil on wood panel (later mounted to plywood)",
 			"doc_count": 4
 		},
 		{
 			"key": "Opaque paint and gold on paper",
-			"doc_count": 4
-		},
-		{
-			"key": "Painted wood",
 			"doc_count": 4
 		},
 		{
@@ -1215,19 +1390,11 @@
 			"doc_count": 4
 		},
 		{
-			"key": "Brush and iron gall ink with graphite underdrawing on antique laid paper",
-			"doc_count": 3
-		},
-		{
 			"key": "Carved and painted wood",
 			"doc_count": 3
 		},
 		{
 			"key": "Cotton warp and wool weft with silk highlights",
-			"doc_count": 3
-		},
-		{
-			"key": "Earthenware with polychrome decoration",
 			"doc_count": 3
 		},
 		{
@@ -1239,15 +1406,11 @@
 			"doc_count": 3
 		},
 		{
-			"key": "Linen and cotton",
-			"doc_count": 3
-		},
-		{
-			"key": "Linen ground with cotton embroidery",
-			"doc_count": 3
-		},
-		{
 			"key": "Maple",
+			"doc_count": 3
+		},
+		{
+			"key": "Maple and rush",
 			"doc_count": 3
 		},
 		{
@@ -1268,6 +1431,10 @@
 		},
 		{
 			"key": "Oil on paperboard (later mounted to plywood panel)",
+			"doc_count": 3
+		},
+		{
+			"key": "Painted wood",
 			"doc_count": 3
 		},
 		{
@@ -1327,6 +1494,10 @@
 			"doc_count": 2
 		},
 		{
+			"key": "Brush and iron gall ink with graphite underdrawing on antique laid paper",
+			"doc_count": 2
+		},
+		{
 			"key": "Charcoal on wove paper",
 			"doc_count": 2
 		},
@@ -1339,6 +1510,10 @@
 			"doc_count": 2
 		},
 		{
+			"key": "Earthenware with polychrome decoration over tin-glaze",
+			"doc_count": 2
+		},
+		{
 			"key": "Elephant ivory",
 			"doc_count": 2
 		},
@@ -1348,10 +1523,6 @@
 		},
 		{
 			"key": "Fired clay, ground sherd temper and slip",
-			"doc_count": 2
-		},
-		{
-			"key": "Fired clay, quartz temper and slip",
 			"doc_count": 2
 		},
 		{
@@ -1387,18 +1558,6 @@
 			"doc_count": 2
 		},
 		{
-			"key": "Linen",
-			"doc_count": 2
-		},
-		{
-			"key": "Linen and wool",
-			"doc_count": 2
-		},
-		{
-			"key": "Linen, cotton",
-			"doc_count": 2
-		},
-		{
 			"key": "Oak and cherry",
 			"doc_count": 2
 		},
@@ -1419,11 +1578,11 @@
 			"doc_count": 2
 		},
 		{
-			"key": "Oil on Beaver Board",
+			"key": "Oil on academy board (later mounted to hardboard)",
 			"doc_count": 2
 		},
 		{
-			"key": "Oil on academy board (later mounted to hardboard)",
+			"key": "Oil on Beaver Board",
 			"doc_count": 2
 		},
 		{
@@ -1467,10 +1626,6 @@
 			"doc_count": 2
 		},
 		{
-			"key": "Opaque water-based paint with graphite on ruled blue wove paper",
-			"doc_count": 2
-		},
-		{
 			"key": "Painted enamel on copper",
 			"doc_count": 2
 		},
@@ -1507,15 +1662,7 @@
 			"doc_count": 2
 		},
 		{
-			"key": "Silk",
-			"doc_count": 2
-		},
-		{
 			"key": "Silk and cotton or bast",
-			"doc_count": 2
-		},
-		{
-			"key": "Silk velvet",
 			"doc_count": 2
 		},
 		{
@@ -1536,10 +1683,6 @@
 		},
 		{
 			"key": "Tempera with brown ink scribe lines, inscribed red ink, and gold and silver on parchment",
-			"doc_count": 2
-		},
-		{
-			"key": "Tempera, gold leaf, granular gold paint, inscribed red and brown inks with lead pencil scribe lines and underdrawing on parchment",
 			"doc_count": 2
 		},
 		{
@@ -1579,15 +1722,11 @@
 			"doc_count": 2
 		},
 		{
-			"key": "Wood (estimate walnut)",
-			"doc_count": 2
-		},
-		{
 			"key": "Wood and metal",
 			"doc_count": 2
 		},
 		{
-			"key": "Wood engraving on Japanese paper",
+			"key": "Wood (estimate walnut)",
 			"doc_count": 2
 		},
 		{
@@ -1627,10 +1766,6 @@
 			"doc_count": 1
 		},
 		{
-			"key": "Bast, linen and silk embroidery",
-			"doc_count": 1
-		},
-		{
 			"key": "Birch; pine secondary",
 			"doc_count": 1
 		},
@@ -1647,15 +1782,15 @@
 			"doc_count": 1
 		},
 		{
+			"key": "Black crayon, charcoal, ink washes, and white gouache on wove paper",
+			"doc_count": 1
+		},
+		{
 			"key": "Black crayon on Japanese paper",
 			"doc_count": 1
 		},
 		{
 			"key": "Black crayon on thin wove paper",
-			"doc_count": 1
-		},
-		{
-			"key": "Black crayon, charcoal, ink washes, and white gouache on wove paper",
 			"doc_count": 1
 		},
 		{
@@ -1695,42 +1830,98 @@
 			"doc_count": 1
 		},
 		{
+			"key": "Brush and ink, charcoal, graphite, black crayon, and white gouache on paperboard",
+			"doc_count": 1
+		},
+		{
+			"key": "Brush and ink, charcoal, pastel, and black crayon on blue laid paper",
+			"doc_count": 1
+		},
+		{
 			"key": "Brush and ink with red ink seal on Japanese paper",
 			"doc_count": 1
 		},
 		{
-			"key": "Brush and ink, charcoal, graphite, black crayon, and white gouache on paperboard",
+			"key": "Buff colored earthenware",
+			"doc_count": 1
+		},
+		{
+			"key": "Carved and painted pine",
+			"doc_count": 1
+		},
+		{
+			"key": "Carved, gessoed, and painted wood",
+			"doc_count": 1
+		},
+		{
+			"key": "Casein on cardboard",
+			"doc_count": 1
+		},
+		{
+			"key": "Cearmic",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal and graphite on wove paper",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal and watercolor on wove paper",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal, black crayon, pen and ink, graphite, and white paint on thin paperboard",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal on brown wove paper",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal on tan wove paper",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal on thin tan wove paper",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal, watercolor and gouache with graphite on paperboard",
+			"doc_count": 1
+		},
+		{
+			"key": "Charcoal, watercolor, and white gouache with graphite on paperboard",
+			"doc_count": 1
+		},
+		{
+			"key": "Cherry",
 			"doc_count": 1
 		}
 	],
 	"classifications": [
 		{
 			"key": "Paintings",
-			"doc_count": 1019
+			"doc_count": 1012
 		},
 		{
 			"key": "Metalworks",
-			"doc_count": 887
-		},
-		{
-			"key": "Vessels",
-			"doc_count": 291
+			"doc_count": 879
 		},
 		{
 			"key": "Sculptures",
-			"doc_count": 261
+			"doc_count": 256
+		},
+		{
+			"key": "Vessels",
+			"doc_count": 250
 		},
 		{
 			"key": "Jewelry",
-			"doc_count": 153
-		},
-		{
-			"key": "Furniture",
 			"doc_count": 150
 		},
 		{
-			"key": "Textiles",
-			"doc_count": 130
+			"key": "Furniture",
+			"doc_count": 147
 		},
 		{
 			"key": "Drawings",
@@ -1738,19 +1929,23 @@
 		},
 		{
 			"key": "Tools and Equipment",
-			"doc_count": 97
+			"doc_count": 95
 		},
 		{
 			"key": "Lighting Devices",
-			"doc_count": 88
+			"doc_count": 87
 		},
 		{
 			"key": "Prints",
-			"doc_count": 47
+			"doc_count": 44
+		},
+		{
+			"key": "Textiles",
+			"doc_count": 44
 		},
 		{
 			"key": "Manuscripts",
-			"doc_count": 24
+			"doc_count": 22
 		},
 		{
 			"key": "Flatware",
